@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import Navbar from './../Components/Navbar/Navbar';
 import Footer from './../Components/Footer/Footer';
@@ -11,16 +11,23 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["bengali", "latin"],
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Mid Night Saidpure | Your Local Service Hub",
-  description: "All-in-one local service app for Saidpure residents. Access local news, transport schedules, property listings, job opportunities, emergency services, and more.",
-  keywords: "Saidpure, local services, bus schedule, train schedule, property rental, jobs, emergency services, blood donation, local news",
+  title: "সৈয়দপুর | আপনার স্থানীয় সেবা কেন্দ্র",
+  description: "সৈয়দপুরবাসীর জন্য সম্পূর্ণ ডিজিটাল সমাধান। স্থানীয় খবর, পরিবহন সময়সূচী, সম্পত্তি ভাড়া, চাকরি, জরুরি সেবা এবং আরও অনেক কিছু এক জায়গায়।",
+  keywords: "সৈয়দপুর, Saidpure, স্থানীয় সেবা, বাস সময়সূচী, ট্রেন সময়সূচী, সম্পত্তি ভাড়া, চাকরি, জরুরি সেবা, রক্তদান, স্থানীয় খবর, local services",
   authors: [{ name: "Mid Night Saidpure" }],
   openGraph: {
-    title: "Mid Night Saidpure | Your Local Service Hub",
-    description: "Complete digital solution connecting the Saidpure community",
+    title: "মিড নাইট সৈয়দপুর | আপনার স্থানীয় সেবা কেন্দ্র",
+    description: "সৈয়দপুর কমিউনিটিকে সংযুক্ত করার সম্পূর্ণ ডিজিটাল সমাধান",
     type: "website",
-    locale: "en_US",
+    locale: "bn_BD",
   },
   viewport: {
     width: "device-width",
@@ -39,9 +46,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="bn" className="scroll-smooth">
       <body
-        className={`${inter.variable} antialiased min-h-screen flex flex-col `}
+        className={`${inter.variable} ${hindSiliguri.variable} antialiased min-h-screen flex flex-col`}
+        style={{ fontFamily: 'var(--font-hind-siliguri), var(--font-inter), sans-serif' }}
       >
         <Navbar />
         <main className="flex-1 w-full">

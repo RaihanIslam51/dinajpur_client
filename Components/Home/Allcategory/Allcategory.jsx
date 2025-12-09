@@ -13,13 +13,14 @@ const Allcategory = () => {
             link: '/blood',
             bgLight: 'bg-red-50',
         },
-        {
-            id: 10,
-            name: 'ডায়াগনস্টিক সেবা',
-            icon: '/icons/diagnostics.png',
-            link: '/diagnostic',
-            bgLight: 'bg-cyan-50',
+             {
+            id: 17,
+            name: 'মিস্ত্রি সেবা',
+            icon: '/icons/mechanic.png',
+            link: 'category/mistri',
+            bgLight: 'bg-slate-50',
         },
+    
         {
             id: 11,
             name: 'বিবাহ সেবা',
@@ -33,6 +34,55 @@ const Allcategory = () => {
             icon: '/icons/car-wash.png',
             link: 'category/car-rent',
             bgLight: 'bg-blue-50',
+        },
+         {
+            id: 14,
+            name: 'থানা পুলিশ',
+            icon: '/icons/policeman.png',
+            link: '/police',
+            bgLight: 'bg-gray-50',
+        },
+           {
+            id: 22,
+            name: 'হোটেল',
+            icon: '/icons/5-stars.png',
+            link: '/hotel',
+            bgLight: 'bg-amber-50',
+        },
+          {
+            id: 23,
+            name: 'রেস্টুরেন্ট ',
+            icon: '/icons/restaurant.png',
+            link: '/restaurant',
+            bgLight: 'bg-orange-50',
+        },
+          {
+            id: 15,
+            name: 'পৌর সেবা',
+            icon: '/icons/municipal.png',
+            link: '/municipal',
+            bgLight: 'bg-green-50',
+        },
+           {
+            id: 25,
+            name: 'শিক্ষা প্রতিষ্ঠান',
+            icon: '/icons/university.png',
+            link: 'category/education',
+            bgLight: 'bg-sky-50',
+        },
+         {
+            id: 21,
+            name: 'শিক্ষক',
+            icon: '/icons/teacher.png',
+            link: '/teacher',
+            bgLight: 'bg-teal-50',
+        },
+            {
+            id: 10,
+            name: 'ডায়াগনস্টিক সেবা',
+            icon: '/icons/diagnostics.png',
+            link: '/diagnostic',
+            bgLight: 'bg-cyan-50',
         },
         {
             id: 13,
@@ -48,20 +98,8 @@ const Allcategory = () => {
             link: '/train',
             bgLight: 'bg-purple-50',
         },
-        {
-            id: 14,
-            name: 'থানা পুলিশ',
-            icon: '/icons/policeman.png',
-            link: '/police',
-            bgLight: 'bg-gray-50',
-        },
-        {
-            id: 15,
-            name: 'পৌর সেবা',
-            icon: '/icons/municipal.png',
-            link: '/municipal',
-            bgLight: 'bg-green-50',
-        },
+       
+      
         {
             id: 16,
             name: 'বিদ্যুৎ অফিস',
@@ -69,13 +107,7 @@ const Allcategory = () => {
             link: '/electricity',
             bgLight: 'bg-yellow-50',
         },
-        {
-            id: 17,
-            name: 'মিস্ত্রি সেবা',
-            icon: '/icons/mechanic.png',
-            link: 'category/mistri',
-            bgLight: 'bg-slate-50',
-        },
+   
         {
             id: 18,
             name: 'জরুরি সেবা',
@@ -97,27 +129,9 @@ const Allcategory = () => {
             link: '/entrepreneur',
             bgLight: 'bg-purple-50',
         },
-        {
-            id: 21,
-            name: 'শিক্ষক',
-            icon: '/icons/teacher.png',
-            link: '/teacher',
-            bgLight: 'bg-teal-50',
-        },
-        {
-            id: 22,
-            name: 'হোটেল',
-            icon: '/icons/5-stars.png',
-            link: '/hotel',
-            bgLight: 'bg-amber-50',
-        },
-        {
-            id: 23,
-            name: 'রেস্টুরেন্ট ',
-            icon: '/icons/restaurant.png',
-            link: '/restaurant',
-            bgLight: 'bg-orange-50',
-        },
+       
+     
+      
         {
             id: 24,
             name: 'ফ্ল্যাট ও জমি',
@@ -125,13 +139,7 @@ const Allcategory = () => {
             link: '/property',
             bgLight: 'bg-lime-50',
         },
-        {
-            id: 25,
-            name: 'শিক্ষা প্রতিষ্ঠান',
-            icon: '/icons/university.png',
-            link: '/education',
-            bgLight: 'bg-sky-50',
-        },
+     
         {
             id: 26,
             name: 'আজকের সৈয়দপুর',

@@ -51,7 +51,7 @@ const Topcategory = () => {
             id: 8,
             name: 'কেনাকাটা',
             icon: '/icons/shop.png',
-            link: '/shopping',
+            link: 'category/shopping',
             bgLight: 'bg-pink-50',
         },
         {
