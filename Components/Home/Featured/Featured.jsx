@@ -7,6 +7,54 @@ const Featured = () => {
     const scrollContainerRef = useRef(null);
     const [selectedNews, setSelectedNews] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [featuredNews, setFeaturedNews] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    // Fetch featured items from database
+    useEffect(() => {
+        const fetchFeatured = async () => {
+            try {
+                setLoading(true);
+                setError(null);
+                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/featured');
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch featured items');
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    // Filter only active items and format for display
+                    const activeItems = data.data
+                        .filter(item => item.status === 'active')
+                        .map(item => ({
+                            id: item._id,
+                            image: item.imageUrl,
+                            title: item.title,
+                            subtitle: item.subtitle || '',
+                            description: item.description || item.subtitle || item.title,
+                            date: new Date(item.createdAt).toLocaleDateString('bn-BD', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            }),
+                            category: item.subtitle || 'ফিচার',
+                            link: item.link || '#',
+                        }));
+                    setFeaturedNews(activeItems);
+                }
+            } catch (err) {
+                console.error('Error fetching featured:', err);
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchFeatured();
+    }, []);
 
     const openModal = (news) => {
         setSelectedNews(news);
@@ -29,63 +77,6 @@ const Featured = () => {
             document.body.style.overflow = 'unset';
         };
     }, [isModalOpen]);
-
-    const featuredNews = [
-        {
-            id: 1,
-            image: 'https://i.ibb.co.com/219wb45f/insitutue.jpg',
-            title: 'সৈয়দপুরে নতুন শিক্ষা প্রতিষ্ঠান উদ্বোধন',
-            description: 'স্থানীয় এলাকায় একটি আধুনিক শিক্ষা প্রতিষ্ঠান উদ্বোধন করা হয়েছে যা শিক্ষার্থীদের জন্য নতুন সুযোগ সৃষ্টি করবে।',
-            date: '৮ ডিসেম্বর, ২০২৫',
-            category: 'শিক্ষা',
-            link: '/news/1',
-        },
-        {
-            id: 2,
-            image: 'https://i.ibb.co.com/4n78kKfh/bus.webp',
-            title: 'নতুন পরিবহন সেবা চালু হয়েছে',
-            description: 'সৈয়দপুর থেকে ঢাকা রুটে আধুনিক বাস সেবা চালু করা হয়েছে যা যাত্রীদের জন্য আরামদায়ক হবে।',
-            date: '৭ ডিসেম্বর, ২০২৫',
-            category: 'পরিবহন',
-            link: '/news/2',
-        },
-        {
-            id: 3,
-            image: 'https://i.ibb.co.com/wFqpKN7F/seba.jpg',
-            title: 'স্থানীয় হাসপাতালে নতুন সুবিধা যুক্ত',
-            description: 'জেলা হাসপাতালে আধুনিক চিকিৎসা সরঞ্জাম এবং নতুন বিভাগ চালু হয়েছে।',
-            date: '৬ ডিসেম্বর, ২০২৫',
-            category: 'স্বাস্থ্য',
-            link: '/news/3',
-        },
-        {
-            id: 4,
-            image: 'https://i.ibb.co.com/DgQ293gc/blad.jpg',
-            title: 'রক্তদান কর্মসূচি সফলভাবে সম্পন্ন',
-            description: 'স্থানীয় যুব সংগঠন আয়োজিত রক্তদান কর্মসূচিতে ২০০+ মানুষ অংশগ্রহণ করেছে।',
-            date: '৫ ডিসেম্বর, ২০২৫',
-            category: 'সামাজিক',
-            link: '/news/4',
-        },
-        {
-            id: 5,
-            image: 'https://i.ibb.co.com/BH9ybbdV/bazar.jpg',
-            title: 'নতুন বাজার উদ্বোধন অনুষ্ঠান',
-            description: 'শহরের কেন্দ্রে একটি আধুনিক শপিং কমপ্লেক্স উদ্বোধন করা হয়েছে।',
-            date: '৪ ডিসেম্বর, ২০২৫',
-            category: 'ব্যবসা',
-            link: '/news/5',
-        },
-        {
-            id: 6,
-            image: 'https://i.ibb.co.com/q3BM87Bq/farmar.jpg',
-            title: 'কৃষি মেলায় নতুন প্রযুক্তি প্রদর্শন',
-            description: 'বার্ষিক কৃষি মেলায় আধুনিক কৃষি যন্ত্রপাতি এবং প্রযুক্তি প্রদর্শন করা হয়েছে।',
-            date: '৩ ডিসেম্বর, ২০২৫',
-            category: 'কৃষি',
-            link: '/news/6',
-        },
-    ];
 
     // Automatic horizontal scrolling
     useEffect(() => {
@@ -132,16 +123,55 @@ const Featured = () => {
         <section className=" bg-linear-to-b from-white to-gray-50">
             <div className=" mx-auto ">
                
+                {/* Loading State */}
+                {loading && (
+                    <div className="flex items-center justify-center py-20">
+                        <div className="text-center">
+                            <div className="relative w-16 h-16 mx-auto mb-4">
+                                <div className="absolute top-0 left-0 w-full h-full border-4 border-gray-200 rounded-full"></div>
+                                <div className="absolute top-0 left-0 w-full h-full border-4 border-[#0F3A47] rounded-full animate-spin border-t-transparent"></div>
+                            </div>
+                            <p className="text-gray-600 font-medium">লোড হচ্ছে...</p>
+                        </div>
+                    </div>
+                )}
+
+                {/* Error State */}
+                {error && !loading && (
+                    <div className="text-center py-20">
+                        <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg className="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <p className="text-gray-700 text-lg font-semibold mb-2">তথ্য লোড করতে সমস্যা হয়েছে</p>
+                        <p className="text-gray-500">দয়া করে পরে আবার চেষ্টা করুন</p>
+                    </div>
+                )}
+
+                {/* Empty State */}
+                {!loading && !error && featuredNews.length === 0 && (
+                    <div className="text-center py-20">
+                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                            </svg>
+                        </div>
+                        <p className="text-gray-700 text-lg font-semibold mb-2">কোন ফিচার পাওয়া যায়নি</p>
+                        <p className="text-gray-500">শীঘ্রই নতুন ফিচার যুক্ত করা হবে</p>
+                    </div>
+                )}
 
                 {/* Horizontal Scrolling Container */}
-                <div className="relative">
-                    <div
-                        ref={scrollContainerRef}
-                        className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide scroll-smooth "
-                        style={{
-                            scrollSnapType: 'x mandatory',
-                        }}
-                    >
+                {!loading && !error && featuredNews.length > 0 && (
+                    <div className="relative">
+                        <div
+                            ref={scrollContainerRef}
+                            className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide scroll-smooth "
+                            style={{
+                                scrollSnapType: 'x mandatory',
+                            }}
+                        >
                         {featuredNews.map((news) => (
                             <div
                                 key={news.id}
@@ -194,6 +224,7 @@ const Featured = () => {
 
                    
                 </div>
+                )}
 
               
             </div>
