@@ -1,165 +1,939 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-
-// Shared Icons and Components
-const MenuIcon = () => (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
-    </svg>
-);
-
-const CloseIcon = () => (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
-    </svg>
-);
-
-const DashboardIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"></path>
-    </svg>
-);
-
-const HomeIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-    </svg>
-);
-
-const UsersIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
-    </svg>
-);
-
-const BellIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-5 5v-5zM15 17H9a6 6 0 01-6-6V9a6 6 0 0110-4.472"></path>
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 9v6l4-3-4-3z"></path>
-    </svg>
-);
-
-const UserIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-    </svg>
-);
-
-const LogoutIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-    </svg>
-);
-
-const BannerIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-    </svg>
-);
-
-const CategoriesIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-    </svg>
-);
+import Swal from 'sweetalert2';
 
 const CategoriesPage = () => {
-    const [sidebarOpen, setSidebarOpen] = useState(false);
-    const [user, setUser] = useState(null);
-    const [notifications, setNotifications] = useState(3);
-    const router = useRouter();
+    const [categories, setCategories] = useState([]);
+    const [entries, setEntries] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [uploading, setUploading] = useState(false);
+    const [activeTab, setActiveTab] = useState('categories');
+    const [editingCategory, setEditingCategory] = useState(null);
+    const [editingEntry, setEditingEntry] = useState(null);
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [selectedSubcategory, setSelectedSubcategory] = useState('');
+    
+    const [categoryForm, setCategoryForm] = useState({
+        name: '',
+        icon: '',
+        subcategories: [],
+        status: 'active'
+    });
 
-    useEffect(() => {
-        const storedUser = localStorage.getItem('user');
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-        } else {
-            router.push('/auth/login');
-        }
-    }, [router]);
+    const [entryForm, setEntryForm] = useState({
+        categoryId: '',
+        categoryName: '',
+        subcategoryName: '',
+        name: '',
+        image: null,
+        designation: '',
+        qualification: '',
+        address: '',
+        phone: '',
+        email: '',
+        description: '',
+        status: 'active'
+    });
 
-    const handleLogout = () => {
-        localStorage.removeItem('user');
-        router.push('/');
-    };
+    const [imagePreview, setImagePreview] = useState(null);
+    const [newSubcategory, setNewSubcategory] = useState('');
 
-    const menuItems = [
-        { icon: HomeIcon, label: 'হোম', href: '/' },
-        { icon: DashboardIcon, label: 'ড্যাশবোর্ড', href: '/dashboard' },
-        { icon: UsersIcon, label: 'ব্যবহারকারী', href: '/dashboard/users' },
-        { icon: BannerIcon, label: 'ব্যানার', href: '/dashboard/banner' },
-        { icon: CategoriesIcon, label: 'ক্যাটাগরি', active: true },
-        { icon: UserIcon, label: 'প্রোফাইল', href: '/profile' },
+    // Predefined categories with subcategories
+    const predefinedCategories = [
+        {
+            name: 'ডাক্তার',
+            subcategories: ['হৃদযন্ত্র বিষয়ক', 'সার্জারি বিষয়ক', 'ডেন্টিস্ট্রি', 'চর্ম ও যৌন রোগ বিষয়ক', 'ডায়াবেটিস ও হরমোন', 'নাক, কান ও গলা বিষয়ক', 'চক্ষু বিষয়ক', 'লিভার বিষয়ক', 'ইউরোলজি', 'গর্ভধারণ বিষয়ক', 'ঔষধ/খাবার', 'ল্যাপারো সার্জারি', 'কার্ডিওনিক বিষয়ক', 'কিডনি রোগ বিষয়ক', 'নিউরোলজি বিষয়ক', 'স্নায়ু রোগ বিষয়ক', 'পুষ্টি বিষয়ক', 'ক্যান্সার বিষয়ক', 'অর্থোপেডিক', 'ব্যথা বিষয়ক', 'শিশু রোগ বিষয়ক', 'ফিজিক্যাল মেডিসিন', 'ফিজিওথেরাপি', 'প্লাস্টিক সার্জারি', 'আচরণ, রক্তচাপ ইত্যাদি বিষয়ক', 'অ্যানেস্থেসিওলজি', 'পশু চিকিৎসক']
+        },
+        { name: 'হাসপাতাল', subcategories: [] },
+        { name: 'বাস সেবা', subcategories: [] },
+        {
+            name: 'গাড়ি ভাড়া',
+            subcategories: ['অ্যাম্বুলেন্স', 'প্রাইভেট কার', 'আন্তঃজেলা বাস', 'পিকআপ', 'ট্রাক', 'বাইসাইকেল/মোটরসাইকেল', 'স্থান ভাড়া']
+        },
+        { name: 'আজকের বাজার দর', subcategories: [] },
+        { name: 'দর্শনীয় স্থান', subcategories: [] },
+        { name: 'বাসা ভাড়া', subcategories: [] },
+        {
+            name: 'কেনাকাটা',
+            subcategories: ['নতুন পণ্য', 'পুরাতন পণ্য']
+        },
+        { name: 'ফায়ার সার্ভিস', subcategories: [] },
+        { name: 'রক্ত সেবা', subcategories: [] },
+        {
+            name: 'মিস্ত্রি সেবা',
+            subcategories: ['রাজ মিস্ত্রি', 'কার্পেন্টার মিস্ত্রি', 'রং মিস্ত্রি', 'প্লাম্বিং/নলকূপ মিস্ত্রি', 'স্যানিটারি মিস্ত্রি', 'টাইলস মিস্ত্রি', 'গ্রিল মিস্ত্রি', 'পর্দা মিস্ত্রি', 'গাড়ী সার্ভিসিং', 'বাইকের মিস্ত্রি', 'WiFi টেকনিশিয়ান', 'এসি সার্ভিসিং', 'ফ্রিজ সার্ভিসিং', 'ইলেকট্রিকের মিস্ত্রি', 'ইলেকট্রিশিয়ান', 'মোবাইল সার্ভিসিং', 'কম্পিউটার সার্ভিসিং', 'CCTV সার্ভিসিং', 'টিভি সার্ভিসিং', 'অন্যান্য সার্ভিস']
+        },
+        {
+            name: 'বিবাহ সেবা',
+            subcategories: ['ক্যাটারিং সার্ভিস', 'বাবুর্চি', 'ফটোগ্রাফার', 'ইভেন্ট ম্যানেজমেন্ট', 'কমিউনিটি সেন্টার', 'ডেকোরেটর', 'লাইট, সাউন্ড', 'আলপনা শিল্পী', 'পার্লার', 'মেহদি আর্টিস্ট', 'ব্যান্ড পার্টি']
+        },
+        { name: 'থানা পুলিশ', subcategories: [] },
+        { name: 'হোটেল', subcategories: [] },
+        { name: 'রেস্টুরেন্ট', subcategories: [] },
+        { name: 'পৌরসেবা', subcategories: [] },
+        {
+            name: 'শিক্ষা প্রতিষ্ঠান',
+            subcategories: ['স্কুল', 'কলেজ', 'মাদ্রাসা', 'কোচিং সেন্টার', 'প্রশিক্ষণ কেন্দ্র']
+        },
+        { name: 'শিক্ষক তালিকা', subcategories: [] },
+        { name: 'ডায়াগনস্টিক সেন্টার', subcategories: [] },
+        { name: 'কুরিয়ার সেবা', subcategories: [] },
+        { name: 'ট্রেন সেবা', subcategories: [] },
+        { name: 'বিদ্যুৎ অফিস', subcategories: [] },
+        { name: 'জরুরি সেবা', subcategories: [] },
+        { name: 'চাকরি তথ্য', subcategories: [] },
+        { name: 'উদ্যোক্তা কর্নার', subcategories: [] },
+        { name: 'ফ্ল্যাট ও জমি', subcategories: [] }
     ];
 
-    if (!user) {
-        return <div className="flex items-center justify-center min-h-screen">Loading...</div>;
-    }
+    useEffect(() => {
+        fetchCategories();
+        fetchEntries();
+    }, []);
+
+    const fetchCategories = async () => {
+        try {
+            setLoading(true);
+            const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories');
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    setCategories(data.data || []);
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const fetchEntries = async () => {
+        try {
+            const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries/all');
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    setEntries(data.data || []);
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching entries:', error);
+        }
+    };
+
+    const initializePredefinedCategories = async () => {
+        const result = await Swal.fire({
+            title: 'নিশ্চিত করুন',
+            text: 'আপনি কি সকল পূর্ব-নির্ধারিত ক্যাটাগরি যুক্ত করতে চান?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'হ্যাঁ',
+            cancelButtonText: 'না'
+        });
+
+        if (result.isConfirmed) {
+            try {
+                for (const cat of predefinedCategories) {
+                    await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: cat.name,
+                            icon: '',
+                            subcategories: cat.subcategories,
+                            status: 'active'
+                        }),
+                    });
+                }
+                Swal.fire('সফল!', 'সকল ক্যাটাগরি যুক্ত করা হয়েছে!', 'success');
+                fetchCategories();
+            } catch (error) {
+                Swal.fire('ব্যর্থ!', 'ক্যাটাগরি যুক্ত করতে ব্যর্থ হয়েছে!', 'error');
+            }
+        }
+    };
+
+    const handleImageChange = (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                Swal.fire('ত্রুটি!', 'ছবির সাইজ ৫MB এর বেশি হতে পারবে না!', 'error');
+                return;
+            }
+            setEntryForm({ ...entryForm, image: file });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setImagePreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const uploadImageToImageBB = async (imageFile) => {
+        const formData = new FormData();
+        formData.append('image', imageFile);
+
+        try {
+            const response = await fetch(
+                'https://api.imgbb.com/1/upload?key=d62bb6fc6a1368232fc9efdb9d473807',
+                {
+                    method: 'POST',
+                    body: formData,
+                }
+            );
+            const data = await response.json();
+            if (data.success) {
+                return data.data.url;
+            } else {
+                throw new Error('Image upload failed');
+            }
+        } catch (error) {
+            console.error('Error uploading image:', error);
+            throw error;
+        }
+    };
+
+    const handleCategorySubmit = async (e) => {
+        e.preventDefault();
+
+        if (!categoryForm.name.trim()) {
+            Swal.fire('ত্রুটি!', 'ক্যাটাগরি নাম আবশ্যক!', 'error');
+            return;
+        }
+
+        try {
+            let response;
+            if (editingCategory) {
+                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/' + editingCategory._id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(categoryForm),
+                });
+            } else {
+                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(categoryForm),
+                });
+            }
+
+            if (response.ok) {
+                Swal.fire('সফল!', editingCategory ? 'ক্যাটাগরি আপডেট হয়েছে!' : 'ক্যাটাগরি যুক্ত হয়েছে!', 'success');
+                setCategoryForm({ name: '', icon: '', subcategories: [], status: 'active' });
+                setEditingCategory(null);
+                fetchCategories();
+            }
+        } catch (error) {
+            Swal.fire('ব্যর্থ!', 'সেভ করতে ব্যর্থ হয়েছে!', 'error');
+        }
+    };
+
+    const handleEntrySubmit = async (e) => {
+        e.preventDefault();
+
+        if (!entryForm.categoryId) {
+            Swal.fire('ত্রুটি!', 'ক্যাটাগরি নির্বাচন করুন!', 'error');
+            return;
+        }
+
+        const selectedCat = categories.find(c => c._id === entryForm.categoryId);
+        if (selectedCat?.subcategories?.length > 0 && !entryForm.subcategoryName) {
+            Swal.fire('ত্রুটি!', 'সাবক্যাটাগরি নির্বাচন করুন!', 'error');
+            return;
+        }
+
+        if (!entryForm.name.trim()) {
+            Swal.fire('ত্রুটি!', 'নাম আবশ্যক!', 'error');
+            return;
+        }
+
+        setUploading(true);
+        try {
+            let imageUrl = editingEntry?.image || '';
+
+            if (entryForm.image) {
+                imageUrl = await uploadImageToImageBB(entryForm.image);
+            }
+
+            const entryData = {
+                ...entryForm,
+                image: imageUrl
+            };
+
+            delete entryData.image;
+            entryData.image = imageUrl;
+
+            let response;
+            if (editingEntry) {
+                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries/' + editingEntry._id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(entryData),
+                });
+            } else {
+                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(entryData),
+                });
+            }
+
+            if (response.ok) {
+                Swal.fire('সফল!', editingEntry ? 'এন্ট্রি আপডেট হয়েছে!' : 'এন্ট্রি যুক্ত হয়েছে!', 'success');
+                setEntryForm({
+                    categoryId: '',
+                    categoryName: '',
+                    subcategoryName: '',
+                    name: '',
+                    image: null,
+                    designation: '',
+                    qualification: '',
+                    address: '',
+                    phone: '',
+                    email: '',
+                    description: '',
+                    status: 'active'
+                });
+                setImagePreview(null);
+                setEditingEntry(null);
+                fetchEntries();
+            }
+        } catch (error) {
+            Swal.fire('ব্যর্থ!', 'সেভ করতে ব্যর্থ হয়েছে!', 'error');
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    const handleDeleteCategory = async (id) => {
+        const result = await Swal.fire({
+            title: 'ডিলিট করবেন?',
+            text: 'এই ক্যাটাগরিটি ডিলিট করতে চান?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'হ্যাঁ, ডিলিট করুন',
+            cancelButtonText: 'বাতিল'
+        });
+
+        if (result.isConfirmed) {
+            try {
+                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/' + id, {
+                    method: 'DELETE',
+                });
+                if (response.ok) {
+                    Swal.fire('ডিলিট!', 'ক্যাটাগরি ডিলিট হয়েছে!', 'success');
+                    fetchCategories();
+                }
+            } catch (error) {
+                Swal.fire('ব্যর্থ!', 'ডিলিট করতে ব্যর্থ হয়েছে!', 'error');
+            }
+        }
+    };
+
+    const handleDeleteEntry = async (id) => {
+        const result = await Swal.fire({
+            title: 'ডিলিট করবেন?',
+            text: 'এই এন্ট্রিটি ডিলিট করতে চান?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'হ্যাঁ, ডিলিট করুন',
+            cancelButtonText: 'বাতিল'
+        });
+
+        if (result.isConfirmed) {
+            try {
+                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries/' + id, {
+                    method: 'DELETE',
+                });
+                if (response.ok) {
+                    Swal.fire('ডিলিট!', 'এন্ট্রি ডিলিট হয়েছে!', 'success');
+                    fetchEntries();
+                }
+            } catch (error) {
+                Swal.fire('ব্যর্থ!', 'ডিলিট করতে ব্যর্থ হয়েছে!', 'error');
+            }
+        }
+    };
+
+    const addSubcategory = () => {
+        if (newSubcategory.trim() && !categoryForm.subcategories.includes(newSubcategory.trim())) {
+            setCategoryForm({
+                ...categoryForm,
+                subcategories: [...categoryForm.subcategories, newSubcategory.trim()]
+            });
+            setNewSubcategory('');
+        }
+    };
+
+    const removeSubcategory = (index) => {
+        setCategoryForm({
+            ...categoryForm,
+            subcategories: categoryForm.subcategories.filter((_, i) => i !== index)
+        });
+    };
+
+    const filteredEntries = entries.filter(entry => {
+        if (!selectedCategory && !selectedSubcategory) return true;
+        if (selectedCategory && entry.categoryId !== selectedCategory) return false;
+        if (selectedSubcategory && entry.subcategoryName !== selectedSubcategory) return false;
+        return true;
+    });
 
     return (
-        <div className="flex h-screen bg-gray-100">
-            {/* Sidebar */}
-            <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0`}>
-                <div className="flex items-center justify-center h-16 bg-[#0F3A47] text-white">
-                    <h1 className="text-xl font-bold">এডমিন ড্যাশবোর্ড</h1>
-                </div>
-                <nav className="mt-8">
-                    <div className="px-4 space-y-2">
-                        {menuItems.map((item, index) => (
-                            <a
-                                key={index}
-                                href={item.href}
-                                className={`flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors ${item.active ? 'bg-[#0F3A47] text-white' : ''}`}
-                            >
-                                <item.icon />
-                                <span className="ml-3">{item.label}</span>
-                            </a>
-                        ))}
-                    </div>
-                </nav>
-                <div className="absolute bottom-0 w-full p-4">
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 sm:p-6 lg:p-8">
+            {/* Header */}
+            <div className="mb-8">
+                <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">ক্যাটাগরি ম্যানেজমেন্ট</h1>
+                <p className="text-gray-600">ক্যাটাগরি এবং সাবক্যাটাগরি ম্যানেজ করুন</p>
+            </div>
+
+            {/* Tabs */}
+            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-2 mb-8">
+                <div className="flex gap-2">
                     <button
-                        onClick={handleLogout}
-                        className="flex items-center w-full px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+                        onClick={() => setActiveTab('categories')}
+                        className={'flex-1 px-6 py-3 rounded-xl font-semibold transition-all ' + (
+                            activeTab === 'categories'
+                                ? 'bg-[#0F3A47] text-white shadow-md'
+                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        )}
                     >
-                        <LogoutIcon />
-                        <span className="ml-3">লগ আউট</span>
+                        📂 ক্যাটাগরি
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('entries')}
+                        className={'flex-1 px-6 py-3 rounded-xl font-semibold transition-all ' + (
+                            activeTab === 'entries'
+                                ? 'bg-[#0F3A47] text-white shadow-md'
+                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        )}
+                    >
+                        📝 এন্ট্রি
                     </button>
                 </div>
             </div>
 
-            {/* Main Content */}
-            <div className="flex-1 flex flex-col overflow-hidden">
-                {/* Mobile Menu Button */}
-                <button
-                    onClick={() => setSidebarOpen(!sidebarOpen)}
-                    className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-md shadow-md text-gray-500 hover:text-gray-700"
-                >
-                    {sidebarOpen ? <CloseIcon /> : <MenuIcon />}
-                </button>
+            {/* Categories Tab */}
+            {activeTab === 'categories' && (
+                <>
+                    {/* Initialize Button */}
+                    {categories.length === 0 && (
+                        <div className="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 mb-8">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <h3 className="text-lg font-bold text-blue-900 mb-2">দ্রুত শুরু করুন</h3>
+                                    <p className="text-blue-700">পূর্ব-নির্ধারিত সকল ক্যাটাগরি এক ক্লিকে যুক্ত করুন</p>
+                                </div>
+                                <button
+                                    onClick={initializePredefinedCategories}
+                                    className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition-all font-semibold shadow-lg"
+                                >
+                                    ⚡ ক্যাটাগরি ইনিশিয়ালাইজ করুন
+                                </button>
+                            </div>
+                        </div>
+                    )}
 
-                {/* Content */}
-                <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6">
-                    <div className="bg-white rounded-lg shadow p-6">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-4">ক্যাটাগরি ম্যানেজমেন্ট</h3>
-                        <p className="text-gray-600">এখানে ক্যাটাগরি যোগ, সম্পাদনা এবং মুছে ফেলার সুবিধা থাকবে।</p>
-                        {/* Placeholder for category management */}
-                        <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-                            <p className="text-sm text-gray-500">ক্যাটাগরি ম্যানেজমেন্ট ফিচার শীঘ্রই যোগ হবে।</p>
+                    {/* Category Form */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8 mb-8">
+                        <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                            {editingCategory ? '✏️ ক্যাটাগরি আপডেট করুন' : '➕ নতুন ক্যাটাগরি যুক্ত করুন'}
+                        </h2>
+                        <form onSubmit={handleCategorySubmit} className="space-y-6">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                        ক্যাটাগরি নাম <span className="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={categoryForm.name}
+                                        onChange={(e) => setCategoryForm({ ...categoryForm, name: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="ক্যাটাগরির নাম লিখুন"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">আইকন</label>
+                                    <input
+                                        type="text"
+                                        value={categoryForm.icon}
+                                        onChange={(e) => setCategoryForm({ ...categoryForm, icon: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="আইকন (ঐচ্ছিক)"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Subcategories */}
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">সাবক্যাটাগরি</label>
+                                <div className="flex gap-2 mb-3">
+                                    <input
+                                        type="text"
+                                        value={newSubcategory}
+                                        onChange={(e) => setNewSubcategory(e.target.value)}
+                                        onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSubcategory())}
+                                        className="flex-1 text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="সাবক্যাটাগরি যুক্ত করুন"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={addSubcategory}
+                                        className="bg-green-500 text-white px-6 py-3 rounded-xl hover:bg-green-600 transition-all font-semibold"
+                                    >
+                                        ➕ যুক্ত করুন
+                                    </button>
+                                </div>
+                                <div className="flex flex-wrap gap-2">
+                                    {categoryForm.subcategories.map((sub, index) => (
+                                        <div key={index} className="bg-blue-100 text-blue-800 px-4 py-2 rounded-full flex items-center gap-2">
+                                            <span className="font-medium">{sub}</span>
+                                            <button
+                                                type="button"
+                                                onClick={() => removeSubcategory(index)}
+                                                className="text-red-600 hover:text-red-800 font-bold"
+                                            >
+                                                ✕
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="flex gap-3 pt-4">
+                                <button
+                                    type="submit"
+                                    className="flex-1 bg-[#0F3A47] text-white px-8 py-3.5 rounded-xl hover:bg-[#0D3140] transition-all font-semibold shadow-lg"
+                                >
+                                    {editingCategory ? '✓ আপডেট করুন' : '+ ক্যাটাগরি যুক্ত করুন'}
+                                </button>
+                                {editingCategory && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setEditingCategory(null);
+                                            setCategoryForm({ name: '', icon: '', subcategories: [], status: 'active' });
+                                        }}
+                                        className="flex-1 bg-gray-100 text-gray-700 px-8 py-3.5 rounded-xl hover:bg-gray-200 transition-all font-semibold"
+                                    >
+                                        ✕ বাতিল করুন
+                                    </button>
+                                )}
+                            </div>
+                        </form>
+                    </div>
+
+                    {/* Categories List */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
+                        <h2 className="text-2xl font-bold text-gray-900 mb-6">📋 সকল ক্যাটাগরি</h2>
+                        {loading ? (
+                            <div className="text-center py-20">
+                                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0F3A47] mx-auto"></div>
+                            </div>
+                        ) : categories.length === 0 ? (
+                            <div className="text-center py-20 text-gray-500">কোন ক্যাটাগরি পাওয়া যায়নি</div>
+                        ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {categories.map((category) => (
+                                    <div key={category._id} className="border-2 border-gray-100 rounded-xl p-5 hover:shadow-lg transition-all">
+                                        <div className="flex items-start justify-between mb-3">
+                                            <h3 className="text-lg font-bold text-gray-900">{category.icon} {category.name}</h3>
+                                            <span className={'px-3 py-1 rounded-full text-xs font-bold ' + (
+                                                category.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                                            )}>
+                                                {category.status === 'active' ? '✓ একটিভ' : '✕ সাসপেন্ড'}
+                                            </span>
+                                        </div>
+                                        {category.subcategories && category.subcategories.length > 0 && (
+                                            <div className="mb-4">
+                                                <p className="text-xs text-gray-500 mb-2">সাবক্যাটাগরি: {category.subcategories.length}টি</p>
+                                                <div className="flex flex-wrap gap-1">
+                                                    {category.subcategories.slice(0, 3).map((sub, idx) => (
+                                                        <span key={idx} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
+                                                            {sub}
+                                                        </span>
+                                                    ))}
+                                                    {category.subcategories.length > 3 && (
+                                                        <span className="text-xs text-gray-500">+{category.subcategories.length - 3} আরও</span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        )}
+                                        <div className="flex gap-2">
+                                            <button
+                                                onClick={() => {
+                                                    setEditingCategory(category);
+                                                    setCategoryForm({
+                                                        name: category.name,
+                                                        icon: category.icon || '',
+                                                        subcategories: category.subcategories || [],
+                                                        status: category.status
+                                                    });
+                                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                                }}
+                                                className="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-all text-sm font-semibold"
+                                            >
+                                                ✏️ এডিট
+                                            </button>
+                                            <button
+                                                onClick={() => handleDeleteCategory(category._id)}
+                                                className="flex-1 bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-all text-sm font-semibold"
+                                            >
+                                                🗑️ ডিলিট
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </>
+            )}
+
+            {/* Entries Tab */}
+            {activeTab === 'entries' && (
+                <>
+                    {/* Entry Form */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8 mb-8">
+                        <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                            {editingEntry ? '✏️ এন্ট্রি আপডেট করুন' : '➕ নতুন এন্ট্রি যুক্ত করুন'}
+                        </h2>
+                        <form onSubmit={handleEntrySubmit} className="space-y-6">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                        ক্যাটাগরি <span className="text-red-500">*</span>
+                                    </label>
+                                    <select
+                                        value={entryForm.categoryId}
+                                        onChange={(e) => {
+                                            const selectedCat = categories.find(c => c._id === e.target.value);
+                                            setEntryForm({
+                                                ...entryForm,
+                                                categoryId: e.target.value,
+                                                categoryName: selectedCat?.name || '',
+                                                subcategoryName: ''
+                                            });
+                                        }}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                    >
+                                        <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+                                        {categories.filter(c => c.status === 'active').map(cat => (
+                                            <option key={cat._id} value={cat._id}>{cat.name}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                        সাবক্যাটাগরি {entryForm.categoryId && categories.find(c => c._id === entryForm.categoryId)?.subcategories?.length > 0 && <span className="text-red-500">*</span>}
+                                    </label>
+                                    {!entryForm.categoryId ? (
+                                        <div className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl bg-gray-50 text-gray-500 flex items-center">
+                                            প্রথমে ক্যাটাগরি নির্বাচন করুন
+                                        </div>
+                                    ) : categories.find(c => c._id === entryForm.categoryId)?.subcategories?.length === 0 ? (
+                                        <div className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl bg-gray-50 text-gray-500 flex items-center">
+                                            এই ক্যাটাগরিতে কোন সাবক্যাটাগরি নেই
+                                        </div>
+                                    ) : (
+                                        <select
+                                            value={entryForm.subcategoryName}
+                                            onChange={(e) => setEntryForm({ ...entryForm, subcategoryName: e.target.value })}
+                                            className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        >
+                                            <option value="">সাবক্যাটাগরি নির্বাচন করুন</option>
+                                            {categories.find(c => c._id === entryForm.categoryId)?.subcategories?.map((sub, idx) => (
+                                                <option key={idx} value={sub}>{sub}</option>
+                                            ))}
+                                        </select>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                        নাম <span className="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={entryForm.name}
+                                        onChange={(e) => setEntryForm({ ...entryForm, name: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="নাম লিখুন"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">পদবী/উপাধি</label>
+                                    <input
+                                        type="text"
+                                        value={entryForm.designation}
+                                        onChange={(e) => setEntryForm({ ...entryForm, designation: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="পদবী লিখুন"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">যোগ্যতা</label>
+                                    <input
+                                        type="text"
+                                        value={entryForm.qualification}
+                                        onChange={(e) => setEntryForm({ ...entryForm, qualification: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="যোগ্যতা লিখুন"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">ফোন নম্বর</label>
+                                    <input
+                                        type="tel"
+                                        value={entryForm.phone}
+                                        onChange={(e) => setEntryForm({ ...entryForm, phone: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="ফোন নম্বর"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">ইমেইল</label>
+                                    <input
+                                        type="email"
+                                        value={entryForm.email}
+                                        onChange={(e) => setEntryForm({ ...entryForm, email: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="ইমেইল"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">ঠিকানা</label>
+                                    <input
+                                        type="text"
+                                        value={entryForm.address}
+                                        onChange={(e) => setEntryForm({ ...entryForm, address: e.target.value })}
+                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                        placeholder="ঠিকানা"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">বিবরণ</label>
+                                <textarea
+                                    value={entryForm.description}
+                                    onChange={(e) => setEntryForm({ ...entryForm, description: e.target.value })}
+                                    className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all resize-none"
+                                    placeholder="বিস্তারিত বিবরণ"
+                                    rows="3"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">ছবি</label>
+                                <input
+                                    id="entryImageUpload"
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={handleImageChange}
+                                    className="hidden"
+                                />
+                                <label
+                                    htmlFor="entryImageUpload"
+                                    className="flex items-center justify-center gap-3 w-full px-4 py-8 border-2 border-dashed border-gray-300 rounded-xl hover:border-[#0F3A47] hover:bg-gray-50 transition-all cursor-pointer group"
+                                >
+                                    <div className="text-center">
+                                        <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-[#0F3A47] to-[#1a5a6b] rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                            </svg>
+                                        </div>
+                                        <p className="text-gray-700 font-semibold mb-1">ছবি আপলোড করুন</p>
+                                        <p className="text-gray-500 text-sm">ক্লিক করুন (সর্বোচ্চ ৫MB)</p>
+                                    </div>
+                                </label>
+                                {imagePreview && (
+                                    <div className="mt-4 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                        <p className="text-sm font-semibold text-gray-700 mb-3">ইমেজ প্রিভিউ:</p>
+                                        <img src={imagePreview} alt="Preview" className="w-full h-64 object-cover rounded-lg" />
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="flex gap-3 pt-4">
+                                <button
+                                    type="submit"
+                                    disabled={uploading}
+                                    className="flex-1 bg-[#0F3A47] text-white px-8 py-3.5 rounded-xl hover:bg-[#0D3140] transition-all disabled:opacity-50 font-semibold shadow-lg"
+                                >
+                                    {uploading ? 'প্রসেসিং...' : editingEntry ? '✓ আপডেট করুন' : '+ এন্ট্রি যুক্ত করুন'}
+                                </button>
+                                {editingEntry && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setEditingEntry(null);
+                                            setEntryForm({
+                                                categoryId: '',
+                                                categoryName: '',
+                                                subcategoryName: '',
+                                                name: '',
+                                                image: null,
+                                                designation: '',
+                                                qualification: '',
+                                                address: '',
+                                                phone: '',
+                                                email: '',
+                                                description: '',
+                                                status: 'active'
+                                            });
+                                            setImagePreview(null);
+                                        }}
+                                        className="flex-1 bg-gray-100 text-gray-700 px-8 py-3.5 rounded-xl hover:bg-gray-200 transition-all font-semibold"
+                                    >
+                                        ✕ বাতিল করুন
+                                    </button>
+                                )}
+                            </div>
+                        </form>
+                    </div>
+
+                    {/* Filters */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-8">
+                        <h3 className="text-lg font-bold text-gray-900 mb-4">🔍 ফিল্টার</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <select
+                                value={selectedCategory || ''}
+                                onChange={(e) => {
+                                    setSelectedCategory(e.target.value);
+                                    setSelectedSubcategory('');
+                                }}
+                                className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                            >
+                                <option value="">সকল ক্যাটাগরি</option>
+                                {categories.map(cat => (
+                                    <option key={cat._id} value={cat._id}>{cat.name}</option>
+                                ))}
+                            </select>
+                            <select
+                                value={selectedSubcategory}
+                                onChange={(e) => setSelectedSubcategory(e.target.value)}
+                                className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                disabled={!selectedCategory}
+                            >
+                                <option value="">সকল সাবক্যাটাগরি</option>
+                                {selectedCategory && categories.find(c => c._id === selectedCategory)?.subcategories?.map((sub, idx) => (
+                                    <option key={idx} value={sub}>{sub}</option>
+                                ))}
+                            </select>
                         </div>
                     </div>
-                </main>
-            </div>
 
-            {/* Overlay for mobile */}
-            {sidebarOpen && (
-                <div
-                    className="fixed inset-0 z-40 bg-black bg-opacity-50 lg:hidden"
-                    onClick={() => setSidebarOpen(false)}
-                ></div>
+                    {/* Entries List */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
+                        <div className="flex justify-between items-center mb-6">
+                            <h2 className="text-2xl font-bold text-gray-900">📝 সকল এন্ট্রি</h2>
+                            <span className="bg-[#0F3A47] text-white px-4 py-2 rounded-full text-sm font-bold">
+                                মোট: {filteredEntries.length}
+                            </span>
+                        </div>
+                        {filteredEntries.length === 0 ? (
+                            <div className="text-center py-20 text-gray-500">কোন এন্ট্রি পাওয়া যায়নি</div>
+                        ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                                {filteredEntries.map((entry) => (
+                                    <div key={entry._id} className="border-2 border-gray-100 rounded-xl overflow-hidden hover:shadow-xl transition-all">
+                                        {entry.image && (
+                                            <div className="h-48 bg-gray-200">
+                                                <img src={entry.image} alt={entry.name} className="w-full h-full object-cover" />
+                                            </div>
+                                        )}
+                                        <div className="p-5">
+                                            <div className="flex items-start justify-between mb-3">
+                                                <div>
+                                                    <h3 className="text-lg font-bold text-gray-900">{entry.name}</h3>
+                                                    {entry.designation && (
+                                                        <p className="text-sm text-gray-600">{entry.designation}</p>
+                                                    )}
+                                                </div>
+                                                <span className={'px-3 py-1 rounded-full text-xs font-bold ' + (
+                                                    entry.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                                                )}>
+                                                    {entry.status === 'active' ? '✓' : '✕'}
+                                                </span>
+                                            </div>
+                                            <div className="space-y-1 mb-4 text-sm">
+                                                <p className="text-gray-600">
+                                                    <span className="font-semibold">ক্যাটাগরি:</span> {entry.categoryName}
+                                                </p>
+                                                <p className="text-gray-600">
+                                                    <span className="font-semibold">সাবক্যাটাগরি:</span> {entry.subcategoryName}
+                                                </p>
+                                                {entry.qualification && (
+                                                    <p className="text-gray-600">
+                                                        <span className="font-semibold">যোগ্যতা:</span> {entry.qualification}
+                                                    </p>
+                                                )}
+                                                {entry.phone && (
+                                                    <p className="text-gray-600">
+                                                        <span className="font-semibold">ফোন:</span> {entry.phone}
+                                                    </p>
+                                                )}
+                                                {entry.address && (
+                                                    <p className="text-gray-600 line-clamp-2">
+                                                        <span className="font-semibold">ঠিকানা:</span> {entry.address}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div className="flex gap-2">
+                                                <button
+                                                    onClick={() => {
+                                                        setEditingEntry(entry);
+                                                        setEntryForm({
+                                                            categoryId: entry.categoryId,
+                                                            categoryName: entry.categoryName,
+                                                            subcategoryName: entry.subcategoryName,
+                                                            name: entry.name,
+                                                            image: null,
+                                                            designation: entry.designation || '',
+                                                            qualification: entry.qualification || '',
+                                                            address: entry.address || '',
+                                                            phone: entry.phone || '',
+                                                            email: entry.email || '',
+                                                            description: entry.description || '',
+                                                            status: entry.status
+                                                        });
+                                                        setImagePreview(entry.image);
+                                                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                                                    }}
+                                                    className="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-all text-sm font-semibold"
+                                                >
+                                                    ✏️ এডিট
+                                                </button>
+                                                <button
+                                                    onClick={() => handleDeleteEntry(entry._id)}
+                                                    className="flex-1 bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-all text-sm font-semibold"
+                                                >
+                                                    🗑️ ডিলিট
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </>
             )}
         </div>
     );
