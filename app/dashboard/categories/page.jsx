@@ -223,8 +223,12 @@ const CategoriesPage = () => {
                 setCategoryForm({ name: '', icon: '', subcategories: [], status: 'active' });
                 setEditingCategory(null);
                 fetchCategories();
+            } else {
+                const errorData = await response.json();
+                Swal.fire('ব্যর্থ!', errorData.message || 'সেভ করতে ব্যর্থ হয়েছে!', 'error');
             }
         } catch (error) {
+            console.error('Error saving category:', error);
             Swal.fire('ব্যর্থ!', 'সেভ করতে ব্যর্থ হয়েছে!', 'error');
         }
     };
@@ -257,12 +261,19 @@ const CategoriesPage = () => {
             }
 
             const entryData = {
-                ...entryForm,
-                image: imageUrl
+                categoryId: entryForm.categoryId,
+                categoryName: entryForm.categoryName,
+                subcategoryName: entryForm.subcategoryName || '',
+                name: entryForm.name,
+                image: imageUrl,
+                designation: entryForm.designation || '',
+                qualification: entryForm.qualification || '',
+                address: entryForm.address || '',
+                phone: entryForm.phone || '',
+                email: entryForm.email || '',
+                description: entryForm.description || '',
+                status: entryForm.status || 'active'
             };
-
-            delete entryData.image;
-            entryData.image = imageUrl;
 
             let response;
             if (editingEntry) {
@@ -298,8 +309,12 @@ const CategoriesPage = () => {
                 setImagePreview(null);
                 setEditingEntry(null);
                 fetchEntries();
+            } else {
+                const errorData = await response.json();
+                Swal.fire('ব্যর্থ!', errorData.message || 'সেভ করতে ব্যর্থ হয়েছে!', 'error');
             }
         } catch (error) {
+            console.error('Error saving entry:', error);
             Swal.fire('ব্যর্থ!', 'সেভ করতে ব্যর্থ হয়েছে!', 'error');
         } finally {
             setUploading(false);

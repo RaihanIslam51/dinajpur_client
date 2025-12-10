@@ -1,153 +1,107 @@
 'use client';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 const Allcategory = () => {
-    const categories = [
-     
-        {
-            id: 9,
-            name: 'রক্ত',
-            icon: '/icons/blood.png',
-            link: '/blood',
-            bgLight: 'bg-red-50',
-        },
-             {
-            id: 17,
-            name: 'মিস্ত্রি সেবা',
-            icon: '/icons/mechanic.png',
-            link: 'category/mistri',
-            bgLight: 'bg-slate-50',
-        },
-    
-        {
-            id: 11,
-            name: 'বিবাহ সেবা',
-            icon: '/icons/couple.png',
-            link: 'category/wedding',
-            bgLight: 'bg-pink-50',
-        },
-        {
-            id: 12,
-            name: 'গাড়ি ভাড়া',
-            icon: '/icons/car-wash.png',
-            link: 'category/car-rent',
-            bgLight: 'bg-blue-50',
-        },
-         {
-            id: 14,
-            name: 'থানা পুলিশ',
-            icon: '/icons/policeman.png',
-            link: '/police',
-            bgLight: 'bg-gray-50',
-        },
-           {
-            id: 22,
-            name: 'হোটেল',
-            icon: '/icons/5-stars.png',
-            link: '/hotel',
-            bgLight: 'bg-amber-50',
-        },
-          {
-            id: 23,
-            name: 'রেস্টুরেন্ট ',
-            icon: '/icons/restaurant.png',
-            link: '/restaurant',
-            bgLight: 'bg-orange-50',
-        },
-          {
-            id: 15,
-            name: 'পৌর সেবা',
-            icon: '/icons/municipal.png',
-            link: '/municipal',
-            bgLight: 'bg-green-50',
-        },
-           {
-            id: 25,
-            name: 'শিক্ষা প্রতিষ্ঠান',
-            icon: '/icons/university.png',
-            link: 'category/education',
-            bgLight: 'bg-sky-50',
-        },
-         {
-            id: 21,
-            name: 'শিক্ষক',
-            icon: '/icons/teacher.png',
-            link: '/teacher',
-            bgLight: 'bg-teal-50',
-        },
-            {
-            id: 10,
-            name: 'ডায়াগনস্টিক সেবা',
-            icon: '/icons/diagnostics.png',
-            link: '/diagnostic',
-            bgLight: 'bg-cyan-50',
-        },
-        {
-            id: 13,
-            name: 'কুরিয়ার সেবা',
-            icon: '/icons/delivery-courier.png',
-            link: '/courier',
-            bgLight: 'bg-orange-50',
-        },
-          {
-            id: 4,
-            name: 'ট্রেন',
-            icon: '/icons/train.png',
-            link: '/train',
-            bgLight: 'bg-purple-50',
-        },
-       
-      
-        {
-            id: 16,
-            name: 'বিদ্যুৎ অফিস',
-            icon: '/icons/idea.png',
-            link: '/electricity',
-            bgLight: 'bg-yellow-50',
-        },
-   
-        {
-            id: 18,
-            name: 'জরুরি সেবা',
-            icon: '/icons/service.png',
-            link: '/emergency',
-            bgLight: 'bg-red-50',
-        },
-        {
-            id: 19,
-            name: 'চাকরি',
-            icon: '/icons/job.png',
-            link: '/job',
-            bgLight: 'bg-indigo-50',
-        },
-        {
-            id: 20,
-            name: 'উদ্যোক্তা',
-            icon: '/icons/entrepreneur.png',
-            link: '/entrepreneur',
-            bgLight: 'bg-purple-50',
-        },
-       
-     
-      
-        {
-            id: 24,
-            name: 'ফ্ল্যাট ও জমি',
-            icon: '/icons/office.png',
-            link: '/property',
-            bgLight: 'bg-lime-50',
-        },
-     
-        {
-            id: 26,
-            name: 'আজকের সৈয়দপুর',
-            icon: '/icons/newspaper.png',
-            link: '/news',
-            bgLight: 'bg-violet-50',
-        },
-    ];
+    const [categories, setCategories] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    // Generate slug from category name (supports Bengali)
+    const getCategorySlug = (name) => {
+        return name
+            .toLowerCase()
+            .trim()
+            .replace(/\s+/g, '-')
+            .replace(/[^\w\u0980-\u09FF\-]+/g, '')
+            .replace(/\-\-+/g, '-');
+    };
+
+    // Map category names to icon filenames
+    const getCategoryIcon = (name) => {
+        const iconMap = {
+            'ডাক্তার': 'doctor.png',
+            'হাসপাতাল': 'hospital.png',
+            'বাস সেবা': 'bus.png',
+            'গাড়ি ভাড়া': 'car-wash.png',
+            'আজকের বাজার দর': 'market.png',
+            'দর্শনীয় স্থান': 'park.png',
+            'বাসা ভাড়া': 'residential.png',
+            'কেনাকাটা': 'shop.png',
+            'ফায়ার সার্ভিস': 'car.png',
+            'রক্ত সেবা': 'blood.png',
+            'মিস্ত্রি সেবা': 'mechanic.png',
+            'বিবাহ সেবা': 'couple.png',
+            'থানা পুলিশ': 'policeman.png',
+            'হোটেল': '5-stars.png',
+            'রেস্টুরেন্ট': 'restaurant.png',
+            'পৌরসেবা': 'municipal.png',
+            'শিক্ষা প্রতিষ্ঠান': 'university.png',
+            'শিক্ষক তালিকা': 'teacher.png',
+            'ডায়াগনস্টিক সেন্টার': 'diagnostics.png',
+            'কুরিয়ার সেবা': 'delivery-courier.png',
+            'ট্রেন সেবা': 'train.png',
+            'বিদ্যুৎ অফিস': 'idea.png',
+            'জরুরি সেবা': 'service.png',
+            'চাকরি তথ্য': 'job.png',
+            'উদ্যোক্তা কর্নার': 'entrepreneur.png',
+            'ফ্ল্যাট ও জমি': 'office.png',
+        };
+        return iconMap[name] || 'default.png';
+    };
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        // Define top categories that are shown in Topcategory
+                        const topCategoryNames = [
+                            'ডাক্তার',
+                            'হাসপাতাল',
+                            'বাস সেবা',
+                            'আজকের বাজার দর',
+                            'দর্শনীয় স্থান',
+                            'বাসা ভাড়া',
+                            'কেনাকাটা',
+                            'ফায়ার সার্ভিস'
+                        ];
+                        
+                        // Filter active categories excluding the top categories
+                        const activeCategories = data.data
+                            .filter(cat => cat.status === 'active' && !topCategoryNames.includes(cat.name));
+                        
+                        setCategories(activeCategories);
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching categories:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchCategories();
+    }, []);
+
+    if (loading) {
+        return (
+            <section className="py-4 sm:py-6 md:py-8">
+                <div className="mx-auto">
+                    <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-3 sm:gap-4 md:gap-5">
+                        {[...Array(18)].map((_, idx) => (
+                            <div key={idx} className="flex flex-col items-center justify-center animate-pulse">
+                                <div className="mb-3 sm:mb-4 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-md bg-gray-200"></div>
+                                <div className="h-4 w-16 bg-gray-200 rounded"></div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+    }
 
     return (
         <section className="py-4 sm:py-6 md:py-8 ">
@@ -158,38 +112,41 @@ const Allcategory = () => {
                 <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-3 sm:gap-4 md:gap-5">
                     {categories.map((category) => (
                         <Link
-                            href={category.link}
-                            key={category.id}
-                            className="group"
+                            href={`/category/${getCategorySlug(category.name)}`}
+                            key={category._id}
+                            className="group block"
                         >
-                                
-                                {/* Content */}
-                                <div className="relative  flex flex-col items-center justify-center ">
-                                    {/* Icon Container */}
-                                    <div className={`mb-3 sm:mb-4 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-md flex items-center justify-center`}>
-                                        <Image
-                                            src={category.icon}
-                                            alt={category.name}
-                                            width={80}
-                                            height={80}
-                                            className="w-full h-full object-contain"
-                                        />
-                                    </div>
-                                    
-                                    {/* Category Name */}
-                                    <h3 className="text-xs sm:text-sm md:text-base lg:text-sm font-bold text-gray-800  text-center transition-colors duration-300 leading-snug px-1">
-                                        {category.name}
-                                    </h3>
-
-                                    {/* Hover Arrow */}
-                                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-2">
-                                        <svg className="w-5 h-5 text-white animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-                                        </svg>
-                                    </div>
+                            {/* Content */}
+                            <div className="relative flex flex-col items-center justify-center">
+                                {/* Icon Container */}
+                                <div className="mb-3 sm:mb-4 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-md flex items-center justify-center">
+                                    <Image
+                                        src={`/icons/${getCategoryIcon(category.name)}`}
+                                        alt={category.name}
+                                        width={80}
+                                        height={80}
+                                        className="w-full h-full object-contain"
+                                        onError={(e) => {
+                                            e.target.src = '/icons/default.png';
+                                        }}
+                                    />
                                 </div>
-
                                 
+                                {/* Category Name */}
+                                <h3 className="text-xs sm:text-sm md:text-base lg:text-sm font-bold text-gray-800 text-center transition-colors duration-300 leading-snug px-1">
+                                    {category.name}
+                                </h3>
+                                
+                                {/* Subcategory Count Badge */}
+                                {category.subcategories && category.subcategories.length > 0 && (
+                                    <span className="mt-1 text-[10px] text-blue-600 font-medium flex items-center gap-1">
+                                        {category.subcategories.length} উপবিভাগ
+                                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </span>
+                                )}
+                            </div>
                         </Link>
                     ))}
                 </div>

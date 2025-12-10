@@ -53,7 +53,7 @@ const Navbar = () => {
 
     const navLinks = [
         { href: '/about', label: 'আমাদের সম্পর্কে' },
-        ...(user ? [{ href: '/dashboard', label: 'ড্যাশবোর্ড' }] : []),
+        ...(user && user.role === 'admin' ? [{ href: '/dashboard', label: 'ড্যাশবোর্ড' }] : []),
     ];
 
     const quickLinks = [
@@ -65,40 +65,39 @@ const Navbar = () => {
 
     return (
         <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-            isScrolled
-                ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-100'
-                : 'bg-white/90 backdrop-blur-sm'
+            isScrolled ? 'bg-white shadow-md' : 'bg-white'
         }`}>
-            <div className="container mx-auto ">
+            <div className="container mx-auto px-1 sm:px-1 lg:px-1">
                 <div className="flex justify-between items-center h-16">
                     {/* Logo */}
-                    <Link href="/" className="flex items-center space-x-3 group">
-                        <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-shadow duration-300">
+                    <Link href="/" className="flex items-center space-x-2">
+                        <div className="w-9 h-9 rounded-lg overflow-hidden">
                             <Image
                                 src="/logo1.png"
-                                alt="MidNight Saidpur Logo"
-                                width={40}
-                                height={40}
+                                alt="MidNight Saidpur"
+                                width={36}
+                                height={36}
                                 className="w-full h-full object-cover"
                             />
                         </div>
-                        <div className="hidden sm:block">
-                            <span className="text-xl font-bold bg-gradient-to-r from-[#0F3A47] to-[#22C55E] bg-clip-text text-transparent">
-                                মিডনাইট সৈয়দপুর
-                            </span>
-                        </div>
+                        <span className="text-lg font-bold text-gray-900">
+                            মিডনাইট সৈয়দপুর
+                        </span>
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center space-x-8">
+                    <div className="hidden md:flex items-center space-x-8">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="text-gray-700 hover:text-[#0F3A47] font-medium transition-colors duration-200 relative group"
+                                className={`text-sm font-medium transition-colors ${
+                                    pathname === link.href
+                                        ? 'text-[#0F3A47]'
+                                        : 'text-gray-600 hover:text-[#0F3A47]'
+                                }`}
                             >
                                 {link.label}
-                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0F3A47] group-hover:w-full transition-all duration-200"></span>
                             </Link>
                         ))}
 
@@ -106,38 +105,44 @@ const Navbar = () => {
                         <div className="relative">
                             <button
                                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                className="flex items-center space-x-2 text-gray-700 hover:text-[#0F3A47] font-medium transition-colors duration-200"
+                                className="flex items-center space-x-1 text-sm font-medium text-gray-600 hover:text-[#0F3A47] transition-colors"
                             >
                                 <span>আরও</span>
                                 <ChevronDownIcon />
                             </button>
 
                             {isDropdownOpen && (
-                                <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
-                                    {quickLinks.map((link, index) => (
-                                        <Link
-                                            key={index}
-                                            href={link.href}
-                                            target={link.external ? '_blank' : '_self'}
-                                            rel={link.external ? 'noopener noreferrer' : ''}
-                                            onClick={() => setIsDropdownOpen(false)}
-                                            className="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-[#0F3A47] transition-colors duration-200"
-                                        >
-                                            <span className="text-lg">{link.icon}</span>
-                                            <span className="font-medium">{link.label}</span>
-                                        </Link>
-                                    ))}
-                                </div>
+                                <>
+                                    <div 
+                                        className="fixed inset-0 z-10" 
+                                        onClick={() => setIsDropdownOpen(false)}
+                                    ></div>
+                                    <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-20">
+                                        {quickLinks.map((link, index) => (
+                                            <Link
+                                                key={index}
+                                                href={link.href}
+                                                target={link.external ? '_blank' : '_self'}
+                                                rel={link.external ? 'noopener noreferrer' : ''}
+                                                onClick={() => setIsDropdownOpen(false)}
+                                                className="flex items-center space-x-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                                            >
+                                                <span className="text-base">{link.icon}</span>
+                                                <span>{link.label}</span>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </>
                             )}
                         </div>
                     </div>
 
-                    {/* Sign In Button or Profile Icon */}
+                    {/* Right Side Actions */}
                     <div className="flex items-center space-x-4">
                         {user ? (
                             <Link
                                 href="/profile"
-                                className="flex items-center justify-center w-10 h-10 bg-[#0F3A47] text-white rounded-full hover:bg-[#0D3440] transition-colors duration-200"
+                                className="flex items-center justify-center w-9 h-9 bg-[#0F3A47] text-white rounded-full hover:bg-[#0D3440] transition-colors"
                                 aria-label="Profile"
                             >
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -147,7 +152,7 @@ const Navbar = () => {
                         ) : (
                             <Link
                                 href="/auth/login"
-                                className="hidden sm:inline-flex items-center px-6 py-2.5 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                                className="hidden sm:inline-flex items-center px-4 py-2 bg-[#0F3A47] text-white text-sm font-medium rounded-lg hover:bg-[#0D3440] transition-colors"
                             >
                                 সাইন ইন
                             </Link>
@@ -156,7 +161,7 @@ const Navbar = () => {
                         {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="lg:hidden p-2 rounded-lg text-gray-700 hover:text-[#0F3A47] hover:bg-gray-100 transition-colors duration-200"
+                            className="md:hidden p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
                             aria-label="Toggle menu"
                         >
                             {isMobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
@@ -166,61 +171,56 @@ const Navbar = () => {
 
                 {/* Mobile Menu */}
                 {isMobileMenuOpen && (
-                    <div className="lg:hidden border-t border-gray-100 bg-white/95 backdrop-blur-sm">
-                        <div className="px-4 py-6 space-y-4">
-                            {/* Mobile Nav Links */}
-                            <div className="space-y-2">
-                                {navLinks.map((link) => (
-                                    <Link
-                                        key={link.href}
-                                        href={link.href}
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="block px-4 py-3 text-gray-700 hover:text-[#0F3A47] hover:bg-gray-50 rounded-lg font-medium transition-colors duration-200"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                ))}
-                            </div>
-
-                            {/* Mobile Quick Links */}
-                            <div className="border-t border-gray-100 pt-4 space-y-2">
-                                <p className="text-sm font-semibold text-gray-900 mb-3">দ্রুত লিঙ্ক</p>
-                                {quickLinks.map((link, index) => (
-                                    <Link
-                                        key={index}
-                                        href={link.href}
-                                        target={link.external ? '_blank' : '_self'}
-                                        rel={link.external ? 'noopener noreferrer' : ''}
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:text-[#0F3A47] hover:bg-gray-50 rounded-lg transition-colors duration-200"
-                                    >
-                                        <span className="text-lg">{link.icon}</span>
-                                        <span className="font-medium">{link.label}</span>
-                                    </Link>
-                                ))}
-                            </div>
-
-                            {/* Mobile Sign In or Profile */}
-                            <div className="border-t border-gray-100 pt-4">
-                                {user ? (
-                                    <Link
-                                        href="/profile"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="block w-full text-center px-6 py-3 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md"
-                                    >
-                                        প্রোফাইল
-                                    </Link>
-                                ) : (
-                                    <Link
-                                        href="/auth/login"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="block w-full text-center px-6 py-3 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md"
-                                    >
-                                        সাইন ইন
-                                    </Link>
-                                )}
-                            </div>
+                    <div className="md:hidden border-t border-gray-200 py-4">
+                        <div className="space-y-1">
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className={`block px-4 py-2.5 text-sm font-medium rounded-lg transition-colors ${
+                                        pathname === link.href
+                                            ? 'text-[#0F3A47] bg-gray-50'
+                                            : 'text-gray-600 hover:bg-gray-50'
+                                    }`}
+                                >
+                                    {link.label}
+                                </Link>
+                            ))}
                         </div>
+
+                        {/* Mobile Quick Links */}
+                        <div className="mt-4 pt-4 border-t border-gray-200 space-y-1">
+                            <p className="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                                দ্রুত লিঙ্ক
+                            </p>
+                            {quickLinks.map((link, index) => (
+                                <Link
+                                    key={index}
+                                    href={link.href}
+                                    target={link.external ? '_blank' : '_self'}
+                                    rel={link.external ? 'noopener noreferrer' : ''}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="flex items-center space-x-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 rounded-lg transition-colors"
+                                >
+                                    <span className="text-base">{link.icon}</span>
+                                    <span>{link.label}</span>
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* Mobile Sign In */}
+                        {!user && (
+                            <div className="mt-4 pt-4 border-t border-gray-200 px-4">
+                                <Link
+                                    href="/auth/login"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="block w-full text-center px-4 py-2.5 bg-[#0F3A47] text-white text-sm font-medium rounded-lg hover:bg-[#0D3440] transition-colors"
+                                >
+                                    সাইন ইন
+                                </Link>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

@@ -3,7 +3,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: var(--color-background-dark);
+    
     --color-surface: var(--color-surface-dark);
     --color-text-primary: #f1f5f9;
     --color-text-secondary: #cbd5e1;
@@ -12,7 +12,7 @@
 }
 
 body {
-  background: var(--color-background);
+  
   color: var(--color-text-primary);
   font-family: var(--font-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
