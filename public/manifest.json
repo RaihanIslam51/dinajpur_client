@@ -1,0 +1,29 @@
+{
+  "name": "সৈয়দপুর",
+  "short_name": "সৈয়দপুর",
+  "description": "সৈয়দপুরবাসীর জন্য সম্পূর্ণ ডিজিটাল সমাধান",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0F3A47",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "utilities"],
+  "lang": "bn",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false
+}

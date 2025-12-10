@@ -1,8 +1,16 @@
+'use client';
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
 const Footer = () => {
+    const pathname = usePathname();
+
+    // Hide footer in admin dashboard
+    if (pathname.startsWith('/dashboard')) {
+        return null;
+    }
     const currentYear = new Date().getFullYear();
 
     const footerLinks = {

@@ -2,6 +2,7 @@
 import React, { useState, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Swal from 'sweetalert2';
 
 // Icon Components
 const UserIcon = () => (
@@ -66,7 +67,7 @@ const SigninPage = () => {
         }));
     }, []);
 
-    const handleFileChange = useCallback((e) => {
+    const handleFileChange = useCallback(async (e) => {
         const file = e.target.files[0];
         if (file) {
             setFormData(prev => ({
@@ -74,12 +75,28 @@ const SigninPage = () => {
                 profilePic: file
             }));
 
-            // Create preview
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                setPreviewImage(e.target.result);
-            };
-            reader.readAsDataURL(file);
+            // Upload to ImageBB
+            const formDataImg = new FormData();
+            formDataImg.append('image', file);
+
+            try {
+                const response = await fetch('https://api.imgbb.com/1/upload?key=d62bb6fc6a1368232fc9efdb9d473807', {
+                    method: 'POST',
+                    body: formDataImg,
+                });
+                const result = await response.json();
+                if (result.success) {
+                    setPreviewImage(result.data.display_url);
+                    setFormData(prev => ({
+                        ...prev,
+                        profilePic: result.data.display_url
+                    }));
+                } else {
+                    console.error('Image upload failed');
+                }
+            } catch (error) {
+                console.error('Error uploading image:', error);
+            }
         }
     }, []);
 
@@ -87,12 +104,121 @@ const SigninPage = () => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        // Simulate API call
-        setTimeout(() => {
-            console.log('Form submitted:', formData);
+        try {
+            // Validate form data before sending
+            if (!formData.name || !formData.phone) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'সতর্কতা!',
+                    text: 'নাম এবং ফোন নম্বর প্রয়োজন।',
+                    confirmButtonText: 'ঠিক আছে'
+                });
+                setIsSubmitting(false);
+                return;
+            }
+
+            if (!formData.gender) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'সতর্কতা!',
+                    text: 'লিঙ্গ নির্বাচন করুন।',
+                    confirmButtonText: 'ঠিক আছে'
+                });
+                setIsSubmitting(false);
+                return;
+            }
+
+            if (!formData.occupation) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'সতর্কতা!',
+                    text: 'পেশা নির্বাচন করুন।',
+                    confirmButtonText: 'ঠিক আছে'
+                });
+                setIsSubmitting(false);
+                return;
+            }
+
+            const requestData = {
+                name: formData.name,
+                phone: formData.phone,
+                gender: formData.gender,
+                occupation: formData.occupation,
+                profilePic: formData.profilePic,
+                role: 'user',
+                status: 'active',
+            };
+
+            console.log('Sending registration data:', requestData);
+
+            const apiUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users`;
+            console.log('API URL:', apiUrl);
+            
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(requestData),
+            });
+
+            console.log('Response status:', response.status);
+            const result = await response.json();
+            console.log('Server response:', result);
+
+            if (response.ok && result.success) {
+                // Store user data in localStorage
+                const userData = {
+                    name: formData.name,
+                    phone: formData.phone,
+                    gender: formData.gender,
+                    occupation: formData.occupation,
+                    profilePic: formData.profilePic,
+                    role: 'user',
+                    status: 'active',
+                    _id: result.data.insertedId
+                };
+                localStorage.setItem('user', JSON.stringify(userData));
+                
+                console.log('User created successfully. Data saved to database.');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'সফল!',
+                    text: 'আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।',
+                    confirmButtonText: 'ঠিক আছে'
+                }).then(() => {
+                    window.location.href = '/';
+                });
+            } else {
+                console.error('Registration failed:', result);
+                
+                // Translate common error messages to Bengali
+                let errorMessage = result.message || 'অ্যাকাউন্ট তৈরি করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
+                
+                if (result.message && result.message.includes('already exists')) {
+                    errorMessage = 'এই নাম এবং ফোন নম্বর দিয়ে একটি অ্যাকাউন্ট ইতিমধ্যে রয়েছে। অনুগ্রহ করে লগইন করুন বা ভিন্ন তথ্য ব্যবহার করুন।';
+                } else if (result.message && result.message.includes('required')) {
+                    errorMessage = 'সকল প্রয়োজনীয় তথ্য পূরণ করুন।';
+                }
+                
+                Swal.fire({
+                    icon: 'error',
+                    title: 'ত্রুটি!',
+                    text: errorMessage,
+                    confirmButtonText: 'ঠিক আছে'
+                });
+            }
+        } catch (error) {
+            console.error('Error during registration:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'ত্রুটি!',
+                text: `একটি ত্রুটি ঘটেছে: ${error.message}। অনুগ্রহ করে আবার চেষ্টা করুন।`,
+                confirmButtonText: 'ঠিক আছে'
+            });
+        } finally {
             setIsSubmitting(false);
-            // Handle success/error here
-        }, 2000);
+        }
     };
 
     const removeProfilePic = () => {
@@ -113,7 +239,7 @@ const SigninPage = () => {
 
                         {/* Sign In Button */}
                         <Link
-                            href="auth/login"
+                            href="/auth/login"
                             className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-[#0F3A47] hover:bg-[#0F3A47] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0F3A47] transition-colors duration-200"
                         >
                             সাইন ইন
@@ -234,6 +360,7 @@ const SigninPage = () => {
                                     type="radio"
                                     name="gender"
                                     value="male"
+                                    required
                                     checked={formData.gender === 'male'}
                                     onChange={handleInputChange}
                                     className="w-4 h-4 text-[#0F3A47] focus:ring-[#0F3A47] border-gray-300"
@@ -245,6 +372,7 @@ const SigninPage = () => {
                                     type="radio"
                                     name="gender"
                                     value="female"
+                                    required
                                     checked={formData.gender === 'female'}
                                     onChange={handleInputChange}
                                     className="w-4 h-4 text-[#0F3A47] focus:ring-[#0F3A47] border-gray-300"
@@ -273,7 +401,7 @@ const SigninPage = () => {
                             >
                                 <option value="">আপনার পেশা নির্বাচন করুন</option>
                                 {occupations.map((occupation) => (
-                                    <option key={occupation} value={occupation.toLowerCase()}>
+                                    <option key={occupation} value={occupation}>
                                         {occupation}
                                     </option>
                                 ))}

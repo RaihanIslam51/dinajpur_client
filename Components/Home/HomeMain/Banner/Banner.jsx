@@ -1,39 +1,38 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 
 const Banner = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [bannerData, setBannerData] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    const bannerData = [
-        {
-            id: 1,
-            image: 'https://i.ibb.co.com/S4zQS9ns/Banner.jpg',
-            title: 'আপনার শহর, আপনার সঙ্গী',
-            subtitle: 'সৈয়দপুরের প্রাণচাঞ্চল্য, সুবিধা আর সেবা—সবকিছু এখন এক প্ল্যাটফর্মে।',
-            description: 'সৈয়দপুরে মানুষের জন্য তৈরি এক আধুনিক ডিজিটাল প্ল্যাটফর্ম। স্থানীয় খবর থেকে শুরু করে প্রয়োজনীয় সেবা, যাতায়াত তথ্য, ব্যবসা, চাকরি ও কমিউনিটির সব আপডেট—এক নজরে, এক জায়গায়',
-        
-        },
-        {
-            id: 2,
-            image: 'https://i.ibb.co.com/Kjt9fBcp/Banner1.jpg',
-            title: 'নতুনভাবে দেখুন প্রিয় সৈয়দপুর',
-            subtitle: 'প্রিয় শহরের প্রতিটি মুহূর্তকে আরও স্মার্টভাবে উপভোগ করার আধুনিক ডিজিটাল গেটওয়ে',
-            description: 'স্মার্ট সৈয়দপুরের স্বপ্নকে আরও এক ধাপ এগিয়ে নিতে আমরা এনেছি মিড নাইট সৈয়দপুর। শহরের সেবা, তথ্য, সুযোগ ও মানুষের সংযোগ—সবকিছু এখন আপনার হাতের মুঠোয়, সুন্দর বাংলা ভাষায়',
-          
-        },
-         {
-            id: 3,
-            image: 'https://i.ibb.co.com/Kjt9fBcp/Banner1.jpg',
-            title: 'স্মার্ট সৈয়দপুর — সবার জন্য, সহজে',
-            subtitle: 'যেখানে আপনার শহর, সেখানেই আপনার প্রয়োজন—সবকিছুই সাজানো এক জায়গায়',
-            description: 'আপনার শহরের প্রতিটি প্রয়োজন, সহজ ব্যবহারযোগ্য এক প্ল্যাটফর্মে সুন্দরভাবে সাজানো। প্রযুক্তির ছোঁয়ায় শহরের সবার জীবনকে করতে চায় আরও স্বচ্ছ, দ্রুত ও সুবিধাজনক',
-          
-        },
-    ];
+    // Fetch banners from database
+    useEffect(() => {
+        const fetchBanners = async () => {
+            try {
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/banners`);
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.data.length > 0) {
+                        // Filter only active banners
+                        const activeBanners = data.data.filter(banner => banner.status === 'active');
+                        setBannerData(activeBanners);
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching banners:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchBanners();
+    }, []);
 
     useEffect(() => {
+        if (bannerData.length === 0) return;
+        
         const timer = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % bannerData.length);
         }, 5000);
@@ -53,12 +52,36 @@ const Banner = () => {
         setCurrentSlide((prev) => (prev - 1 + bannerData.length) % bannerData.length);
     };
 
+    // Show loading state
+    if (loading) {
+        return (
+            <div className="relative w-full h-[210px] sm:h-[300px] md:h-[350px] lg:h-[450px] xl:h-[550px] overflow-hidden rounded-md sm:rounded-lg md:rounded-xl shadow-2xl bg-gray-200 flex items-center justify-center">
+                <div className="text-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0F3A47] mx-auto mb-4"></div>
+                    <p className="text-gray-600">লোড হচ্ছে...</p>
+                </div>
+            </div>
+        );
+    }
+
+    // Show message if no banners
+    if (bannerData.length === 0) {
+        return (
+            <div className="relative w-full h-[210px] sm:h-[300px] md:h-[350px] lg:h-[450px] xl:h-[550px] overflow-hidden rounded-md sm:rounded-lg md:rounded-xl shadow-2xl bg-linear-to-r from-[#0F3A47] to-[#1a5a6b] flex items-center justify-center">
+                <div className="text-center text-white">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-2">কোন ব্যানার পাওয়া যায়নি</h2>
+                    <p className="text-gray-200">শীঘ্রই নতুন ব্যানার যোগ করা হবে</p>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="relative w-full h-[210px] sm:h-[300px] md:h-[350px] lg:h-[450px] xl:h-[550px] overflow-hidden rounded-md sm:rounded-lg md:rounded-xl shadow-2xl">
             {/* Banner Slides */}
             {bannerData.map((banner, index) => (
                 <div
-                    key={banner.id}
+                    key={banner._id}
                     className={`absolute inset-0 transition-opacity duration-1000 ${
                         index === currentSlide ? 'opacity-100' : 'opacity-0'
                     }`}
@@ -66,7 +89,7 @@ const Banner = () => {
                     {/* Background Image */}
                     <div className="relative w-full h-full">
                         <Image
-                            src={banner.image}
+                            src={banner.imageUrl}
                             alt={banner.title}
                             fill
                             priority={index === 0}
@@ -84,24 +107,19 @@ const Banner = () => {
                             <div className="max-w-full sm:max-w-xl md:max-w-2xl lg:max-w-3xl">
                                 {/* Title with gradient and shadow */}
                                 <h1 className="text-2xl text-white sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold mb-2 sm:mb-3 md:mb-4 animate-fade-in leading-tight">
-                                    <span className="">
+                                    <span>
                                         {banner.title}
                                     </span>
                                 </h1>
                                 
                                 {/* Subtitle with glow effect */}
-                                <h2 className="text-base md:hidden sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-4  ">
-                                    <span className="text-white ">
-                                        {banner.subtitle}
-                                    </span>
-                                </h2>
-                                
-                                {/* Description with better readability */}
-                                <p className="text-xs hidden sm:text-sm md:text-base lg:text-lg text-gray-100 mb-4 sm:mb-6 md:mb-8 leading-relaxed animate-fade-in-delay-2 line-clamp-2 sm:line-clamp-3 md:line-clamp-none font-medium backdrop-blur-[2px] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] max-w-prose">
-                                    {banner.description}
-                                </p>
-
-                                
+                                {banner.subtitle && (
+                                    <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-4">
+                                        <span className="text-white animate-fade-in-delay-1">
+                                            {banner.subtitle}
+                                        </span>
+                                    </h2>
+                                )}
                             </div>
                         </div>
                     </div>

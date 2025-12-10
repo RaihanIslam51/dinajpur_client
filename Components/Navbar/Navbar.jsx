@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
 // Simplified Icons
 const MenuIcon = () => (
@@ -23,9 +24,11 @@ const ChevronDownIcon = () => (
 );
 
 const Navbar = () => {
+    const pathname = usePathname();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [user, setUser] = useState(null);
 
     const handleScroll = useCallback(() => {
         setIsScrolled(window.scrollY > 10);
@@ -36,16 +39,28 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, [handleScroll]);
 
+    useEffect(() => {
+        const storedUser = localStorage.getItem('user');
+        if (storedUser) {
+            setUser(JSON.parse(storedUser));
+        }
+    }, []);
+
+    // Hide navbar in admin dashboard
+    if (pathname.startsWith('/dashboard')) {
+        return null;
+    }
+
     const navLinks = [
-       
         { href: '/about', label: 'আমাদের সম্পর্কে' },
-        { href: '/dashboard', label: 'ড্যাশবোর্ড' },
+        ...(user ? [{ href: '/dashboard', label: 'ড্যাশবোর্ড' }] : []),
     ];
 
     const quickLinks = [
-        { label: 'যোগাযোগ', href: '/contact', icon: '📞' },
-        { label: 'সাহায্য', href: '/help', icon: '❓' },
-        { label: 'ফেসবুক', href: 'https://facebook.com/midnightsaidpur', icon: '📘', external: true },
+        { icon: '🏥', label: 'হাসপাতাল', href: '/hospital' },
+        { icon: '🚑', label: 'এম্বুলেন্স', href: '/ambulance' },
+        { icon: '🏦', label: 'ব্যাংক', href: '/bank' },
+        { icon: '📚', label: 'শিক্ষা', href: '/education' },
     ];
 
     return (
@@ -117,14 +132,26 @@ const Navbar = () => {
                         </div>
                     </div>
 
-                    {/* Sign In Button */}
+                    {/* Sign In Button or Profile Icon */}
                     <div className="flex items-center space-x-4">
-                        <Link
-                            href="/auth/login"
-                            className="hidden sm:inline-flex items-center px-6 py-2.5 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
-                        >
-                            সাইন ইন
-                        </Link>
+                        {user ? (
+                            <Link
+                                href="/profile"
+                                className="flex items-center justify-center w-10 h-10 bg-[#0F3A47] text-white rounded-full hover:bg-[#0D3440] transition-colors duration-200"
+                                aria-label="Profile"
+                            >
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </Link>
+                        ) : (
+                            <Link
+                                href="/auth/login"
+                                className="hidden sm:inline-flex items-center px-6 py-2.5 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                            >
+                                সাইন ইন
+                            </Link>
+                        )}
 
                         {/* Mobile Menu Button */}
                         <button
@@ -173,28 +200,30 @@ const Navbar = () => {
                                 ))}
                             </div>
 
-                            {/* Mobile Sign In */}
+                            {/* Mobile Sign In or Profile */}
                             <div className="border-t border-gray-100 pt-4">
-                                <Link
-                                    href="/auth/login"
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="block w-full text-center px-6 py-3 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md"
-                                >
-                                    সাইন ইন
-                                </Link>
+                                {user ? (
+                                    <Link
+                                        href="/profile"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="block w-full text-center px-6 py-3 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md"
+                                    >
+                                        প্রোফাইল
+                                    </Link>
+                                ) : (
+                                    <Link
+                                        href="/auth/login"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="block w-full text-center px-6 py-3 bg-[#0F3A47] text-white font-semibold rounded-lg hover:bg-[#0D3440] transition-all duration-200 shadow-md"
+                                    >
+                                        সাইন ইন
+                                    </Link>
+                                )}
                             </div>
                         </div>
                     </div>
                 )}
             </div>
-
-            {/* Click outside to close dropdown */}
-            {isDropdownOpen && (
-                <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setIsDropdownOpen(false)}
-                ></div>
-            )}
         </nav>
     );
 };

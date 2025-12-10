@@ -15,7 +15,7 @@ const page = () => {
         {
             id: 2,
             name: 'পাইলস বিশেষজ্ঞ',
-            icon: '/doctor/doctor1.png',
+            icon: '/doctor/surgery-tools.png',
             link: '/category/doctor/piles',
             bgLight: 'bg-orange-50',
         },

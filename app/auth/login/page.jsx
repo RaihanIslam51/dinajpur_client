@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
+import Swal from 'sweetalert2';
 
 // Icon Components
 const UserIcon = () => (
@@ -41,12 +42,49 @@ const LoginPage = () => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        // Simulate API call
-        setTimeout(() => {
-            console.log('Login submitted:', formData);
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: formData.name,
+                    phone: formData.phone,
+                }),
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                localStorage.setItem('user', JSON.stringify(result.user));
+                Swal.fire({
+                    icon: 'success',
+                    title: 'সফল!',
+                    text: 'লগইন সফল হয়েছে।',
+                    confirmButtonText: 'ঠিক আছে'
+                }).then(() => {
+                    window.location.href = '/';
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'ত্রুটি!',
+                    text: result.message || 'লগইন ব্যর্থ হয়েছে। নাম এবং ফোন নম্বর যাচাই করুন।',
+                    confirmButtonText: 'ঠিক আছে'
+                });
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'ত্রুটি!',
+                text: 'একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+                confirmButtonText: 'ঠিক আছে'
+            });
+        } finally {
             setIsSubmitting(false);
-            // Handle success/error here
-        }, 2000);
+        }
     };
 
     return (
