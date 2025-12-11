@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import Swal from 'sweetalert2';
 
 const CategoryDetailPage = () => {
     const params = useParams();
@@ -15,6 +16,22 @@ const CategoryDetailPage = () => {
     const [showSubcategoryList, setShowSubcategoryList] = useState(false);
     const [selectedEntry, setSelectedEntry] = useState(null);
     const [showModal, setShowModal] = useState(false);
+    const [showAddForm, setShowAddForm] = useState(false);
+    const [uploading, setUploading] = useState(false);
+    const [formData, setFormData] = useState({
+        name: '',
+        designation: '',
+        qualification: '',
+        phone: '',
+        email: '',
+        address: '',
+        description: '',
+        image: null,
+        categoryId: '',
+        categoryName: '',
+        subcategoryName: ''
+    });
+    const [imagePreview, setImagePreview] = useState(null);
 
     // Map category names to icon filenames
     const getCategoryIcon = (name) => {
@@ -120,6 +137,14 @@ const CategoryDetailPage = () => {
                     if (foundCategory) {
                         setCategory(foundCategory);
                         
+                        // Pre-fill form data with category info
+                        setFormData(prev => ({
+                            ...prev,
+                            categoryId: foundCategory._id,
+                            categoryName: foundCategory.name,
+                            subcategoryName: selectedSubcategory !== 'all' ? selectedSubcategory : ''
+                        }));
+                        
                         // Check if category has subcategories and no subcategory is selected
                         const subcategoryParam = searchParams.get('subcategory');
                         if (foundCategory.subcategories && foundCategory.subcategories.length > 0 && !subcategoryParam) {
@@ -154,6 +179,152 @@ const CategoryDetailPage = () => {
         }
     };
 
+    const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    const handleImageChange = async (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            // Show preview
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setImagePreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+
+            // Upload to ImgBB
+            setUploading(true);
+            const formDataImg = new FormData();
+            formDataImg.append('image', file);
+
+            try {
+                const response = await fetch('https://api.imgbb.com/1/upload?key=d62bb6fc6a1368232fc9efdb9d473807', {
+                    method: 'POST',
+                    body: formDataImg,
+                });
+                const result = await response.json();
+                if (result.success) {
+                    setFormData(prev => ({
+                        ...prev,
+                        image: result.data.display_url
+                    }));
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'আপলোড ব্যর্থ!',
+                        text: 'ছবি আপলোড করতে ব্যর্থ হয়েছে!',
+                        confirmButtonText: 'ঠিক আছে',
+                        confirmButtonColor: '#0F3A47'
+                    });
+                }
+            } catch (error) {
+                console.error('Error uploading image:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'ত্রুটি!',
+                    text: 'ছবি আপলোড করতে সমস্যা হয়েছে!',
+                    confirmButtonText: 'ঠিক আছে',
+                    confirmButtonColor: '#0F3A47'
+                });
+            } finally {
+                setUploading(false);
+            }
+        }
+    };
+
+    const handleSubmitEntry = async (e) => {
+        e.preventDefault();
+        setUploading(true);
+
+        try {
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+            
+            const now = new Date();
+            const submissionData = {
+                categoryId: formData.categoryId,
+                categoryName: formData.categoryName,
+                subcategoryName: formData.subcategoryName || '',
+                name: formData.name,
+                image: formData.image || '',
+                designation: formData.designation || '',
+                qualification: formData.qualification || '',
+                address: formData.address,
+                phone: formData.phone,
+                email: formData.email || '',
+                description: formData.description || '',
+                status: 'active',
+                createdAt: now.toISOString(),
+                updatedAt: now.toISOString()
+            };
+
+            console.log('Submitting data:', submissionData);
+            
+            const response = await fetch(apiBaseUrl + '/api/categories/entries', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(submissionData),
+            });
+
+            if (response.ok) {
+                // Reset form
+                setFormData({
+                    name: '',
+                    designation: '',
+                    qualification: '',
+                    phone: '',
+                    email: '',
+                    address: '',
+                    description: '',
+                    image: null,
+                    categoryId: category._id,
+                    categoryName: category.name,
+                    subcategoryName: selectedSubcategory !== 'all' ? selectedSubcategory : ''
+                });
+                setImagePreview(null);
+                setShowAddForm(false);
+                
+                // Refresh entries
+                fetchCategoryAndEntries();
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'সফল!',
+                    text: 'তথ্য সফলভাবে যোগ করা হয়েছে!',
+                    confirmButtonText: 'ঠিক আছে',
+                    confirmButtonColor: '#0F3A47',
+                    timer: 2000,
+                    timerProgressBar: true
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'ব্যর্থ!',
+                    text: 'তথ্য যোগ করতে ব্যর্থ হয়েছে!',
+                    confirmButtonText: 'ঠিক আছে',
+                    confirmButtonColor: '#0F3A47'
+                });
+            }
+        } catch (error) {
+            console.error('Error submitting entry:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'ত্রুটি!',
+                text: 'একটি ত্রুটি ঘটেছে! আবার চেষ্টা করুন।',
+                confirmButtonText: 'ঠিক আছে',
+                confirmButtonColor: '#0F3A47'
+            });
+        } finally {
+            setUploading(false);
+        }
+    };
+
     const filteredEntries = entries.filter(entry => {
         // First check: Entry must match the current category
         const matchesCategory = entry.categoryId === category?._id;
@@ -163,16 +334,24 @@ const CategoryDetailPage = () => {
                                    entry.subcategoryName === selectedSubcategory ||
                                    (!entry.subcategoryName && selectedSubcategory === 'all');
         
-        // Third check: If search query exists, entry must match the search
-        const matchesSearch = !searchQuery || 
-                            entry.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            (entry.designation && entry.designation.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                            (entry.qualification && entry.qualification.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                            (entry.address && entry.address.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                            (entry.phone && entry.phone.includes(searchQuery)) ||
-                            (entry.email && entry.email.toLowerCase().includes(searchQuery.toLowerCase()));
+        // Third check: If search query exists, entry must match the search (case-insensitive)
+        if (!searchQuery) {
+            return matchesCategory && matchesSubcategory;
+        }
         
-        // All three conditions must be true
+        const searchLower = searchQuery.toLowerCase().trim();
+        const matchesSearch = 
+            (entry.name && entry.name.toLowerCase().includes(searchLower)) ||
+            (entry.designation && entry.designation.toLowerCase().includes(searchLower)) ||
+            (entry.qualification && entry.qualification.toLowerCase().includes(searchLower)) ||
+            (entry.address && entry.address.toLowerCase().includes(searchLower)) ||
+            (entry.phone && entry.phone.replace(/\s+/g, '').includes(searchLower.replace(/\s+/g, ''))) ||
+            (entry.email && entry.email.toLowerCase().includes(searchLower)) ||
+            (entry.description && entry.description.toLowerCase().includes(searchLower)) ||
+            (entry.subcategoryName && entry.subcategoryName.toLowerCase().includes(searchLower)) ||
+            (entry.categoryName && entry.categoryName.toLowerCase().includes(searchLower));
+        
+        // All conditions must be true
         return matchesCategory && matchesSubcategory && matchesSearch;
     });
 
@@ -286,33 +465,58 @@ const CategoryDetailPage = () => {
             </div> */}
 
             <div className="container mx-auto px-4 py-8">
-                {/* Search Bar */}
+                {/* Search Bar & Filters */}
                 <div className="mb-6">
-                    <div className="relative max-w-2xl mt-3 mx-auto">
-                        <input
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="নাম বা পদবী অনুসন্ধান করুন..."
-                            className="w-full text-black px-4 py-2.5 pl-11 pr-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent transition-all text-sm"
-                        />
-                        <svg 
-                            className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" 
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24"
-                        >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                        {searchQuery && (
-                            <button
-                                onClick={() => setSearchQuery('')}
-                                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                            >
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                    <div className="max-w-4xl mx-auto space-y-4">
+                        {/* Search Input */}
+                        <div className="relative">
+                            <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+                                <svg 
+                                    className={`w-5 h-5 transition-colors ${searchQuery ? 'text-[#0F3A47]' : 'text-gray-400'}`}
+                                    fill="none" 
+                                    stroke="currentColor" 
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                                 </svg>
-                            </button>
+                            </div>
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="নাম, পদবী, যোগ্যতা, ঠিকানা, ফোন নম্বর অনুসন্ধান করুন..."
+                                className="w-full text-gray-900 px-4 py-3.5 pl-12 pr-24 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all text-base shadow-sm hover:border-gray-300"
+                            />
+                            {searchQuery && (
+                                <button
+                                    onClick={() => setSearchQuery('')}
+                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-lg transition-colors text-sm font-medium"
+                                >
+                                    Clear
+                                </button>
+                            )}
+                        </div>
+
+                        {/* Results Count */}
+                        {(searchQuery || selectedSubcategory !== 'all') && (
+                            <div className="flex items-center justify-between px-2">
+                                <p className="text-sm text-gray-600">
+                                    <span className="font-semibold text-[#0F3A47]">{filteredEntries.length}</span>
+                                    {' '}টি ফলাফল পাওয়া গেছে
+                                    {searchQuery && <span className="text-gray-500"> "{searchQuery}" এর জন্য</span>}
+                                </p>
+                                {(searchQuery || selectedSubcategory !== 'all') && (
+                                    <button
+                                        onClick={() => {
+                                            setSearchQuery('');
+                                            setSelectedSubcategory('all');
+                                        }}
+                                        className="text-sm text-[#0F3A47] hover:text-[#1a5a6b] font-medium transition-colors"
+                                    >
+                                        সব দেখুন →
+                                    </button>
+                                )}
+                            </div>
                         )}
                     </div>
                 </div>
@@ -462,8 +666,8 @@ const CategoryDetailPage = () => {
 
                 {/* Modal */}
                 {showModal && selectedEntry && (
-                    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onClick={() => setShowModal(false)}>
-                        <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+                    <div className="fixed inset-0 bg-white/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowModal(false)}>
+                        <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
                             {/* Modal Header */}
                             <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
                                 <h2 className="text-xl font-bold text-gray-900">বিস্তারিত তথ্য</h2>
@@ -629,6 +833,194 @@ const CategoryDetailPage = () => {
                     </div>
                 )}
             </div>
+
+            {/* Floating Add Button */}
+            <button
+                onClick={() => setShowAddForm(true)}
+                className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-br from-[#0F3A47] to-[#1a5a6b] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:scale-110 z-40"
+                aria-label="Add new entry"
+            >
+                <svg className="w-8 h-8 transition-transform group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4"></path>
+                </svg>
+            </button>
+
+            {/* Add Entry Form Modal */}
+            {showAddForm && (
+                <div className="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowAddForm(false)}>
+                    <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+                        {/* Form Header */}
+                        <div className="sticky top-0 bg-gradient-to-r from-[#0F3A47] to-[#1a5a6b] text-white px-6 py-4 flex items-center justify-between rounded-t-2xl">
+                            <h2 className="text-xl font-bold">নতুন তথ্য যোগ করুন</h2>
+                            <button
+                                onClick={() => setShowAddForm(false)}
+                                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors"
+                            >
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        {/* Form Content */}
+                        <form onSubmit={handleSubmitEntry} className="p-6 space-y-4">
+                            {/* Image Upload */}
+                            <div className="flex flex-col items-center mb-6">
+                                <div className="relative w-32 h-32 mb-4">
+                                    {imagePreview ? (
+                                        <img src={imagePreview} alt="Preview" className="w-full h-full rounded-full object-cover border-4 border-[#0F3A47]" />
+                                    ) : (
+                                        <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center border-4 border-dashed border-gray-300">
+                                            <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                            </svg>
+                                        </div>
+                                    )}
+                                    <label className="absolute bottom-0 right-0 w-10 h-10 bg-[#0F3A47] rounded-full flex items-center justify-center cursor-pointer hover:bg-[#1a5a6b] transition-colors">
+                                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={handleImageChange}
+                                            className="hidden"
+                                        />
+                                    </label>
+                                </div>
+                                {uploading && <p className="text-sm text-blue-600">আপলোড হচ্ছে...</p>}
+                            </div>
+
+                            {/* Category & Subcategory Info */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-blue-50 rounded-lg">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-1">ক্যাটাগরি</label>
+                                    <p className="text-gray-900 font-medium">{category?.name}</p>
+                                </div>
+                                {selectedSubcategory !== 'all' && (
+                                    <div>
+                                        <label className="block text-sm font-semibold text-gray-700 mb-1">সাবক্যাটাগরি</label>
+                                        <p className="text-gray-900 font-medium">{selectedSubcategory}</p>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Name */}
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">নাম *</label>
+                                <input
+                                    type="text"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleInputChange}
+                                    required
+                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    placeholder="নাম লিখুন"
+                                />
+                            </div>
+
+                            {/* Designation */}
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">পদবী</label>
+                                <input
+                                    type="text"
+                                    name="designation"
+                                    value={formData.designation}
+                                    onChange={handleInputChange}
+                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    placeholder="পদবী লিখুন"
+                                />
+                            </div>
+
+                            {/* Qualification */}
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">শিক্ষাগত যোগ্যতা</label>
+                                <input
+                                    type="text"
+                                    name="qualification"
+                                    value={formData.qualification}
+                                    onChange={handleInputChange}
+                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    placeholder="শিক্ষাগত যোগ্যতা লিখুন"
+                                />
+                            </div>
+
+                            {/* Phone & Email */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">ফোন নম্বর *</label>
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        value={formData.phone}
+                                        onChange={handleInputChange}
+                                        required
+                                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                        placeholder="০১৭XXXXXXXX"
+                                    />
+                                </div>
+                                {/* <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">ইমেইল</label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleInputChange}
+                                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                        placeholder="email@example.com"
+                                    />
+                                </div> */}
+                            </div>
+
+                            {/* Address */}
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">ঠিকানা *</label>
+                                <input
+                                    type="text"
+                                    name="address"
+                                    value={formData.address}
+                                    onChange={handleInputChange}
+                                    required
+                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    placeholder="ঠিকানা লিখুন"
+                                />
+                            </div>
+
+                            {/* Description */}
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">বিবরণ</label>
+                                <textarea
+                                    name="description"
+                                    value={formData.description}
+                                    onChange={handleInputChange}
+                                    rows="4"
+                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent resize-none"
+                                    placeholder="অতিরিক্ত তথ্য লিখুন..."
+                                ></textarea>
+                            </div>
+
+                            {/* Submit Buttons */}
+                            <div className="flex gap-3 pt-4">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAddForm(false)}
+                                    className="flex-1 px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200 transition-colors"
+                                >
+                                    বাতিল
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={uploading}
+                                    className="flex-1 px-6 py-3 bg-gradient-to-r from-[#0F3A47] to-[#1a5a6b] text-white font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    {uploading ? 'সাবমিট হচ্ছে...' : 'সাবমিট করুন'}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
