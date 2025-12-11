@@ -17,68 +17,29 @@ const Topcategory = () => {
             .replace(/\-\-+/g, '-');
     };
 
-    // Map category names to icon filenames
-    const getCategoryIcon = (name) => {
-        const iconMap = {
-            'ডাক্তার': 'doctor.png',
-            'হাসপাতাল': 'hospital.png',
-            'বাস সেবা': 'bus.png',
-            'গাড়ি ভাড়া': 'car-wash.png',
-            'আজকের বাজার দর': 'market.png',
-            'দর্শনীয় স্থান': 'park.png',
-            'বাসা ভাড়া': 'residential.png',
-            'কেনাকাটা': 'shop.png',
-            'ফায়ার সার্ভিস': 'car.png',
-            'রক্ত সেবা': 'blood.png',
-            'মিস্ত্রি সেবা': 'mechanic.png',
-            'বিবাহ সেবা': 'couple.png',
-            'থানা পুলিশ': 'policeman.png',
-            'হোটেল': '5-stars.png',
-            'রেস্টুরেন্ট': 'restaurant.png',
-            'পৌরসেবা': 'municipal.png',
-            'শিক্ষা প্রতিষ্ঠান': 'university.png',
-            'শিক্ষক তালিকা': 'teacher.png',
-            'ডায়াগনস্টিক সেন্টার': 'diagnostics.png',
-            'কুরিয়ার সেবা': 'delivery-courier.png',
-            'ট্রেন সেবা': 'train.png',
-            'বিদ্যুৎ অফিস': 'idea.png',
-            'জরুরি সেবা': 'service.png',
-            'চাকরি তথ্য': 'job.png',
-            'উদ্যোক্তা কর্নার': 'entrepreneur.png',
-            'ফ্ল্যাট ও জমি': 'office.png',
-        };
-        return iconMap[name] || 'default.png';
+    // Get category icon from database
+    const getCategoryIcon = (category) => {
+        return category.icon || null;
     };
 
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories');
+                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+                    cache: 'no-store',
+                    headers: {
+                        'Cache-Control': 'no-cache'
+                    }
+                });
                 if (response.ok) {
                     const data = await response.json();
                     if (data.success) {
-                        // Define top categories to show
-                        const topCategoryNames = [
-                            'ডাক্তার',
-                            'হাসপাতাল',
-                            'বাস সেবা',
-                            'আজকের বাজার দর',
-                            'দর্শনীয় স্থান',
-                            'বাসা ভাড়া',
-                            'কেনাকাটা',
-                            'ফায়ার সার্ভিস'
-                        ];
+                        // Filter active categories that should be displayed in Topcategory
+                        const topCategories = data.data
+                            .filter(cat => cat.status === 'active' && (cat.displayIn === 'topcategory' || cat.displayIn === 'both'))
+                            .slice(0, 8); // Limit to 8 categories for top section
                         
-                        // Filter active categories that match the top category names
-                        const activeCategories = data.data
-                            .filter(cat => cat.status === 'active' && topCategoryNames.includes(cat.name));
-                        
-                        // Sort to maintain the order defined in topCategoryNames
-                        const sortedCategories = topCategoryNames
-                            .map(name => activeCategories.find(cat => cat.name === name))
-                            .filter(cat => cat !== undefined);
-                        
-                        setCategories(sortedCategories);
+                        setCategories(topCategories);
                     }
                 }
             } catch (error) {
@@ -125,16 +86,19 @@ const Topcategory = () => {
                             <div className="relative flex flex-col items-center justify-center">
                                 {/* Icon Container */}
                                 <div className="mb-3 sm:mb-4 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-md flex items-center justify-center">
-                                    <Image
-                                        src={`/icons/${getCategoryIcon(category.name)}`}
-                                        alt={category.name}
-                                        width={80}
-                                        height={80}
-                                        className="w-full h-full object-contain"
-                                        onError={(e) => {
-                                            e.target.src = '/icons/default.png';
-                                        }}
-                                    />
+                                    {getCategoryIcon(category) ? (
+                                        <Image
+                                            src={getCategoryIcon(category)}
+                                            alt={category.name}
+                                            width={80}
+                                            height={80}
+                                            className="w-full h-full object-contain"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full flex items-center justify-center text-4xl">
+                                            📂
+                                        </div>
+                                    )}
                                 </div>
                                 
                                 {/* Category Name */}

@@ -49,64 +49,17 @@ const CategoryDetailPage = () => {
         return iconMap[name] || 'default.png';
     };
 
-    // Map subcategory names to icon filenames
-    const getSubcategoryIcon = (subcategoryName, categoryName) => {
-        // For doctor subcategories
-        if (categoryName === 'ডাক্তার') {
-            const doctorIcons = {
-                'হৃদযন্ত্র বিষয়ক': 'doctor.png',
-                'সার্জারি বিষয়ক': 'doctor.png',
-                'ডেন্টিস্ট্রি': 'doctor.png',
-                'চর্ম ও যৌন রোগ বিষয়ক': 'doctor.png',
-                'ডায়াবেটিস ও হরমোন': 'doctor.png',
-                'নাক, কান ও গলা বিষয়ক': 'doctor.png',
-                'চক্ষু বিষয়ক': 'doctor.png',
-                'লিভার বিষয়ক': 'doctor.png',
-                'ইউরোলজি': 'doctor.png',
-                'গর্ভধারণ বিষয়ক': 'doctor.png',
-                'ঔষধ/খাবার': 'doctor.png',
-                'ল্যাপারো সার্জারি': 'doctor.png',
-                'কার্ডিওনিক বিষয়ক': 'doctor.png',
-                'কিডনি রোগ বিষয়ক': 'doctor.png',
-                'নিউরোলজি বিষয়ক': 'doctor.png',
-                'স্নায়ু রোগ বিষয়ক': 'doctor.png',
-                'পুষ্টি বিষয়ক': 'doctor.png',
-                'ক্যান্সার বিষয়ক': 'doctor.png',
-                'অর্থোপেডিক': 'doctor.png',
-                'ব্যথা বিষয়ক': 'doctor.png',
-                'শিশু রোগ বিষয়ক': 'doctor.png',
-                'ফিজিক্যাল মেডিসিন': 'doctor.png',
-                'ফিজিওথেরাপি': 'doctor.png',
-                'প্লাস্টিক সার্জারি': 'doctor.png',
-                'আচরণ, রক্তচাপ ইত্যাদি বিষয়ক': 'doctor.png',
-                'অ্যানেস্থেসিওলজি': 'doctor.png',
-                'পশু চিকিৎসক': 'doctor.png'
-            };
-            return doctorIcons[subcategoryName] || 'doctor.png';
+    // Get subcategory icon from database (supports both string and object format)
+    const getSubcategoryIcon = (subcategory) => {
+        if (typeof subcategory === 'string') {
+            return null; // No icon for old string format
         }
-        
-        // For mistri seba subcategories
-        if (categoryName === 'মিস্ত্রি সেবা') {
-            return 'mechanic.png';
-        }
-        
-        // For wedding service subcategories
-        if (categoryName === 'বিবাহ সেবা') {
-            return 'couple.png';
-        }
-        
-        // For car rent subcategories
-        if (categoryName === 'গাড়ি ভাড়া') {
-            return 'car-wash.png';
-        }
-        
-        // For education subcategories
-        if (categoryName === 'শিক্ষা প্রতিষ্ঠান') {
-            return 'university.png';
-        }
-        
-        // Default to category icon
-        return getCategoryIcon(categoryName);
+        return subcategory.icon || null;
+    };
+
+    // Get subcategory name (supports both string and object format)
+    const getSubcategoryName = (subcategory) => {
+        return typeof subcategory === 'string' ? subcategory : subcategory.name;
     };
 
     // Generate slug from category name (supports Bengali)
@@ -133,7 +86,12 @@ const CategoryDetailPage = () => {
         try {
             setLoading(true);
             // Fetch all categories to find the matching one
-            const categoriesResponse = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories');
+            const categoriesResponse = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+                cache: 'no-store',
+                headers: {
+                    'Cache-Control': 'no-cache'
+                }
+            });
             if (categoriesResponse.ok) {
                 const categoriesData = await categoriesResponse.json();
                 if (categoriesData.success) {
@@ -287,35 +245,42 @@ const CategoryDetailPage = () => {
 
                     {/* Subcategories Grid */}
                     <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-3 sm:gap-4 md:gap-5">
-                        {category.subcategories.map((subcategory, index) => (
-                            <Link
-                                key={index}
-                                href={`/category/${getCategorySlug(category.name)}?subcategory=${encodeURIComponent(subcategory)}`}
-                                className="group"
-                            >
-                                {/* Content */}
-                                <div className="relative flex flex-col items-center justify-center">
-                                    {/* Icon Container */}
-                                    <div className="mb-3 sm:mb-4 w-14 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-md flex items-center justify-center">
-                                        <Image
-                                            src={`/icons/${getSubcategoryIcon(subcategory, category.name)}`}
-                                            alt={subcategory}
-                                            width={80}
-                                            height={80}
-                                            className="w-full h-full object-contain"
-                                            onError={(e) => {
-                                                e.target.src = '/icons/default.png';
-                                            }}
-                                        />
+                        {category.subcategories.map((subcategory, index) => {
+                            const subName = getSubcategoryName(subcategory);
+                            const subIcon = getSubcategoryIcon(subcategory);
+                            return (
+                                <Link
+                                    key={index}
+                                    href={`/category/${getCategorySlug(category.name)}?subcategory=${encodeURIComponent(subName)}`}
+                                    className="group"
+                                >
+                                    {/* Content */}
+                                    <div className="relative flex flex-col items-center justify-center">
+                                        {/* Icon Container */}
+                                        <div className="mb-3 sm:mb-4 w-14 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-md flex items-center justify-center">
+                                            {subIcon ? (
+                                                <Image
+                                                    src={subIcon}
+                                                    alt={subName}
+                                                    width={80}
+                                                    height={80}
+                                                    className="w-full h-full object-contain"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full flex items-center justify-center text-3xl sm:text-4xl md:text-5xl">
+                                                    📂
+                                                </div>
+                                            )}
+                                        </div>
+                                        
+                                        {/* Subcategory Name */}
+                                        <h3 className="text-xs sm:text-sm md:text-base lg:text-sm font-bold text-gray-800 text-center transition-colors duration-300 leading-snug px-1">
+                                            {subName}
+                                        </h3>
                                     </div>
-                                    
-                                    {/* Subcategory Name */}
-                                    <h3 className="text-xs sm:text-sm md:text-base lg:text-sm font-bold text-gray-800 text-center transition-colors duration-300 leading-snug px-1">
-                                        {subcategory}
-                                    </h3>
-                                </div>
-                            </Link>
-                        ))}
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
             </div>

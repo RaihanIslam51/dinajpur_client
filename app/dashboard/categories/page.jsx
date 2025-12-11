@@ -17,6 +17,7 @@ const CategoriesPage = () => {
         name: '',
         icon: '',
         subcategories: [],
+        displayIn: 'allcategory',
         status: 'active'
     });
 
@@ -36,7 +37,12 @@ const CategoriesPage = () => {
     });
 
     const [imagePreview, setImagePreview] = useState(null);
+    const [categoryIconPreview, setCategoryIconPreview] = useState(null);
+    const [categoryIconFile, setCategoryIconFile] = useState(null);
     const [newSubcategory, setNewSubcategory] = useState('');
+    const [subcategoryIconFile, setSubcategoryIconFile] = useState(null);
+    const [subcategoryIconPreview, setSubcategoryIconPreview] = useState(null);
+    const [editingSubcategoryIndex, setEditingSubcategoryIndex] = useState(null);
 
     // Predefined categories with subcategories
     const predefinedCategories = [
@@ -142,6 +148,7 @@ const CategoriesPage = () => {
                             name: cat.name,
                             icon: '',
                             subcategories: cat.subcategories,
+                            displayIn: 'allcategory',
                             status: 'active'
                         }),
                     });
@@ -165,6 +172,38 @@ const CategoriesPage = () => {
             const reader = new FileReader();
             reader.onloadend = () => {
                 setImagePreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const handleCategoryIconChange = (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                Swal.fire('ত্রুটি!', 'ছবির সাইজ ৫MB এর বেশি হতে পারবে না!', 'error');
+                return;
+            }
+            setCategoryIconFile(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setCategoryIconPreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const handleSubcategoryIconChange = (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                Swal.fire('ত্রুটি!', 'ছবির সাইজ ৫MB এর বেশি হতে পারবে না!', 'error');
+                return;
+            }
+            setSubcategoryIconFile(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setSubcategoryIconPreview(reader.result);
             };
             reader.readAsDataURL(file);
         }
@@ -203,24 +242,45 @@ const CategoriesPage = () => {
         }
 
         try {
+            setUploading(true);
+            let iconUrl = categoryForm.icon;
+
+            // Upload icon to ImgBB if new icon selected
+            if (categoryIconFile) {
+                try {
+                    iconUrl = await uploadImageToImageBB(categoryIconFile);
+                } catch (error) {
+                    Swal.fire('ত্রুটি!', 'আইকন আপলোড করতে ব্যর্থ হয়েছে!', 'error');
+                    setUploading(false);
+                    return;
+                }
+            }
+
+            const categoryData = {
+                ...categoryForm,
+                icon: iconUrl
+            };
+
             let response;
             if (editingCategory) {
                 response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/' + editingCategory._id, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(categoryForm),
+                    body: JSON.stringify(categoryData),
                 });
             } else {
                 response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(categoryForm),
+                    body: JSON.stringify(categoryData),
                 });
             }
 
             if (response.ok) {
                 Swal.fire('সফল!', editingCategory ? 'ক্যাটাগরি আপডেট হয়েছে!' : 'ক্যাটাগরি যুক্ত হয়েছে!', 'success');
                 setCategoryForm({ name: '', icon: '', subcategories: [], status: 'active' });
+                setCategoryIconFile(null);
+                setCategoryIconPreview(null);
                 setEditingCategory(null);
                 fetchCategories();
             } else {
@@ -230,6 +290,8 @@ const CategoriesPage = () => {
         } catch (error) {
             console.error('Error saving category:', error);
             Swal.fire('ব্যর্থ!', 'সেভ করতে ব্যর্থ হয়েছে!', 'error');
+        } finally {
+            setUploading(false);
         }
     };
 
@@ -375,14 +437,95 @@ const CategoriesPage = () => {
         }
     };
 
-    const addSubcategory = () => {
-        if (newSubcategory.trim() && !categoryForm.subcategories.includes(newSubcategory.trim())) {
-            setCategoryForm({
-                ...categoryForm,
-                subcategories: [...categoryForm.subcategories, newSubcategory.trim()]
-            });
-            setNewSubcategory('');
+    const addSubcategory = async () => {
+        if (!newSubcategory.trim()) {
+            Swal.fire('ত্রুটি!', 'সাবক্যাটাগরি নাম আবশ্যক!', 'error');
+            return;
         }
+
+        // Check for duplicate only when adding new (not editing)
+        if (editingSubcategoryIndex === null) {
+            const existingSubcat = categoryForm.subcategories.find(
+                sub => (typeof sub === 'string' ? sub : sub.name) === newSubcategory.trim()
+            );
+            if (existingSubcat) {
+                Swal.fire('ত্রুটি!', 'এই সাবক্যাটাগরি ইতিমধ্যে যুক্ত আছে!', 'error');
+                return;
+            }
+        }
+
+        try {
+            let iconUrl = '';
+            
+            // If editing, keep existing icon if no new file selected
+            if (editingSubcategoryIndex !== null) {
+                const existingSub = categoryForm.subcategories[editingSubcategoryIndex];
+                iconUrl = typeof existingSub === 'string' ? '' : existingSub.icon || '';
+            }
+
+            if (subcategoryIconFile) {
+                Swal.fire({
+                    title: 'আপলোড হচ্ছে...',
+                    text: 'সাবক্যাটাগরি আইকন আপলোড হচ্ছে',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                iconUrl = await uploadImageToImageBB(subcategoryIconFile);
+                Swal.close();
+            }
+
+            const subcategoryObj = {
+                name: newSubcategory.trim(),
+                icon: iconUrl
+            };
+
+            if (editingSubcategoryIndex !== null) {
+                // Update existing subcategory
+                const updatedSubcategories = [...categoryForm.subcategories];
+                updatedSubcategories[editingSubcategoryIndex] = subcategoryObj;
+                setCategoryForm({
+                    ...categoryForm,
+                    subcategories: updatedSubcategories
+                });
+                Swal.fire('সফল!', 'সাবক্যাটাগরি আপডেট হয়েছে!', 'success');
+                setEditingSubcategoryIndex(null);
+            } else {
+                // Add new subcategory
+                setCategoryForm({
+                    ...categoryForm,
+                    subcategories: [...categoryForm.subcategories, subcategoryObj]
+                });
+                Swal.fire('সফল!', 'সাবক্যাটাগরি যুক্ত হয়েছে!', 'success');
+            }
+            
+            setNewSubcategory('');
+            setSubcategoryIconFile(null);
+            setSubcategoryIconPreview(null);
+        } catch (error) {
+            Swal.fire('ত্রুটি!', 'আইকন আপলোড করতে ব্যর্থ হয়েছে!', 'error');
+        }
+    };
+
+    const editSubcategory = (index) => {
+        const sub = categoryForm.subcategories[index];
+        const subName = typeof sub === 'string' ? sub : sub.name;
+        const subIcon = typeof sub === 'string' ? '' : sub.icon;
+        
+        setNewSubcategory(subName);
+        setEditingSubcategoryIndex(index);
+        
+        if (subIcon) {
+            setSubcategoryIconPreview(subIcon);
+        }
+    };
+
+    const cancelSubcategoryEdit = () => {
+        setNewSubcategory('');
+        setEditingSubcategoryIndex(null);
+        setSubcategoryIconFile(null);
+        setSubcategoryIconPreview(null);
     };
 
     const removeSubcategory = (index) => {
@@ -475,66 +618,239 @@ const CategoriesPage = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">আইকন</label>
-                                    <input
-                                        type="text"
-                                        value={categoryForm.icon}
-                                        onChange={(e) => setCategoryForm({ ...categoryForm, icon: e.target.value })}
-                                        className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
-                                        placeholder="আইকন (ঐচ্ছিক)"
-                                    />
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                        আইকন/ছবি আপলোড করুন
+                                    </label>
+                                    
+                                    {/* Professional Upload Design */}
+                                    {!(categoryIconPreview || categoryForm.icon) ? (
+                                        <div className="relative">
+                                            <input
+                                                id="categoryIconUpload"
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={handleCategoryIconChange}
+                                                className="hidden"
+                                            />
+                                            <label
+                                                htmlFor="categoryIconUpload"
+                                                className="flex flex-col items-center justify-center w-full h-32 px-4 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[#0F3A47] hover:bg-gray-50 transition-all group"
+                                            >
+                                                <div className="flex flex-col items-center justify-center">
+                                                    <div className="w-12 h-12 mb-2 bg-gradient-to-br from-[#0F3A47] to-[#1a5a6b] rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                                        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    <p className="text-sm font-semibold text-gray-700 mb-1">ক্লিক করে ছবি আপলোড করুন</p>
+                                                    <p className="text-xs text-gray-500">PNG, JPG, WebP (সর্বোচ্চ 5MB)</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    ) : (
+                                        <div className="relative group">
+                                            <div className="flex items-center gap-4 p-4 bg-gray-50 border-2 border-gray-200 rounded-xl">
+                                                <div className="relative flex-shrink-0">
+                                                    <img 
+                                                        src={categoryIconPreview || categoryForm.icon} 
+                                                        alt="Icon Preview" 
+                                                        className="w-20 h-20 object-contain rounded-lg border-2 border-white shadow-sm"
+                                                    />
+                                                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 rounded-lg transition-all"></div>
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-sm font-semibold text-gray-700 truncate">ক্যাটাগরি আইকন</p>
+                                                    <p className="text-xs text-gray-500 mt-1">আপলোড সম্পন্ন হয়েছে ✓</p>
+                                                </div>
+                                                <div className="flex gap-2">
+                                                    <label
+                                                        htmlFor="categoryIconUpload"
+                                                        className="px-3 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-all cursor-pointer"
+                                                    >
+                                                        পরিবর্তন
+                                                    </label>
+                                                    <input
+                                                        id="categoryIconUpload"
+                                                        type="file"
+                                                        accept="image/*"
+                                                        onChange={handleCategoryIconChange}
+                                                        className="hidden"
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setCategoryIconPreview(null);
+                                                            setCategoryIconFile(null);
+                                                            setCategoryForm({ ...categoryForm, icon: '' });
+                                                        }}
+                                                        className="px-3 py-2 bg-red-500 text-white text-sm font-medium rounded-lg hover:bg-red-600 transition-all"
+                                                    >
+                                                        মুছুন
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
+                            </div>
+
+                            {/* Display Location */}
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                    প্রদর্শন স্থান <span className="text-red-500">*</span>
+                                </label>
+                                <select
+                                    value={categoryForm.displayIn}
+                                    onChange={(e) => setCategoryForm({ ...categoryForm, displayIn: e.target.value })}
+                                    className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                    required
+                                >
+                                    <option value="topcategory">📌 টপ ক্যাটাগরি (প্রথম ৮টি)</option>
+                                    <option value="allcategory">📂 সকল ক্যাটাগরি</option>
+                                    <option value="both">🔄 উভয় স্থানে</option>
+                                </select>
+                                <p className="text-xs text-gray-500 mt-2">
+                                    💡 টপ ক্যাটাগরি: হোম পেজের উপরে ২ সারিতে দেখাবে | সকল ক্যাটাগরি: নিচের গ্রিডে দেখাবে
+                                </p>
                             </div>
 
                             {/* Subcategories */}
                             <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">সাবক্যাটাগরি</label>
-                                <div className="flex gap-2 mb-3">
-                                    <input
-                                        type="text"
-                                        value={newSubcategory}
-                                        onChange={(e) => setNewSubcategory(e.target.value)}
-                                        onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSubcategory())}
-                                        className="flex-1 text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
-                                        placeholder="সাবক্যাটাগরি যুক্ত করুন"
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={addSubcategory}
-                                        className="bg-green-500 text-white px-6 py-3 rounded-xl hover:bg-green-600 transition-all font-semibold"
-                                    >
-                                        ➕ যুক্ত করুন
-                                    </button>
-                                </div>
-                                <div className="flex flex-wrap gap-2">
-                                    {categoryForm.subcategories.map((sub, index) => (
-                                        <div key={index} className="bg-blue-100 text-blue-800 px-4 py-2 rounded-full flex items-center gap-2">
-                                            <span className="font-medium">{sub}</span>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                    সাবক্যাটাগরি
+                                    {editingSubcategoryIndex !== null && (
+                                        <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">✏️ আপডেট মোডে</span>
+                                    )}
+                                </label>
+                                <div className="space-y-3">
+                                    <div className="flex gap-2">
+                                        <input
+                                            type="text"
+                                            value={newSubcategory}
+                                            onChange={(e) => setNewSubcategory(e.target.value)}
+                                            onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSubcategory())}
+                                            className="flex-1 text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
+                                            placeholder="সাবক্যাটাগরি নাম লিখুন"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={addSubcategory}
+                                            className={"text-white px-6 py-3 rounded-xl transition-all font-semibold whitespace-nowrap " + (editingSubcategoryIndex !== null ? "bg-blue-500 hover:bg-blue-600" : "bg-green-500 hover:bg-green-600")}
+                                        >
+                                            {editingSubcategoryIndex !== null ? '✓ আপডেট করুন' : '➕ যুক্ত করুন'}
+                                        </button>
+                                        {editingSubcategoryIndex !== null && (
                                             <button
                                                 type="button"
-                                                onClick={() => removeSubcategory(index)}
-                                                className="text-red-600 hover:text-red-800 font-bold"
+                                                onClick={cancelSubcategoryEdit}
+                                                className="bg-gray-500 text-white px-6 py-3 rounded-xl hover:bg-gray-600 transition-all font-semibold whitespace-nowrap"
                                             >
-                                                ✕
+                                                ✕ বাতিল
                                             </button>
-                                        </div>
-                                    ))}
+                                        )}
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs text-gray-600 mb-2">সাবক্যাটাগরি আইকন (ঐচ্ছিক)</label>
+                                        
+                                        {/* Professional Subcategory Upload Design */}
+                                        {!subcategoryIconPreview ? (
+                                            <div className="relative">
+                                                <input
+                                                    id="subcategoryIconUpload"
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={handleSubcategoryIconChange}
+                                                    className="hidden"
+                                                />
+                                                <label
+                                                    htmlFor="subcategoryIconUpload"
+                                                    className="flex items-center justify-center gap-3 w-full px-4 py-3 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[#0F3A47] hover:bg-gray-50 transition-all group"
+                                                >
+                                                    <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                                                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path>
+                                                        </svg>
+                                                    </div>
+                                                    <div className="text-left">
+                                                        <p className="text-sm font-medium text-gray-700">আইকন যুক্ত করুন</p>
+                                                        <p className="text-xs text-gray-500">PNG, JPG (5MB পর্যন্ত)</p>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        ) : (
+                                            <div className="flex items-center gap-3 p-3 bg-green-50 border-2 border-green-200 rounded-xl">
+                                                <img 
+                                                    src={subcategoryIconPreview} 
+                                                    alt="Subcategory Icon Preview" 
+                                                    className="w-12 h-12 object-contain rounded-lg border-2 border-white shadow-sm flex-shrink-0"
+                                                />
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-xs font-semibold text-gray-700">আইকন প্রস্তুত</p>
+                                                    <p className="text-xs text-gray-500">আপলোড হবে সেভ করার পর</p>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setSubcategoryIconPreview(null);
+                                                        setSubcategoryIconFile(null);
+                                                    }}
+                                                    className="px-2 py-1 bg-red-500 text-white text-xs font-medium rounded-lg hover:bg-red-600 transition-all flex-shrink-0"
+                                                >
+                                                    ✕ মুছুন
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                                <div className="flex flex-wrap gap-2 mt-4">
+                                    {categoryForm.subcategories.map((sub, index) => {
+                                        const subName = typeof sub === 'string' ? sub : sub.name;
+                                        const subIcon = typeof sub === 'string' ? null : sub.icon;
+                                        const isEditing = editingSubcategoryIndex === index;
+                                        return (
+                                            <div key={index} className={"border-2 text-blue-800 px-3 py-2 rounded-lg flex items-center gap-2 " + (isEditing ? "bg-yellow-50 border-yellow-400" : "bg-blue-50 border-blue-200")}>
+                                                {subIcon && (
+                                                    <img src={subIcon} alt={subName} className="w-6 h-6 object-contain" />
+                                                )}
+                                                <span className="font-medium">{subName}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => editSubcategory(index)}
+                                                    className="text-blue-600 hover:text-blue-800 font-bold ml-1"
+                                                    title="এডিট করুন"
+                                                >
+                                                    ✏️
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => removeSubcategory(index)}
+                                                    className="text-red-600 hover:text-red-800 font-bold"
+                                                    title="ডিলিট করুন"
+                                                >
+                                                    ✕
+                                                </button>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </div>
 
                             <div className="flex gap-3 pt-4">
                                 <button
                                     type="submit"
-                                    className="flex-1 bg-[#0F3A47] text-white px-8 py-3.5 rounded-xl hover:bg-[#0D3140] transition-all font-semibold shadow-lg"
+                                    disabled={uploading}
+                                    className="flex-1 bg-[#0F3A47] text-white px-8 py-3.5 rounded-xl hover:bg-[#0D3140] transition-all font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    {editingCategory ? '✓ আপডেট করুন' : '+ ক্যাটাগরি যুক্ত করুন'}
+                                    {uploading ? '⏳ আপলোড হচ্ছে...' : (editingCategory ? '✓ আপডেট করুন' : '+ ক্যাটাগরি যুক্ত করুন')}
                                 </button>
                                 {editingCategory && (
                                     <button
                                         type="button"
                                         onClick={() => {
                                             setEditingCategory(null);
-                                            setCategoryForm({ name: '', icon: '', subcategories: [], status: 'active' });
+                                            setCategoryForm({ name: '', icon: '', subcategories: [], displayIn: 'allcategory', status: 'active' });
+                                            setCategoryIconFile(null);
+                                            setCategoryIconPreview(null);
                                         }}
                                         className="flex-1 bg-gray-100 text-gray-700 px-8 py-3.5 rounded-xl hover:bg-gray-200 transition-all font-semibold"
                                     >
@@ -559,7 +875,29 @@ const CategoriesPage = () => {
                                 {categories.map((category) => (
                                     <div key={category._id} className="border-2 border-gray-100 rounded-xl p-5 hover:shadow-lg transition-all">
                                         <div className="flex items-start justify-between mb-3">
-                                            <h3 className="text-lg font-bold text-gray-900">{category.icon} {category.name}</h3>
+                                            <div className="flex items-center gap-3">
+                                                {category.icon && (
+                                                    <img 
+                                                        src={category.icon} 
+                                                        alt={category.name} 
+                                                        className="w-10 h-10 object-contain"
+                                                    />
+                                                )}
+                                                <div>
+                                                    <h3 className="text-lg font-bold text-gray-900">{category.name}</h3>
+                                                    <div className="flex gap-2 mt-1">
+                                                        {category.displayIn === 'topcategory' && (
+                                                            <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full font-medium">📌 টপ</span>
+                                                        )}
+                                                        {category.displayIn === 'allcategory' && (
+                                                            <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full font-medium">📂 সকল</span>
+                                                        )}
+                                                        {category.displayIn === 'both' && (
+                                                            <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full font-medium">🔄 উভয়</span>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <span className={'px-3 py-1 rounded-full text-xs font-bold ' + (
                                                 category.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                                             )}>
@@ -570,11 +908,16 @@ const CategoriesPage = () => {
                                             <div className="mb-4">
                                                 <p className="text-xs text-gray-500 mb-2">সাবক্যাটাগরি: {category.subcategories.length}টি</p>
                                                 <div className="flex flex-wrap gap-1">
-                                                    {category.subcategories.slice(0, 3).map((sub, idx) => (
-                                                        <span key={idx} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
-                                                            {sub}
-                                                        </span>
-                                                    ))}
+                                                    {category.subcategories.slice(0, 3).map((sub, idx) => {
+                                                        const subName = typeof sub === 'string' ? sub : sub.name;
+                                                        const subIcon = typeof sub === 'string' ? null : sub.icon;
+                                                        return (
+                                                            <span key={idx} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded flex items-center gap-1">
+                                                                {subIcon && <img src={subIcon} alt={subName} className="w-4 h-4 object-contain" />}
+                                                                {subName}
+                                                            </span>
+                                                        );
+                                                    })}
                                                     {category.subcategories.length > 3 && (
                                                         <span className="text-xs text-gray-500">+{category.subcategories.length - 3} আরও</span>
                                                     )}
@@ -589,6 +932,7 @@ const CategoriesPage = () => {
                                                         name: category.name,
                                                         icon: category.icon || '',
                                                         subcategories: category.subcategories || [],
+                                                        displayIn: category.displayIn || 'allcategory',
                                                         status: category.status
                                                     });
                                                     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -664,9 +1008,12 @@ const CategoriesPage = () => {
                                             className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
                                         >
                                             <option value="">সাবক্যাটাগরি নির্বাচন করুন</option>
-                                            {categories.find(c => c._id === entryForm.categoryId)?.subcategories?.map((sub, idx) => (
-                                                <option key={idx} value={sub}>{sub}</option>
-                                            ))}
+                                            {categories.find(c => c._id === entryForm.categoryId)?.subcategories?.map((sub, idx) => {
+                                                const subName = typeof sub === 'string' ? sub : sub.name;
+                                                return (
+                                                    <option key={idx} value={subName}>{subName}</option>
+                                                );
+                                            })}
                                         </select>
                                     )}
                                 </div>
@@ -847,9 +1194,12 @@ const CategoriesPage = () => {
                                 disabled={!selectedCategory}
                             >
                                 <option value="">সকল সাবক্যাটাগরি</option>
-                                {selectedCategory && categories.find(c => c._id === selectedCategory)?.subcategories?.map((sub, idx) => (
-                                    <option key={idx} value={sub}>{sub}</option>
-                                ))}
+                                {selectedCategory && categories.find(c => c._id === selectedCategory)?.subcategories?.map((sub, idx) => {
+                                    const subName = typeof sub === 'string' ? sub : sub.name;
+                                    return (
+                                        <option key={idx} value={subName}>{subName}</option>
+                                    );
+                                })}
                             </select>
                         </div>
                     </div>
