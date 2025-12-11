@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+:root {
+  --font-tiro-bangla: 'Tiro Bangla', serif;
+}
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -14,7 +17,7 @@
 body {
   
   color: var(--color-text-primary);
-  font-family: var(--font-primary);
+  font-family: var(--font-tiro-bangla), serif;
   transition: background-color 0.3s ease, color 0.3s ease;
   line-height: var(--leading-normal);
 }

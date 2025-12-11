@@ -127,9 +127,9 @@ const Banner = () => {
             ))}
 
             {/* Navigation Arrows - Hidden on mobile, visible on tablet+ */}
-            <button
+            {/* <button
                 onClick={prevSlide}
-                className="hidden sm:flex absolute left-2 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-white/20 hover:bg-white/40 backdrop-blur-sm rounded-full items-center justify-center transition-all duration-300 z-10 group"
+                className="hidden sm:flex absolute left-2 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14  hover:bg-white/40 backdrop-blur-sm rounded-full items-center justify-center transition-all duration-300 z-10 group"
                 aria-label="Previous slide"
             >
                 <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,13 +138,13 @@ const Banner = () => {
             </button>
             <button
                 onClick={nextSlide}
-                className="hidden sm:flex absolute right-2 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-white/20 hover:bg-white/40 backdrop-blur-sm rounded-full items-center justify-center transition-all duration-300 z-10 group"
+                className="hidden sm:flex absolute right-2 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14  hover:bg-white/40 backdrop-blur-sm rounded-full items-center justify-center transition-all duration-300 z-10 group"
                 aria-label="Next slide"
             >
                 <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
                 </svg>
-            </button>
+            </button> */}
 
             {/* Dots Indicator - Responsive positioning and sizing */}
             <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 sm:space-x-3 z-10">

@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Hind_Siliguri } from "next/font/google";
+import { Tiro_Bangla } from "next/font/google";
 import "./globals.css";
 import Navbar from './../Components/Navbar/Navbar';
 import Footer from './../Components/Footer/Footer';
 import DataPrefetcher from './../Components/DataPrefetcher/DataPrefetcher';
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const hindSiliguri = Hind_Siliguri({
-  variable: "--font-hind-siliguri",
+const tiroBangla = Tiro_Bangla({
+  variable: "--font-tiro-bangla",
   subsets: ["bengali", "latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -52,8 +45,8 @@ export default function RootLayout({
   return (
     <html lang="bn" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${hindSiliguri.variable} antialiased min-h-screen flex flex-col`}
-        style={{ fontFamily: 'var(--font-hind-siliguri), var(--font-inter), sans-serif' }}
+        className={`${tiroBangla.variable} antialiased min-h-screen flex flex-col`}
+        style={{ fontFamily: 'var(--font-tiro-bangla), sans-serif' }}
       >
         <DataPrefetcher />
         <Navbar />
