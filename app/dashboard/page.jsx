@@ -36,14 +36,21 @@ const Dashboard = () => {
 
     const fetchTotalUsers = async () => {
         try {
-            const data = await fetchWithCache('http://localhost:5000/api/users/count', {
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+            console.log('Fetching total users from:', apiBaseUrl + '/api/users/count');
+            
+            const data = await fetchWithCache(apiBaseUrl + '/api/users/count', {
                 cacheTTL: 5 * 60 * 1000
             });
+            
+            console.log('Total users response:', data);
+            
             if (data && data.success) {
                 setTotalUsers(data.data);
             }
         } catch (error) {
             console.error('Error fetching total users:', error);
+            setTotalUsers(0);
         }
     };
 

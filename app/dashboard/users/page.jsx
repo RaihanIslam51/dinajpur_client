@@ -8,10 +8,13 @@ const UsersPage = () => {
     const [roleFilter, setRoleFilter] = useState('all');
     const [loading, setLoading] = useState(true);
 
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+
     const fetchUsers = async () => {
         try {
             setLoading(true);
-            const data = await fetchWithCache(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users`, {
+            console.log('Fetching users from:', apiBaseUrl);
+            const data = await fetchWithCache(`${apiBaseUrl}/api/users`, {
                 cacheTTL: 3 * 60 * 1000
             });
             if (data && data.success) {
@@ -50,7 +53,7 @@ const UsersPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/${userId}/status`, {
+                const response = await fetch(`${apiBaseUrl}/api/users/${userId}/status`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ status: newStatus }),
@@ -82,7 +85,7 @@ const UsersPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/${userId}/role`, {
+                const response = await fetch(`${apiBaseUrl}/api/users/${userId}/role`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ role: 'admin' }),
@@ -114,7 +117,7 @@ const UsersPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/${userId}`, {
+                const response = await fetch(`${apiBaseUrl}/api/users/${userId}`, {
                     method: 'DELETE',
                 });
                 if (response.ok) {

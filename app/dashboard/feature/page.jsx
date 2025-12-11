@@ -16,10 +16,13 @@ const FeaturedPage = () => {
     });
     const [imagePreview, setImagePreview] = useState(null);
 
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+
     const fetchFeatured = async () => {
         try {
             setLoading(true);
-            const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/featured');
+            console.log('Fetching featured from:', apiBaseUrl);
+            const response = await fetch(apiBaseUrl + '/api/featured');
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
@@ -110,13 +113,13 @@ const FeaturedPage = () => {
 
             let response;
             if (editingFeatured) {
-                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/featured/' + editingFeatured._id, {
+                response = await fetch(apiBaseUrl + '/api/featured/' + editingFeatured._id, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(featuredData),
                 });
             } else {
-                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/featured', {
+                response = await fetch(apiBaseUrl + '/api/featured', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(featuredData),
@@ -176,7 +179,7 @@ const FeaturedPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/featured/' + itemId, {
+                const response = await fetch(apiBaseUrl + '/api/featured/' + itemId, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ status: newStatus }),
@@ -209,7 +212,7 @@ const FeaturedPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/featured/' + itemId, {
+                const response = await fetch(apiBaseUrl + '/api/featured/' + itemId, {
                     method: 'DELETE',
                 });
                 if (response.ok) {

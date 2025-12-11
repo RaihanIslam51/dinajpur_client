@@ -92,6 +92,8 @@ const CategoriesPage = () => {
         { name: 'ফ্ল্যাট ও জমি', subcategories: [] }
     ];
 
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+
     useEffect(() => {
         fetchCategories();
         fetchEntries();
@@ -100,7 +102,7 @@ const CategoriesPage = () => {
     const fetchCategories = async () => {
         try {
             setLoading(true);
-            const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories');
+            const response = await fetch(apiBaseUrl + '/api/categories');
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
@@ -116,7 +118,7 @@ const CategoriesPage = () => {
 
     const fetchEntries = async () => {
         try {
-            const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries/all');
+            const response = await fetch(apiBaseUrl + '/api/categories/entries/all');
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
@@ -141,7 +143,7 @@ const CategoriesPage = () => {
         if (result.isConfirmed) {
             try {
                 for (const cat of predefinedCategories) {
-                    await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+                    await fetch(apiBaseUrl + '/api/categories', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -263,13 +265,13 @@ const CategoriesPage = () => {
 
             let response;
             if (editingCategory) {
-                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/' + editingCategory._id, {
+                response = await fetch(apiBaseUrl + '/api/categories/' + editingCategory._id, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(categoryData),
                 });
             } else {
-                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+                response = await fetch(apiBaseUrl + '/api/categories', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(categoryData),
@@ -339,13 +341,13 @@ const CategoriesPage = () => {
 
             let response;
             if (editingEntry) {
-                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries/' + editingEntry._id, {
+                response = await fetch(apiBaseUrl + '/api/categories/entries/' + editingEntry._id, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(entryData),
                 });
             } else {
-                response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries', {
+                response = await fetch(apiBaseUrl + '/api/categories/entries', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(entryData),
@@ -397,7 +399,7 @@ const CategoriesPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/' + id, {
+                const response = await fetch(apiBaseUrl + '/api/categories/' + id, {
                     method: 'DELETE',
                 });
                 if (response.ok) {
@@ -424,7 +426,7 @@ const CategoriesPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries/' + id, {
+                const response = await fetch(apiBaseUrl + '/api/categories/entries/' + id, {
                     method: 'DELETE',
                 });
                 if (response.ok) {

@@ -11,17 +11,42 @@ const Banner = () => {
     useEffect(() => {
         const fetchBanners = async () => {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/banners`);
+                const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+                const url = `${apiBaseUrl}/api/banners`;
+                console.log('Fetching banners from:', url);
+                console.log('API Base URL:', apiBaseUrl);
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    cache: 'no-store',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('Banner response status:', response.status);
+                
                 if (response.ok) {
                     const data = await response.json();
+                    console.log('Banner data:', data);
                     if (data.success && data.data.length > 0) {
                         // Filter only active banners
                         const activeBanners = data.data.filter(banner => banner.status === 'active');
                         setBannerData(activeBanners);
                     }
+                } else {
+                    console.error('Banner response not OK:', response.status, response.statusText);
+                    const errorText = await response.text();
+                    console.error('Banner error response:', errorText);
                 }
             } catch (error) {
-                console.error('Error fetching banners:', error);
+                console.error('Banner fetch error details:', {
+                    message: error.message,
+                    stack: error.stack,
+                    name: error.name
+                });
+                setBannerData([]);
             } finally {
                 setLoading(false);
             }

@@ -14,10 +14,13 @@ const BannerPage = () => {
     });
     const [imagePreview, setImagePreview] = useState(null);
 
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+
     const fetchBanners = async () => {
         try {
             setLoading(true);
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/banners`);
+            console.log('Fetching banners from:', apiBaseUrl);
+            const response = await fetch(`${apiBaseUrl}/api/banners`);
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
@@ -106,13 +109,13 @@ const BannerPage = () => {
 
             let response;
             if (editingBanner) {
-                response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/banners/${editingBanner._id}`, {
+                response = await fetch(`${apiBaseUrl}/api/banners/${editingBanner._id}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(bannerData),
                 });
             } else {
-                response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/banners`, {
+                response = await fetch(`${apiBaseUrl}/api/banners`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(bannerData),
@@ -170,7 +173,7 @@ const BannerPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/banners/${bannerId}`, {
+                const response = await fetch(`${apiBaseUrl}/api/banners/${bannerId}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ status: newStatus }),
@@ -203,7 +206,7 @@ const BannerPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/banners/${bannerId}`, {
+                const response = await fetch(`${apiBaseUrl}/api/banners/${bannerId}`, {
                     method: 'DELETE',
                 });
                 if (response.ok) {

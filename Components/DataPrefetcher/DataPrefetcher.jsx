@@ -1,19 +1,25 @@
 'use client';
 import { useEffect } from 'react';
-import { prefetchAppData, registerServiceWorker } from '@/lib/cache';
+import { prefetchAppData, registerServiceWorker, preloadResources } from '@/lib/cache';
 
 export default function DataPrefetcher() {
     useEffect(() => {
         // Prefetch critical data on mount
         const initPrefetch = async () => {
             try {
-                // Prefetch app data (categories and banners)
-                await prefetchAppData();
+                console.log('🎯 Initializing app data prefetch and cache...');
+                
+                // Preload critical resources (images, fonts)
+                preloadResources();
+                
+                // Prefetch and cache app data (categories, banners, featured)
+                const results = await prefetchAppData();
                 
                 // Register service worker for offline support
                 registerServiceWorker();
                 
-                console.log('✅ Data prefetch and service worker registration completed');
+                console.log('✅ Data prefetch, caching, and service worker registration completed');
+                console.log('📊 Prefetch results:', results);
             } catch (error) {
                 console.warn('⚠️ Prefetch initialization failed:', error);
             }

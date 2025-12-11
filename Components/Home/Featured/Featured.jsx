@@ -17,13 +17,31 @@ const Featured = () => {
             try {
                 setLoading(true);
                 setError(null);
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/featured');
+                const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+                const url = apiBaseUrl + '/api/featured';
+                console.log('Fetching featured from:', url);
+                console.log('API Base URL:', apiBaseUrl);
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    cache: 'no-store',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('Featured response status:', response.status);
                 
                 if (!response.ok) {
-                    throw new Error('Failed to fetch featured items');
+                    const errorText = await response.text();
+                    console.error('Featured response not OK:', response.status, response.statusText);
+                    console.error('Featured error response:', errorText);
+                    throw new Error(`Failed to fetch featured items: ${response.status} ${response.statusText}`);
                 }
                 
                 const data = await response.json();
+                console.log('Featured data:', data);
                 
                 if (data.success && data.data) {
                     // Filter only active items and format for display
@@ -44,10 +62,17 @@ const Featured = () => {
                             link: item.link || '#',
                         }));
                     setFeaturedNews(activeItems);
+                } else {
+                    setFeaturedNews([]);
                 }
             } catch (err) {
-                console.error('Error fetching featured:', err);
+                console.error('Featured fetch error details:', {
+                    message: err.message,
+                    stack: err.stack,
+                    name: err.name
+                });
                 setError(err.message);
+                setFeaturedNews([]);
             } finally {
                 setLoading(false);
             }

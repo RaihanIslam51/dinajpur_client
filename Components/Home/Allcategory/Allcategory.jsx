@@ -25,14 +25,25 @@ const Allcategory = () => {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+                const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+                const url = apiBaseUrl + '/api/categories';
+                console.log('Fetching from:', url);
+                console.log('API Base URL:', apiBaseUrl);
+                
+                const response = await fetch(url, {
+                    method: 'GET',
                     cache: 'no-store',
                     headers: {
-                        'Cache-Control': 'no-cache'
+                        'Cache-Control': 'no-cache',
+                        'Content-Type': 'application/json'
                     }
                 });
+                
+                console.log('Response status:', response.status);
+                
                 if (response.ok) {
                     const data = await response.json();
+                    console.log('Categories data:', data);
                     if (data.success) {
                         // Filter active categories that should be displayed in Allcategory section
                         const allCategories = data.data
@@ -40,9 +51,18 @@ const Allcategory = () => {
                         
                         setCategories(allCategories);
                     }
+                } else {
+                    console.error('Response not OK:', response.status, response.statusText);
+                    const errorText = await response.text();
+                    console.error('Error response:', errorText);
                 }
             } catch (error) {
-                console.error('Error fetching categories:', error);
+                console.error('Fetch error details:', {
+                    message: error.message,
+                    stack: error.stack,
+                    name: error.name
+                });
+                setCategories([]);
             } finally {
                 setLoading(false);
             }

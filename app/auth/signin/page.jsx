@@ -151,7 +151,8 @@ const SigninPage = () => {
 
             console.log('Sending registration data:', requestData);
 
-            const apiUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users`;
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+            const apiUrl = `${apiBaseUrl}/api/users`;
             console.log('API URL:', apiUrl);
             
             const response = await fetch(apiUrl, {

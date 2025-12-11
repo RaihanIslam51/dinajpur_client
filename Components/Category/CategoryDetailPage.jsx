@@ -85,8 +85,11 @@ const CategoryDetailPage = () => {
     const fetchCategoryAndEntries = async () => {
         try {
             setLoading(true);
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+            console.log('Fetching categories from:', apiBaseUrl);
+            
             // Fetch all categories to find the matching one
-            const categoriesResponse = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories', {
+            const categoriesResponse = await fetch(apiBaseUrl + '/api/categories', {
                 cache: 'no-store',
                 headers: {
                     'Cache-Control': 'no-cache'
@@ -127,7 +130,7 @@ const CategoryDetailPage = () => {
                             setShowSubcategoryList(false);
                             // Fetch entries for this category
                             const entriesResponse = await fetch(
-                                process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories/entries/all?categoryId=' + foundCategory._id + '&status=active'
+                                apiBaseUrl + '/api/categories/entries/all?categoryId=' + foundCategory._id + '&status=active'
                             );
                             if (entriesResponse.ok) {
                                 const entriesData = await entriesResponse.json();
@@ -204,41 +207,7 @@ const CategoryDetailPage = () => {
     if (showSubcategoryList && category.subcategories && category.subcategories.length > 0 && selectedSubcategory === 'all') {
         return (
             <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
-                {/* Header */}
-                {/* <div className="bg-gradient-to-r from-[#0F3A47] to-[#1a5a6b] text-white py-12">
-                    <div className="container mx-auto px-4">
-                        <div className="flex items-center gap-3 mb-4">
-                            <Link href="/" className="text-white/80 hover:text-white transition-colors">
-                                হোম
-                            </Link>
-                            <span className="text-white/60">/</span>
-                            <span className="text-white font-semibold">{category.name}</span>
-                        </div>
-                        <div className="flex items-center gap-4 mb-3">
-                            <div className="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm">
-                                <Image
-                                    src={`/icons/${getCategoryIcon(category.name)}`}
-                                    alt={category.name}
-                                    width={48}
-                                    height={48}
-                                    className="w-12 h-12 object-contain"
-                                    onError={(e) => {
-                                        e.target.style.display = 'none';
-                                    }}
-                                />
-                            </div>
-                            <div>
-                                <h1 className="text-3xl md:text-4xl font-bold">
-                                    {category.name}
-                                </h1>
-                                <p className="text-white/90 text-lg mt-1">
-                                    {category.subcategories.length}টি উপবিভাগ
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div> */}
-
+               
                 {/* Subcategories Grid */}
                 <div className="container mx-auto mt-20">
                   
