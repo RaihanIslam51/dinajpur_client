@@ -18,9 +18,11 @@ const Featured = () => {
                 setLoading(true);
                 setError(null);
                 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
-                const url = apiBaseUrl + '/api/featured';
+                const url = `${apiBaseUrl}/api/featured`;
                 console.log('Fetching featured from:', url);
-                console.log('API Base URL:', apiBaseUrl);
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
                 
                 const response = await fetch(url, {
                     method: 'GET',
@@ -28,8 +30,9 @@ const Featured = () => {
                     headers: {
                         'Cache-Control': 'no-cache',
                         'Content-Type': 'application/json'
-                    }
-                });
+                    },
+                    signal: controller.signal
+                }).finally(() => clearTimeout(timeoutId));
                 
                 console.log('Featured response status:', response.status);
                 
@@ -69,9 +72,17 @@ const Featured = () => {
                 console.error('Featured fetch error details:', {
                     message: err.message,
                     stack: err.stack,
-                    name: err.name
+                    name: err.name,
+                    type: err.name === 'AbortError' ? 'Timeout' : 'Network Error'
                 });
-                setError(err.message);
+                
+                if (err.name === 'AbortError') {
+                    setError('Request timeout - server took too long to respond');
+                } else if (err.message === 'Failed to fetch') {
+                    setError('Network error - Unable to connect to server. Please check your internet connection.');
+                } else {
+                    setError(err.message);
+                }
                 setFeaturedNews([]);
             } finally {
                 setLoading(false);

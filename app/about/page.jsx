@@ -183,7 +183,7 @@ const About = () => {
                             </div>
                             <div className="pt-2 sm:pt-4">
                                 <p className="text-xs sm:text-sm opacity-75">
-                                    সৈয়দপুর কমিউনিটি টিম দ্বারা ❤️ দিয়ে তৈরি
+                                    Softora টিম দ্বারা ❤️ দিয়ে তৈরি
                                 </p>
                             </div>
                         </div>

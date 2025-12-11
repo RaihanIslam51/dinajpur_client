@@ -163,7 +163,7 @@ const LoginPage = () => {
                                 <span>সাইন ইন হচ্ছে...</span>
                             </div>
                         ) : (
-                            'সাইন ইন'
+                            'লগইন'
                         )}
                     </button>
 

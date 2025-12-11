@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from './../Components/Navbar/Navbar';
 import Footer from './../Components/Footer/Footer';
 import DataPrefetcher from './../Components/DataPrefetcher/DataPrefetcher';
+import ConditionalFooter from './../Components/Footer/ConditionalFooter';
 
 const tiroBangla = Tiro_Bangla({
   variable: "--font-tiro-bangla",
@@ -53,9 +54,7 @@ export default function RootLayout({
         <main className="flex-1 w-full">
           {children}
         </main>
-        <div className="container mx-auto">
-          <Footer />
-        </div>
+        <ConditionalFooter />
       </body>
     </html>
   );

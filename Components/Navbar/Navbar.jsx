@@ -107,8 +107,8 @@ const Navbar = () => {
                                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                                 className="flex items-center space-x-1 text-sm font-medium text-gray-600 hover:text-[#0F3A47] transition-colors"
                             >
-                                <span>আরও</span>
-                                <ChevronDownIcon />
+                                {/* <span>আরও</span>
+                                <ChevronDownIcon /> */}
                             </button>
 
                             {isDropdownOpen && (
@@ -117,7 +117,7 @@ const Navbar = () => {
                                         className="fixed inset-0 z-10" 
                                         onClick={() => setIsDropdownOpen(false)}
                                     ></div>
-                                    <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-20">
+                                    {/* <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-20">
                                         {quickLinks.map((link, index) => (
                                             <Link
                                                 key={index}
@@ -131,7 +131,7 @@ const Navbar = () => {
                                                 <span>{link.label}</span>
                                             </Link>
                                         ))}
-                                    </div>
+                                    </div> */}
                                 </>
                             )}
                         </div>
@@ -154,7 +154,7 @@ const Navbar = () => {
                                 href="/auth/login"
                                 className="hidden sm:inline-flex items-center px-4 py-2 bg-[#0F3A47] text-white text-sm font-medium rounded-lg hover:bg-[#0D3440] transition-colors"
                             >
-                                সাইন ইন
+                                লগইন
                             </Link>
                         )}
 
@@ -190,7 +190,7 @@ const Navbar = () => {
                         </div>
 
                         {/* Mobile Quick Links */}
-                        <div className="mt-4 pt-4 border-t border-gray-200 space-y-1">
+                        {/* <div className="mt-4 pt-4 border-t border-gray-200 space-y-1">
                             <p className="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                                 দ্রুত লিঙ্ক
                             </p>
@@ -207,7 +207,7 @@ const Navbar = () => {
                                     <span>{link.label}</span>
                                 </Link>
                             ))}
-                        </div>
+                        </div> */}
 
                         {/* Mobile Sign In */}
                         {!user && (
@@ -217,7 +217,7 @@ const Navbar = () => {
                                     onClick={() => setIsMobileMenuOpen(false)}
                                     className="block w-full text-center px-4 py-2.5 bg-[#0F3A47] text-white text-sm font-medium rounded-lg hover:bg-[#0D3440] transition-colors"
                                 >
-                                    সাইন ইন
+                                   লগইন
                                 </Link>
                             </div>
                         )}

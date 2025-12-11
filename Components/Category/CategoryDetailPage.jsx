@@ -93,11 +93,26 @@ const CategoryDetailPage = () => {
         // Get subcategory from URL query parameter
         const subcategoryParam = searchParams.get('subcategory');
         if (subcategoryParam) {
-            setSelectedSubcategory(decodeURIComponent(subcategoryParam));
+            const decodedSubcategory = decodeURIComponent(subcategoryParam);
+            setSelectedSubcategory(decodedSubcategory);
             setShowSubcategoryList(false);
+        } else {
+            setSelectedSubcategory('all');
         }
         fetchCategoryAndEntries();
     }, [params, searchParams]);
+
+    // Update formData when category or selectedSubcategory changes
+    useEffect(() => {
+        if (category) {
+            setFormData(prev => ({
+                ...prev,
+                categoryId: category._id,
+                categoryName: category.name,
+                subcategoryName: selectedSubcategory !== 'all' ? selectedSubcategory : ''
+            }));
+        }
+    }, [category, selectedSubcategory]);
 
     const fetchCategoryAndEntries = async () => {
         try {
@@ -136,14 +151,6 @@ const CategoryDetailPage = () => {
                     
                     if (foundCategory) {
                         setCategory(foundCategory);
-                        
-                        // Pre-fill form data with category info
-                        setFormData(prev => ({
-                            ...prev,
-                            categoryId: foundCategory._id,
-                            categoryName: foundCategory.name,
-                            subcategoryName: selectedSubcategory !== 'all' ? selectedSubcategory : ''
-                        }));
                         
                         // Check if category has subcategories and no subcategory is selected
                         const subcategoryParam = searchParams.get('subcategory');
@@ -836,7 +843,14 @@ const CategoryDetailPage = () => {
 
             {/* Floating Add Button */}
             <button
-                onClick={() => setShowAddForm(true)}
+                onClick={() => {
+                    console.log('Opening add form with:', {
+                        categoryId: category._id,
+                        categoryName: category.name,
+                        subcategoryName: selectedSubcategory !== 'all' ? selectedSubcategory : ''
+                    });
+                    setShowAddForm(true);
+                }}
                 className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-br from-[#0F3A47] to-[#1a5a6b] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:scale-110 z-40"
                 aria-label="Add new entry"
             >
@@ -915,7 +929,7 @@ const CategoryDetailPage = () => {
                                     value={formData.name}
                                     onChange={handleInputChange}
                                     required
-                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    className="w-full px-4 text-black py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
                                     placeholder="নাম লিখুন"
                                 />
                             </div>
@@ -928,7 +942,7 @@ const CategoryDetailPage = () => {
                                     name="designation"
                                     value={formData.designation}
                                     onChange={handleInputChange}
-                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
                                     placeholder="পদবী লিখুন"
                                 />
                             </div>
@@ -941,7 +955,7 @@ const CategoryDetailPage = () => {
                                     name="qualification"
                                     value={formData.qualification}
                                     onChange={handleInputChange}
-                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
                                     placeholder="শিক্ষাগত যোগ্যতা লিখুন"
                                 />
                             </div>
@@ -956,7 +970,7 @@ const CategoryDetailPage = () => {
                                         value={formData.phone}
                                         onChange={handleInputChange}
                                         required
-                                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                        className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
                                         placeholder="০১৭XXXXXXXX"
                                     />
                                 </div>
@@ -982,7 +996,7 @@ const CategoryDetailPage = () => {
                                     value={formData.address}
                                     onChange={handleInputChange}
                                     required
-                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
+                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
                                     placeholder="ঠিকানা লিখুন"
                                 />
                             </div>
@@ -995,7 +1009,7 @@ const CategoryDetailPage = () => {
                                     value={formData.description}
                                     onChange={handleInputChange}
                                     rows="4"
-                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent resize-none"
+                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent resize-none"
                                     placeholder="অতিরিক্ত তথ্য লিখুন..."
                                 ></textarea>
                             </div>
