@@ -1,7 +1,7 @@
 {
-  "name": "সৈয়দপুর",
-  "short_name": "সৈয়দপুর",
-  "description": "সৈয়দপুরবাসীর জন্য সম্পূর্ণ ডিজিটাল সমাধান",
+  "name": "দিনাজপুর",
+  "short_name": "দিনাজপুর",
+  "description": "দিনাজপুরবাসীর জন্য সম্পূর্ণ ডিজিটাল সমাধান",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

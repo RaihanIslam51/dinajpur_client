@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/endocrinology/layout,_N_T_/dashboard/endocrinology/page,_N_T_/dashboard/endocrinology"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/endocrinology/__PAGE__",
+    "/dashboard/endocrinology",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

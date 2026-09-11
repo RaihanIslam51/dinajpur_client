@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/bus-services/layout,_N_T_/bus-services/page,_N_T_/bus-services"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/bus-services/__PAGE__",
+    "/bus-services",
+    "/_index",
+    "/_head"
+  ]
+}

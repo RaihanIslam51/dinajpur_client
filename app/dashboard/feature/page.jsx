@@ -16,7 +16,7 @@ const FeaturedPage = () => {
     });
     const [imagePreview, setImagePreview] = useState(null);
 
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
     const fetchFeatured = async () => {
         try {

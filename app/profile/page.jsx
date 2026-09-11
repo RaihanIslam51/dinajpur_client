@@ -100,7 +100,7 @@ const ProfilePage = () => {
         setIsSubmitting(true);
 
         try {
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/posts/${user._id}`, {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/posts/${user._id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -203,6 +203,7 @@ const ProfilePage = () => {
                                             width={96}
                                             height={96}
                                             className="w-full h-full object-cover"
+                                            unoptimized={true}
                                         />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center">

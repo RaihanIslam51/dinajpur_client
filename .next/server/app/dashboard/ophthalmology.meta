@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/ophthalmology/layout,_N_T_/dashboard/ophthalmology/page,_N_T_/dashboard/ophthalmology"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/ophthalmology/__PAGE__",
+    "/dashboard/ophthalmology",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

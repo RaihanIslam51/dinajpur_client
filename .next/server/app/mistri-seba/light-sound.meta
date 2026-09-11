@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/mistri-seba/layout,_N_T_/mistri-seba/light-sound/layout,_N_T_/mistri-seba/light-sound/page,_N_T_/mistri-seba/light-sound"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/mistri-seba/light-sound/__PAGE__",
+    "/mistri-seba/light-sound",
+    "/mistri-seba",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,1747 @@
+[00:00:19.125] Server  WARN     ⚠ Duplicate page detected. app\category\[slug]\page.jsx and app\category\[slug]\page.tsx resolve to /category/[slug]
+[00:00:19.132] Server  WARN     ⚠ Duplicate page detected. app\category\[slug]\page.jsx and app\category\[slug]\page.tsx resolve to /category/[slug]
+[00:00:19.143] Server  LOG      ✓ Ready in 17.1s
+[00:00:22.241] Server  LOG      ○ Compiling / ...
+[00:00:45.637] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:48.265] Browser LOG     💡 Cache utilities available: window.cacheUtils.getStats(), window.cacheUtils.clearCache(), window.cacheUtils.viewCache()
+[00:00:54.442] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+      <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+        <LoadingBoundary name="/" loading={null}>
+          <HTTPAccessFallbackBoundary notFound={<SegmentViewNode>} forbidden={undefined} unauthorized={undefined}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<SegmentViewNode>} forbidden={undefined} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{lazyData:null, ...}} ...>
+                    <SegmentViewNode type="page" pagePath="page.tsx">
+                      <SegmentTrieNode>
+                      <Home>
+                        <div className="min-h-scre...">
+                          <div className="text-black...">
+                            <Banner>
+                              <div className="relative w...">
+                                <div
++                                 className="absolute inset-0 transition-opacity duration-1000 opacity-100"
+-                                 className="absolute inset-0 bg-gradient-to-r from-gray-950 via-slate-900 to-black tr..."
+                                >
++                                 <img
++                                   src="/wedding/banner.png"
++                                   alt="Banner Background"
++                                   className="w-full h-full object-cover object-center"
++                                   onError={function onError}
++                                 >
+-                                 <div
+-                                   className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20"
+-                                 >
+                                  ...
+                                ...
+                            ...
+                    ...
+                  ...
+      ...
+
+[00:00:54.442] Browser LOG     ✅ Global fetch patched for safe JSON parsing
+[00:00:54.442] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:00:54.442] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:00:54.442] Browser LOG     📥 Prefetching categories...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.442] Browser LOG     📥 Prefetching banners...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:00:54.442] Browser LOG     📥 Prefetching featured...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:00:54.442] Browser LOG     📥 Prefetching all-entries...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:00:54.442] Browser LOG     📥 Prefetching hospitals...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:00:54.442] Browser LOG     📥 Prefetching hotels...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:00:54.442] Browser LOG     📥 Prefetching restaurants...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:00:54.442] Browser LOG     📥 Prefetching bus-services...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:00:54.442] Browser LOG     📥 Prefetching train-services...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:00:54.442] Browser LOG     📥 Prefetching blood-services...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:00:54.442] Browser LOG     📥 Prefetching courier-services...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:00:54.442] Browser LOG     📥 Prefetching fire-services...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:00:54.442] Browser LOG     📥 Prefetching police-stations...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:00:54.442] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:00:54.442] Browser LOG     📥 Prefetching teachers...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:00:54.442] Browser LOG     📥 Prefetching jobs...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:00:54.442] Browser LOG     📥 Prefetching properties...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:00:54.442] Browser LOG     📥 Prefetching house-rentals...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:00:54.442] Browser LOG     📥 Prefetching market-rates...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:00:54.442] Browser LOG     📥 Prefetching tourist-places...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:00:54.442] Browser LOG     📥 Prefetching entrepreneurs...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:00:54.442] Browser LOG     📥 Prefetching municipal-services...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:00:54.442] Browser LOG     📥 Prefetching electricity-offices...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:00:54.442] Browser LOG     📥 Prefetching products...
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:00:54.442] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.443] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:00:54.443] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:00:54.443] Browser LOG     📥 Prefetching categories...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.443] Browser LOG     📥 Prefetching banners...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:00:54.443] Browser LOG     📥 Prefetching featured...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:00:54.443] Browser LOG     📥 Prefetching all-entries...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:00:54.443] Browser LOG     📥 Prefetching hospitals...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:00:54.443] Browser LOG     📥 Prefetching hotels...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:00:54.443] Browser LOG     📥 Prefetching restaurants...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:00:54.443] Browser LOG     📥 Prefetching bus-services...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:00:54.443] Browser LOG     📥 Prefetching train-services...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:00:54.443] Browser LOG     📥 Prefetching blood-services...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:00:54.443] Browser LOG     📥 Prefetching courier-services...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:00:54.443] Browser LOG     📥 Prefetching fire-services...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:00:54.443] Browser LOG     📥 Prefetching police-stations...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:00:54.443] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:00:54.443] Browser LOG     📥 Prefetching teachers...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:00:54.443] Browser LOG     📥 Prefetching jobs...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:00:54.443] Browser LOG     📥 Prefetching properties...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:00:54.443] Browser LOG     📥 Prefetching house-rentals...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:00:54.443] Browser LOG     📥 Prefetching market-rates...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:00:54.443] Browser LOG     📥 Prefetching tourist-places...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:00:54.443] Browser LOG     📥 Prefetching entrepreneurs...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:00:54.443] Browser LOG     📥 Prefetching municipal-services...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:00:54.443] Browser LOG     📥 Prefetching electricity-offices...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:00:54.443] Browser LOG     📥 Prefetching products...
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:00:54.443] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:00:54.444] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:00:54.444] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:00:54.444] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:00:54.444] Browser LOG     💾 Browser cache status: 27 items stored
+[00:00:54.444] Browser LOG     📊 Total cache size: 0.11 MB
+[00:00:54.444] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:00:54.444] Browser LOG     💾 Browser cache status: 27 items stored
+[00:00:54.444] Browser LOG     📊 Total cache size: 0.11 MB
+[00:00:54.444] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:00:54.444] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:00:54.444] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:00:54.444] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:00:56.669] Browser LOG     ✅ ServiceWorker registration successful
+[00:00:56.669] Browser LOG     ✅ ServiceWorker registration successful
+[00:01:01.818] Server  LOG      ○ Compiling /_not-found/page ...
+[00:02:45.681] Server  LOG      ✓ Compiled in 1742ms
+[00:03:07.180] Server  LOG      ✓ Compiled in 9.3s
+[00:03:26.475] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:27.285] Browser LOG     💡 Cache utilities available: window.cacheUtils.getStats(), window.cacheUtils.clearCache(), window.cacheUtils.viewCache()
+[00:03:29.046] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <SegmentViewNode type="layout" pagePath="layout.tsx">
+      <SegmentTrieNode>
+      <link>
+      <script>
+      <script>
+      <script>
+      <RootLayout>
+        <html lang="bn" className="scroll-smooth" suppressHydrationWarning={true}>
+          <head>
+          <body className="hind_silig..." style={{...}} suppressHydrationWarning={true}>
+            <QueryProvider>
+              <QueryClientProvider client={{}}>
+                <FetchPatcher>
+                <DataPrefetcher>
+                <Navbar>
+                  <nav className={"fixed to..."}>
+                    <div className="container ...">
+                      <div className="flex justi...">
+                        <DinajpurLogo>
+                          <LinkComponent href="/" className="group flex..." aria-label="দিনাজপুর হোম">
+                            <a className="group flex..." aria-label="দিনাজপুর হোম" ref={function} ...>
+                              <div
++                               className="relative w-11 h-11 rounded-full bg-white flex items-center justify-center f..."
+-                               className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white flex items-center ju..."
+                              >
+                                <div>
+                                <svg
+                                  viewBox="0 0 36 36"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2.6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
++                                 className="w-6 h-6 text-[#0E7C7B] transition-transform duration-300 ease-out group-h..."
+-                                 className="w-5 h-5 sm:w-6 sm:h-6 text-[#0E7C7B] transition-transform duration-300 ea..."
+                                  role="img"
+                                  aria-hidden="true"
+                                >
+                              <div className="flex flex-...">
+                                <span
++                                 className="text-2xl sm:text-3xl font-extrabold text-[#111111] leading-none tracking-..."
+-                                 className="text-xl sm:text-3xl font-extrabold text-[#111111] leading-none tracking-t..."
+                                  style={{fontFamily:"'Hind Sili..."}}
+                                >
++                                 দিনাজপুর
+                                <div
++                                 className="h-[3px] w-6 bg-[#0E7C7B] mt-1.5 rounded-full group-hover:w-full group-foc..."
+-                                 className="h-[2.5px] sm:h-[3px] w-5 sm:w-6 bg-[#0E7C7B] mt-1 sm:mt-1.5 rounded-full ..."
+                                  aria-hidden="true"
+                                >
+                        ...
+                ...
+                  <SegmentViewNode type="page" pagePath="page.tsx">
+                    <SegmentTrieNode>
+                    <Home>
+                      <div className="min-h-scre...">
+                        <div className="text-black...">
+                          <div className="w-full">
+                            <Banner>
+                              <div className="relative w...">
+                                <div
++                                 className="absolute inset-0 transition-opacity duration-1000 opacity-100"
+-                                 className="absolute inset-0 bg-gradient-to-r from-gray-950 via-slate-900 to-black tr..."
+                                >
++                                 <img
++                                   src="/wedding/banner.png"
++                                   alt="Banner Background"
++                                   className="w-full h-full object-cover object-center"
++                                   onError={function onError}
++                                 >
+-                                 <div
+-                                   className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20"
+-                                 >
+                                  ...
+                                ...
+                          ...
+                  ...
+                ...
+
+[00:03:29.046] Browser LOG     ✅ Global fetch patched for safe JSON parsing
+[00:03:29.046] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:03:29.046] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:03:29.046] Browser LOG     📥 Prefetching categories...
+[00:03:29.053] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.054] Browser LOG     📥 Prefetching banners...
+[00:03:29.054] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:03:29.054] Browser LOG     📥 Prefetching featured...
+[00:03:29.054] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:03:29.054] Browser LOG     📥 Prefetching all-entries...
+[00:03:29.054] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:03:29.054] Browser LOG     📥 Prefetching hospitals...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:03:29.285] Browser LOG     📥 Prefetching hotels...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:03:29.285] Browser LOG     📥 Prefetching restaurants...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:03:29.285] Browser LOG     📥 Prefetching bus-services...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:03:29.285] Browser LOG     📥 Prefetching train-services...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:03:29.285] Browser LOG     📥 Prefetching blood-services...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:03:29.285] Browser LOG     📥 Prefetching courier-services...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:03:29.285] Browser LOG     📥 Prefetching fire-services...
+[00:03:29.285] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:03:29.286] Browser LOG     📥 Prefetching police-stations...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:03:29.286] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:03:29.286] Browser LOG     📥 Prefetching teachers...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:03:29.286] Browser LOG     📥 Prefetching jobs...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:03:29.286] Browser LOG     📥 Prefetching properties...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:03:29.286] Browser LOG     📥 Prefetching house-rentals...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:03:29.286] Browser LOG     📥 Prefetching market-rates...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:03:29.286] Browser LOG     📥 Prefetching tourist-places...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:03:29.286] Browser LOG     📥 Prefetching entrepreneurs...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:03:29.286] Browser LOG     📥 Prefetching municipal-services...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:03:29.286] Browser LOG     📥 Prefetching electricity-offices...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:03:29.286] Browser LOG     📥 Prefetching products...
+[00:03:29.286] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:03:29.531] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.532] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:03:29.532] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:03:29.532] Browser LOG     📥 Prefetching categories...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.532] Browser LOG     📥 Prefetching banners...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:03:29.532] Browser LOG     📥 Prefetching featured...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:03:29.532] Browser LOG     📥 Prefetching all-entries...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:03:29.532] Browser LOG     📥 Prefetching hospitals...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:03:29.532] Browser LOG     📥 Prefetching hotels...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:03:29.532] Browser LOG     📥 Prefetching restaurants...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:03:29.532] Browser LOG     📥 Prefetching bus-services...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:03:29.532] Browser LOG     📥 Prefetching train-services...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:03:29.532] Browser LOG     📥 Prefetching blood-services...
+[00:03:29.532] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:03:29.532] Browser LOG     📥 Prefetching courier-services...
+[00:03:29.533] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:03:29.533] Browser LOG     📥 Prefetching fire-services...
+[00:03:29.533] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:03:29.533] Browser LOG     📥 Prefetching police-stations...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:03:29.540] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:03:29.540] Browser LOG     📥 Prefetching teachers...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:03:29.540] Browser LOG     📥 Prefetching jobs...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:03:29.540] Browser LOG     📥 Prefetching properties...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:03:29.540] Browser LOG     📥 Prefetching house-rentals...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:03:29.540] Browser LOG     📥 Prefetching market-rates...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:03:29.540] Browser LOG     📥 Prefetching tourist-places...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:03:29.540] Browser LOG     📥 Prefetching entrepreneurs...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:03:29.540] Browser LOG     📥 Prefetching municipal-services...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:03:29.540] Browser LOG     📥 Prefetching electricity-offices...
+[00:03:29.540] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:03:29.540] Browser LOG     📥 Prefetching products...
+[00:03:29.541] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:03:29.541] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:03:29.541] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.580] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:03:29.581] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:29.581] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:03:29.581] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:03:29.581] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:03:29.581] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:03:29.604] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:03:29.604] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:03:29.604] Browser LOG     💾 Browser cache status: 27 items stored
+[00:03:29.604] Browser LOG     📊 Total cache size: 0.11 MB
+[00:03:29.604] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:03:29.623] Browser LOG     💾 Browser cache status: 27 items stored
+[00:03:29.623] Browser LOG     📊 Total cache size: 0.11 MB
+[00:03:29.623] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:03:29.623] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:03:29.623] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:03:29.623] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:03:56.598] Server  LOG      ✓ Compiled in 25s
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:03:58.364] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:05:37.978] Server  LOG      ✓ Compiled in 6.4s
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:05:39.142] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:05:39.143] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:07:18.993] Server  LOG      ✓ Compiled in 7.2s
+[00:08:51.543] Server  LOG      ✓ Compiled in 11s
+[00:09:31.930] Server  LOG      ✓ Compiled in 892ms
+[00:09:44.369] Server  LOG      ✓ Compiled in 1471ms
+[00:09:48.004] Server  LOG      ✓ Compiled in 3.2s
+[00:10:05.895] Server  LOG      ✓ Compiled in 961ms
+[00:11:35.786] Server  LOG      ✓ Compiled in 1228ms
+[00:11:41.053] Server  LOG      ✓ Compiled in 1073ms
+[00:11:55.867] Server  LOG      ✓ Compiled in 3.7s
+[00:13:54.789] Server  LOG      ✓ Compiled in 1414ms
+[00:19:16.288] Server  LOG      ✓ Compiled in 1170ms
+[00:19:28.451] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:19:31.319] Browser LOG     💡 Cache utilities available: window.cacheUtils.getStats(), window.cacheUtils.clearCache(), window.cacheUtils.viewCache()
+[00:19:31.319] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <DevRootHTTPAccessFallbackBoundary>
+      <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+        <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <Head>
+              <__next_root_layout_boundary__>
+                <SegmentViewNode type="layout" pagePath="layout.tsx">
+                  <SegmentTrieNode>
+                  <link>
+                  <script>
+                  <script>
+                  <script>
+                  <RootLayout>
+                    <html lang="bn" className="scroll-smooth" suppressHydrationWarning={true}>
+                      <head>
+                      <body className="hind_silig..." style={{...}} suppressHydrationWarning={true}>
+                        <QueryProvider>
+                          <QueryClientProvider client={{}}>
+                            <FetchPatcher>
+                            <DataPrefetcher>
+                            <Navbar>
+                              <nav className={"fixed to..."}>
+                                <div
++                                 className="container mx-auto px-4 sm:px-6 lg:px-8"
+-                                 className="w-full mx-auto px-2 sm:px-6 lg:px-8"
+                                >
+                                  <div
++                                   className="flex justify-between items-center h-20"
+-                                   className="flex justify-between items-center h-16 sm:h-20"
+                                  >
+                                    <DinajpurLogo>
+                                      <LinkComponent href="/" className="group flex..." aria-label="দিনাজপুর হোম">
+                                        <a className="group flex..." aria-label="দিনাজপুর হোম" ref={function} ...>
+                                          <div
++                                           className="relative w-11 h-11 rounded-full bg-white flex items-center just..."
+-                                           className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white flex ite..."
+                                          >
+                                            <div>
+                                            <svg
+                                              viewBox="0 0 36 36"
+                                              fill="none"
+                                              stroke="currentColor"
+                                              strokeWidth="2.6"
+                                              strokeLinecap="round"
+                                              strokeLinejoin="round"
++                                             className="w-6 h-6 text-[#0E7C7B] transition-transform duration-300 ease..."
+-                                             className="w-5 h-5 sm:w-6 sm:h-6 text-[#0E7C7B] transition-transform dur..."
+                                              role="img"
+                                              aria-hidden="true"
+                                            >
+                                          <div className="flex flex-...">
+                                            <span
++                                             className="text-2xl sm:text-3xl font-extrabold text-[#111111] leading-no..."
+-                                             className="text-xl sm:text-3xl font-extrabold text-[#111111] leading-non..."
+                                              style={{fontFamily:"'Hind Sili..."}}
+                                            >
++                                             দিনাজপুর
+                                            <div
++                                             className="h-[3px] w-6 bg-[#0E7C7B] mt-1.5 rounded-full group-hover:w-fu..."
+-                                             className="h-[2.5px] sm:h-[3px] w-5 sm:w-6 bg-[#0E7C7B] mt-1 sm:mt-1.5 r..."
+                                              aria-hidden="true"
+                                            >
+                                    <div>
+                                    <div
++                                     className="flex items-center space-x-3 sm:space-x-4"
+-                                     className="flex items-center space-x-2 sm:space-x-4"
+                                    >
+                                      <LinkComponent href="/complaint" className="relative g..." aria-label="অভিযোগ করুন">
+                                        <a
++                                         className="relative group flex items-center space-x-2 px-3.5 py-2 sm:px-5 sm..."
+-                                         className="relative group flex items-center space-x-1.5 sm:space-x-2 px-2.5 ..."
+                                          aria-label="অভিযোগ করুন"
+                                          ref={function}
+                                          onClick={function onClick}
+                                          onMouseEnter={function onMouseEnter}
+                                          onTouchStart={function onTouchStart}
+                                          href="/complaint"
+                                        >
+                                          <span
++                                           className="absolute -top-1 -right-1 flex h-3 w-3"
+-                                           className="absolute -top-1 -right-1 flex h-2.5 w-2.5 sm:h-3 sm:w-3"
+                                          >
+                                            <span>
+                                            <span
++                                             className="relative inline-flex rounded-full h-3 w-3 bg-[#0E7C7B]"
+-                                             className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 b..."
+                                            >
+                                          <svg
++                                           className="w-5 h-5 flex-shrink-0 animate-pulse group-hover:scale-110 group..."
+-                                           className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 animate-pulse group-hover:s..."
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                          >
+                                          <span
++                                           className="hidden sm:inline tracking-wide"
+-                                           className="tracking-wide"
+                                          >
++                                           অভিযোগ করুন
+-                                           অভিযোগ
+                                      ...
+                            ...
+              ...
+
+[00:19:31.319] Browser LOG     ✅ Global fetch patched for safe JSON parsing
+[00:19:31.319] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:19:31.319] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:19:31.319] Browser LOG     📥 Prefetching categories...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.319] Browser LOG     📥 Prefetching banners...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:19:31.319] Browser LOG     📥 Prefetching featured...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:19:31.319] Browser LOG     📥 Prefetching all-entries...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:19:31.319] Browser LOG     📥 Prefetching hospitals...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:19:31.319] Browser LOG     📥 Prefetching hotels...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:19:31.319] Browser LOG     📥 Prefetching restaurants...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:19:31.319] Browser LOG     📥 Prefetching bus-services...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:19:31.319] Browser LOG     📥 Prefetching train-services...
+[00:19:31.319] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:19:31.361] Browser LOG     📥 Prefetching blood-services...
+[00:19:31.361] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:19:31.400] Browser LOG     📥 Prefetching courier-services...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:19:31.400] Browser LOG     📥 Prefetching fire-services...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:19:31.400] Browser LOG     📥 Prefetching police-stations...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:19:31.400] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:19:31.400] Browser LOG     📥 Prefetching teachers...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:19:31.400] Browser LOG     📥 Prefetching jobs...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:19:31.400] Browser LOG     📥 Prefetching properties...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:19:31.400] Browser LOG     📥 Prefetching house-rentals...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:19:31.400] Browser LOG     📥 Prefetching market-rates...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:19:31.400] Browser LOG     📥 Prefetching tourist-places...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:19:31.400] Browser LOG     📥 Prefetching entrepreneurs...
+[00:19:31.400] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:19:31.401] Browser LOG     📥 Prefetching municipal-services...
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:19:31.401] Browser LOG     📥 Prefetching electricity-offices...
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:19:31.401] Browser LOG     📥 Prefetching products...
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:19:31.401] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.431] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:19:31.431] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.431] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:19:31.431] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:19:31.431] Browser LOG     📥 Prefetching categories...
+[00:19:31.431] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.431] Browser LOG     📥 Prefetching banners...
+[00:19:31.431] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:19:31.431] Browser LOG     📥 Prefetching featured...
+[00:19:31.431] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:19:31.432] Browser LOG     📥 Prefetching all-entries...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:19:31.432] Browser LOG     📥 Prefetching hospitals...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:19:31.432] Browser LOG     📥 Prefetching hotels...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:19:31.432] Browser LOG     📥 Prefetching restaurants...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:19:31.432] Browser LOG     📥 Prefetching bus-services...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:19:31.432] Browser LOG     📥 Prefetching train-services...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:19:31.432] Browser LOG     📥 Prefetching blood-services...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:19:31.432] Browser LOG     📥 Prefetching courier-services...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:19:31.432] Browser LOG     📥 Prefetching fire-services...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:19:31.432] Browser LOG     📥 Prefetching police-stations...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:19:31.432] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:19:31.432] Browser LOG     📥 Prefetching teachers...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:19:31.432] Browser LOG     📥 Prefetching jobs...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:19:31.432] Browser LOG     📥 Prefetching properties...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:19:31.432] Browser LOG     📥 Prefetching house-rentals...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:19:31.432] Browser LOG     📥 Prefetching market-rates...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:19:31.432] Browser LOG     📥 Prefetching tourist-places...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:19:31.432] Browser LOG     📥 Prefetching entrepreneurs...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:19:31.432] Browser LOG     📥 Prefetching municipal-services...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:19:31.432] Browser LOG     📥 Prefetching electricity-offices...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:19:31.432] Browser LOG     📥 Prefetching products...
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:19:31.432] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:19:31.432] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:19:31.432] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:19:31.432] Browser LOG     💾 Browser cache status: 27 items stored
+[00:19:31.432] Browser LOG     📊 Total cache size: 0.11 MB
+[00:19:31.432] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:19:31.432] Browser LOG     💾 Browser cache status: 27 items stored
+[00:19:31.432] Browser LOG     📊 Total cache size: 0.11 MB
+[00:19:31.432] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:19:31.432] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:19:31.432] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:19:31.432] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:20:46.258] Server  LOG      ✓ Compiled in 997ms
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:20:47.220] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:20:54.433] Server  LOG      ✓ Compiled in 1313ms
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:20:55.225] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:21:34.142] Server  LOG      ✓ Compiled in 2.8s
+[00:21:41.843] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:21:43.790] Browser LOG     💡 Cache utilities available: window.cacheUtils.getStats(), window.cacheUtils.clearCache(), window.cacheUtils.viewCache()
+[00:21:43.790] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <DevRootHTTPAccessFallbackBoundary>
+      <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+        <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <Head>
+              <__next_root_layout_boundary__>
+                <SegmentViewNode type="layout" pagePath="layout.tsx">
+                  <SegmentTrieNode>
+                  <link>
+                  <script>
+                  <script>
+                  <script>
+                  <RootLayout>
+                    <html lang="bn" className="scroll-smooth" suppressHydrationWarning={true}>
+                      <head>
+                      <body className="hind_silig..." style={{...}} suppressHydrationWarning={true}>
+                        <QueryProvider>
+                          <QueryClientProvider client={{}}>
+                            <FetchPatcher>
+                            <DataPrefetcher>
+                            <Navbar>
+                              <nav className={"fixed to..."}>
+                                <div
++                                 className="container mx-auto px-4 sm:px-6 lg:px-8"
+-                                 className="w-full mx-auto px-2 sm:px-6 lg:px-8"
+                                >
+                                  <div
++                                   className="flex justify-between items-center h-20"
+-                                   className="flex justify-between items-center h-16 sm:h-20"
+                                  >
+                                    <DinajpurLogo>
+                                      <LinkComponent href="/" className="group flex..." aria-label="দিনাজপুর হোম">
+                                        <a className="group flex..." aria-label="দিনাজপুর হোম" ref={function} ...>
+                                          <div
++                                           className="relative w-11 h-11 rounded-full bg-white flex items-center just..."
+-                                           className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white flex ite..."
+                                          >
+                                            <div>
+                                            <svg
+                                              viewBox="0 0 36 36"
+                                              fill="none"
+                                              stroke="currentColor"
+                                              strokeWidth="2.6"
+                                              strokeLinecap="round"
+                                              strokeLinejoin="round"
++                                             className="w-6 h-6 text-[#0E7C7B] transition-transform duration-300 ease..."
+-                                             className="w-5 h-5 sm:w-6 sm:h-6 text-[#0E7C7B] transition-transform dur..."
+                                              role="img"
+                                              aria-hidden="true"
+                                            >
+                                          <div className="flex flex-...">
+                                            <span
++                                             className="text-2xl sm:text-3xl font-extrabold text-[#111111] leading-no..."
+-                                             className="text-xl sm:text-3xl font-extrabold text-[#111111] leading-non..."
+                                              style={{fontFamily:"'Hind Sili..."}}
+                                            >
++                                             দিনাজপুর
+                                            <div
++                                             className="h-[3px] w-6 bg-[#0E7C7B] mt-1.5 rounded-full group-hover:w-fu..."
+-                                             className="h-[2.5px] sm:h-[3px] w-5 sm:w-6 bg-[#0E7C7B] mt-1 sm:mt-1.5 r..."
+                                              aria-hidden="true"
+                                            >
+                                    <div>
+                                    <div
++                                     className="flex items-center space-x-3 sm:space-x-4"
+-                                     className="flex items-center space-x-2 sm:space-x-4"
+                                    >
+                                      <LinkComponent href="/complaint" className="relative g..." aria-label="অভিযোগ করুন">
+                                        <a
++                                         className="relative group flex items-center space-x-2 px-3.5 py-2 sm:px-5 sm..."
+-                                         className="relative group flex items-center space-x-1.5 sm:space-x-2 px-2.5 ..."
+                                          aria-label="অভিযোগ করুন"
+                                          ref={function}
+                                          onClick={function onClick}
+                                          onMouseEnter={function onMouseEnter}
+                                          onTouchStart={function onTouchStart}
+                                          href="/complaint"
+                                        >
+                                          <span
++                                           className="absolute -top-1 -right-1 flex h-3 w-3"
+-                                           className="absolute -top-1 -right-1 flex h-2.5 w-2.5 sm:h-3 sm:w-3"
+                                          >
+                                            <span>
+                                            <span
++                                             className="relative inline-flex rounded-full h-3 w-3 bg-[#0E7C7B]"
+-                                             className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 b..."
+                                            >
+                                          <svg
++                                           className="w-5 h-5 flex-shrink-0 animate-pulse group-hover:scale-110 group..."
+-                                           className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 animate-pulse group-hover:s..."
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                          >
+                                          <span
++                                           className="hidden sm:inline tracking-wide"
+-                                           className="tracking-wide"
+                                          >
++                                           অভিযোগ করুন
+-                                           অভিযোগ
+                                      ...
+                            ...
+              ...
+
+[00:21:43.790] Browser LOG     ✅ Global fetch patched for safe JSON parsing
+[00:21:43.790] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:21:43.790] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:21:43.790] Browser LOG     📥 Prefetching categories...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.790] Browser LOG     📥 Prefetching banners...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:21:43.790] Browser LOG     📥 Prefetching featured...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:21:43.790] Browser LOG     📥 Prefetching all-entries...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:21:43.790] Browser LOG     📥 Prefetching hospitals...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:21:43.790] Browser LOG     📥 Prefetching hotels...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:21:43.790] Browser LOG     📥 Prefetching restaurants...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:21:43.790] Browser LOG     📥 Prefetching bus-services...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:21:43.790] Browser LOG     📥 Prefetching train-services...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:21:43.790] Browser LOG     📥 Prefetching blood-services...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:21:43.790] Browser LOG     📥 Prefetching courier-services...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:21:43.790] Browser LOG     📥 Prefetching fire-services...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:21:43.790] Browser LOG     📥 Prefetching police-stations...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:21:43.790] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:21:43.790] Browser LOG     📥 Prefetching teachers...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:21:43.790] Browser LOG     📥 Prefetching jobs...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:21:43.790] Browser LOG     📥 Prefetching properties...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:21:43.790] Browser LOG     📥 Prefetching house-rentals...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:21:43.790] Browser LOG     📥 Prefetching market-rates...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:21:43.790] Browser LOG     📥 Prefetching tourist-places...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:21:43.790] Browser LOG     📥 Prefetching entrepreneurs...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:21:43.790] Browser LOG     📥 Prefetching municipal-services...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:21:43.790] Browser LOG     📥 Prefetching electricity-offices...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:21:43.790] Browser LOG     📥 Prefetching products...
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:21:43.790] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.791] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:21:43.791] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:21:43.791] Browser LOG     📥 Prefetching categories...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.791] Browser LOG     📥 Prefetching banners...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:21:43.791] Browser LOG     📥 Prefetching featured...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:21:43.791] Browser LOG     📥 Prefetching all-entries...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:21:43.791] Browser LOG     📥 Prefetching hospitals...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:21:43.791] Browser LOG     📥 Prefetching hotels...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:21:43.791] Browser LOG     📥 Prefetching restaurants...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:21:43.791] Browser LOG     📥 Prefetching bus-services...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:21:43.791] Browser LOG     📥 Prefetching train-services...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:21:43.791] Browser LOG     📥 Prefetching blood-services...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:21:43.791] Browser LOG     📥 Prefetching courier-services...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:21:43.791] Browser LOG     📥 Prefetching fire-services...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:21:43.791] Browser LOG     📥 Prefetching police-stations...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:21:43.791] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:21:43.791] Browser LOG     📥 Prefetching teachers...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:21:43.791] Browser LOG     📥 Prefetching jobs...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:21:43.791] Browser LOG     📥 Prefetching properties...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:21:43.791] Browser LOG     📥 Prefetching house-rentals...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:21:43.791] Browser LOG     📥 Prefetching market-rates...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:21:43.791] Browser LOG     📥 Prefetching tourist-places...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:21:43.791] Browser LOG     📥 Prefetching entrepreneurs...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:21:43.791] Browser LOG     📥 Prefetching municipal-services...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:21:43.791] Browser LOG     📥 Prefetching electricity-offices...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:21:43.791] Browser LOG     📥 Prefetching products...
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:21:43.791] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:21:43.791] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:21:43.791] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:21:43.791] Browser LOG     💾 Browser cache status: 27 items stored
+[00:21:43.791] Browser LOG     📊 Total cache size: 0.11 MB
+[00:21:43.791] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:21:43.791] Browser LOG     💾 Browser cache status: 27 items stored
+[00:21:43.791] Browser LOG     📊 Total cache size: 0.11 MB
+[00:21:43.791] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:21:43.791] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:21:43.791] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:21:43.791] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:22:15.565] Server  LOG      ✓ Compiled in 742ms
+[00:22:16.997] Server  LOG      ✓ Compiled in 1278ms
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:22:17.162] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:22:26.350] Server  LOG      ✓ Compiled in 558ms
+[00:22:30.871] Server  LOG      ✓ Compiled in 3.8s
+[00:22:36.799] Server  LOG      ✓ Compiled in 918ms
+[00:22:55.824] Server  LOG      ✓ Compiled in 885ms
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:00.318] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:00.319] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:28.462] Server  LOG      ✓ Compiled in 878ms
+[00:23:35.484] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:23:37.166] Browser LOG     💡 Cache utilities available: window.cacheUtils.getStats(), window.cacheUtils.clearCache(), window.cacheUtils.viewCache()
+[00:23:39.754] Server  LOG      ✓ Compiled in 981ms
+[00:23:41.674] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <DevRootHTTPAccessFallbackBoundary>
+      <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+        <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} forbidden={undefined} ...>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <Head>
+              <__next_root_layout_boundary__>
+                <SegmentViewNode type="layout" pagePath="layout.tsx">
+                  <SegmentTrieNode>
+                  <link>
+                  <script>
+                  <script>
+                  <script>
+                  <RootLayout>
+                    <html lang="bn" className="scroll-smooth" suppressHydrationWarning={true}>
+                      <head>
+                      <body className="hind_silig..." style={{...}} suppressHydrationWarning={true}>
+                        <QueryProvider>
+                          <QueryClientProvider client={{}}>
+                            <FetchPatcher>
+                            <DataPrefetcher>
+                            <Navbar>
+                              <nav className={"fixed to..."}>
+                                <div
++                                 className="container mx-auto px-4 sm:px-6 lg:px-8"
+-                                 className="w-full mx-auto px-2 sm:px-6 lg:px-8"
+                                >
+                                  <div
++                                   className="flex justify-between items-center h-20"
+-                                   className="flex justify-between items-center h-16 sm:h-20"
+                                  >
+                                    <DinajpurLogo>
+                                      <LinkComponent href="/" className="group flex..." aria-label="দিনাজপুর হোম">
+                                        <a className="group flex..." aria-label="দিনাজপুর হোম" ref={function} ...>
+                                          <div
++                                           className="relative w-11 h-11 rounded-full bg-white flex items-center just..."
+-                                           className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white flex ite..."
+                                          >
+                                            <div>
+                                            <svg
+                                              viewBox="0 0 36 36"
+                                              fill="none"
+                                              stroke="currentColor"
+                                              strokeWidth="2.6"
+                                              strokeLinecap="round"
+                                              strokeLinejoin="round"
++                                             className="w-6 h-6 text-[#0E7C7B] transition-transform duration-300 ease..."
+-                                             className="w-5 h-5 sm:w-6 sm:h-6 text-[#0E7C7B] transition-transform dur..."
+                                              role="img"
+                                              aria-hidden="true"
+                                            >
+                                          <div className="flex flex-...">
+                                            <span
++                                             className="text-2xl sm:text-3xl font-extrabold text-[#111111] leading-no..."
+-                                             className="text-xl sm:text-3xl font-extrabold text-[#111111] leading-non..."
+                                              style={{fontFamily:"'Hind Sili..."}}
+                                            >
++                                             দিনাজপুর
+                                            <div
++                                             className="h-[3px] w-6 bg-[#0E7C7B] mt-1.5 rounded-full group-hover:w-fu..."
+-                                             className="h-[2.5px] sm:h-[3px] w-5 sm:w-6 bg-[#0E7C7B] mt-1 sm:mt-1.5 r..."
+                                              aria-hidden="true"
+                                            >
+                                    <div>
+                                    <div
++                                     className="flex items-center space-x-3 sm:space-x-4"
+-                                     className="flex items-center space-x-2 sm:space-x-4"
+                                    >
+                                      <LinkComponent href="/complaint" className="relative g..." aria-label="অভিযোগ করুন">
+                                        <a
++                                         className="relative group flex items-center space-x-2 px-3.5 py-2 sm:px-5 sm..."
+-                                         className="relative group flex items-center space-x-1.5 sm:space-x-2 px-2.5 ..."
+                                          aria-label="অভিযোগ করুন"
+                                          ref={function}
+                                          onClick={function onClick}
+                                          onMouseEnter={function onMouseEnter}
+                                          onTouchStart={function onTouchStart}
+                                          href="/complaint"
+                                        >
+                                          <span
++                                           className="absolute -top-1 -right-1 flex h-3 w-3"
+-                                           className="absolute -top-1 -right-1 flex h-2.5 w-2.5 sm:h-3 sm:w-3"
+                                          >
+                                            <span>
+                                            <span
++                                             className="relative inline-flex rounded-full h-3 w-3 bg-[#0E7C7B]"
+-                                             className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 b..."
+                                            >
+                                          <svg
++                                           className="w-5 h-5 flex-shrink-0 animate-pulse group-hover:scale-110 group..."
+-                                           className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 animate-pulse group-hover:s..."
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                          >
+                                          <span
++                                           className="hidden sm:inline tracking-wide"
+-                                           className="tracking-wide"
+                                          >
++                                           অভিযোগ করুন
+-                                           অভিযোগ
+                                      ...
+                            ...
+              ...
+
+[00:23:41.674] Browser LOG     ✅ Global fetch patched for safe JSON parsing
+[00:23:41.674] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:23:41.674] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:23:41.674] Browser LOG     📥 Prefetching categories...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.674] Browser LOG     📥 Prefetching banners...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:41.674] Browser LOG     📥 Prefetching featured...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:41.674] Browser LOG     📥 Prefetching all-entries...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:23:41.674] Browser LOG     📥 Prefetching hospitals...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:41.674] Browser LOG     📥 Prefetching hotels...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:23:41.674] Browser LOG     📥 Prefetching restaurants...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:23:41.674] Browser LOG     📥 Prefetching bus-services...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:41.674] Browser LOG     📥 Prefetching train-services...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:41.674] Browser LOG     📥 Prefetching blood-services...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:23:41.674] Browser LOG     📥 Prefetching courier-services...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:41.674] Browser LOG     📥 Prefetching fire-services...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:41.674] Browser LOG     📥 Prefetching police-stations...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:41.674] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:23:41.674] Browser LOG     📥 Prefetching teachers...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:41.674] Browser LOG     📥 Prefetching jobs...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:41.674] Browser LOG     📥 Prefetching properties...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:41.674] Browser LOG     📥 Prefetching house-rentals...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:41.674] Browser LOG     📥 Prefetching market-rates...
+[00:23:41.674] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:41.674] Browser LOG     📥 Prefetching tourist-places...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:41.675] Browser LOG     📥 Prefetching entrepreneurs...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:23:41.675] Browser LOG     📥 Prefetching municipal-services...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:23:41.675] Browser LOG     📥 Prefetching electricity-offices...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:41.675] Browser LOG     📥 Prefetching products...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.675] Browser LOG     🎯 Initializing comprehensive app data prefetch and cache...
+[00:23:41.675] Browser LOG     🚀 Starting comprehensive data prefetch from: http://localhost:5000/api
+[00:23:41.675] Browser LOG     📥 Prefetching categories...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.675] Browser LOG     📥 Prefetching banners...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:41.675] Browser LOG     📥 Prefetching featured...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:41.675] Browser LOG     📥 Prefetching all-entries...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/categories/entries/all?status=active
+[00:23:41.675] Browser LOG     📥 Prefetching hospitals...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:41.675] Browser LOG     📥 Prefetching hotels...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/hotels
+[00:23:41.675] Browser LOG     📥 Prefetching restaurants...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/restaurants
+[00:23:41.675] Browser LOG     📥 Prefetching bus-services...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:41.675] Browser LOG     📥 Prefetching train-services...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:41.675] Browser LOG     📥 Prefetching blood-services...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/blood-services
+[00:23:41.675] Browser LOG     📥 Prefetching courier-services...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:41.675] Browser LOG     📥 Prefetching fire-services...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:41.675] Browser LOG     📥 Prefetching police-stations...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:41.675] Browser LOG     📥 Prefetching diagnostic-centers...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/diagnostic-centers
+[00:23:41.675] Browser LOG     📥 Prefetching teachers...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:41.675] Browser LOG     📥 Prefetching jobs...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:41.675] Browser LOG     📥 Prefetching properties...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:41.675] Browser LOG     📥 Prefetching house-rentals...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:41.675] Browser LOG     📥 Prefetching market-rates...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:41.675] Browser LOG     📥 Prefetching tourist-places...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:41.675] Browser LOG     📥 Prefetching entrepreneurs...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/entrepreneurs
+[00:23:41.675] Browser LOG     📥 Prefetching municipal-services...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/municipal-services
+[00:23:41.675] Browser LOG     📥 Prefetching electricity-offices...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:41.675] Browser LOG     📥 Prefetching products...
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:41.675] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:41.676] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached categories: 56 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached banners: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached featured: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached all-entries: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached hospitals: 32 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached hotels: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached restaurants: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached bus-services: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached train-services: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached blood-services: 44 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached courier-services: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached fire-services: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached police-stations: 45 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached diagnostic-centers: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached teachers: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached jobs: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached properties: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached house-rentals: 3 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached market-rates: 5 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached tourist-places: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached entrepreneurs: 4 items
+[00:23:41.676] Browser LOG     ✅ Prefetched and cached municipal-services: 4 items
+[00:23:41.678] Browser LOG     ✅ Prefetched and cached electricity-offices: 4 items
+[00:23:41.678] Browser LOG     ✅ Prefetched and cached products: 5 items
+[00:23:41.678] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:23:41.678] Browser LOG     💾 Browser cache status: 27 items stored
+[00:23:41.678] Browser LOG     📊 Total cache size: 0.11 MB
+[00:23:41.678] Browser LOG     📦 Data prefetch completed: 24/24 successful
+[00:23:41.678] Browser LOG     💾 Browser cache status: 27 items stored
+[00:23:41.678] Browser LOG     📊 Total cache size: 0.11 MB
+[00:23:41.678] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:23:41.678] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:23:41.678] Browser LOG     ✅ Comprehensive data prefetch, caching, and service worker registration completed
+[00:23:41.678] Browser LOG     📊 Prefetch results: [{"status":"fulfilled","value":{"count":56,"key":"categories","success":true}},{"status":"fulfilled","value":{"count":3,"key":"banners","success":true}},{"status":"fulfilled","value":{"count":4,"key":"featured","success":true}},{"status":"fulfilled","value":{"count":4,"key":"all-entries","success":true}},{"status":"fulfilled","value":{"count":32,"key":"hospitals","success":true}},{"status":"fulfilled","value":{"count":3,"key":"hotels","success":true}},{"status":"fulfilled","value":{"count":3,"key":"restaurants","success":true}},{"status":"fulfilled","value":{"count":4,"key":"bus-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"train-services","success":true}},{"status":"fulfilled","value":{"count":44,"key":"blood-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"courier-services","success":true}},{"status":"fulfilled","value":{"count":5,"key":"fire-services","success":true}},{"status":"fulfilled","value":{"count":45,"key":"police-stations","success":true}},{"status":"fulfilled","value":{"count":3,"key":"diagnostic-centers","success":true}},{"status":"fulfilled","value":{"count":3,"key":"teachers","success":true}},{"status":"fulfilled","value":{"count":4,"key":"jobs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"properties","success":true}},{"status":"fulfilled","value":{"count":3,"key":"house-rentals","success":true}},{"status":"fulfilled","value":{"count":5,"key":"market-rates","success":true}},{"status":"fulfilled","value":{"count":4,"key":"tourist-places","success":true}},{"status":"fulfilled","value":{"count":4,"key":"entrepreneurs","success":true}},{"status":"fulfilled","value":{"count":4,"key":"municipal-services","success":true}},{"status":"fulfilled","value":{"count":4,"key":"electricity-offices","success":true}},{"status":"fulfilled","value":{"count":5,"key":"products","success":true}}]
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/banners
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/doctors
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/hospitals
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/bus-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/train-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/market-rates
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/tourist-places
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/house-rentals
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/fire-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/jobs
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/products
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/police-stations
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/courier-services
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/electricity-offices
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/teachers
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/properties
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/featured
+[00:23:45.005] Browser LOG     Returning cached data for: http://localhost:5000/api/categories
+[00:23:49.298] Server  LOG      ✓ Compiled in 6.3s
+[00:23:59.937] Server  LOG      ✓ Compiled in 860ms
+[00:24:04.087] Server  LOG      ✓ Compiled in 3.6s
+[00:24:11.953] Server  LOG      ✓ Compiled in 2.7s

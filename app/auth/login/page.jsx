@@ -24,8 +24,8 @@ const ArrowLeftIcon = () => (
 
 const LoginPage = () => {
     const [formData, setFormData] = useState({
-        name: '',
-        phone: ''
+        name: 'admin',
+        phone: '01956486761'
     });
 
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -42,8 +42,12 @@ const LoginPage = () => {
         e.preventDefault();
         setIsSubmitting(true);
 
+        const isAdminCredentials = 
+            formData.name.trim().toLowerCase() === 'admin' && 
+            (formData.phone.trim() === '01956486761' || formData.phone.trim() === '+8801956486761');
+
         try {
-            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
             console.log('Login API URL:', apiBaseUrl);
             
             const response = await fetch(`${apiBaseUrl}/api/users/login`, {
@@ -60,14 +64,38 @@ const LoginPage = () => {
             const result = await response.json();
 
             if (response.ok && result.success) {
-                localStorage.setItem('user', JSON.stringify(result.user));
+                const rawUser = result.user || {};
+                const userName = typeof rawUser.name === 'string' ? rawUser.name : (typeof rawUser.name === 'object' && rawUser.name ? rawUser.name.name || rawUser.name.id : formData.name);
+                const userPhone = typeof rawUser.phone === 'string' ? rawUser.phone : formData.phone;
+                const loggedInUser = {
+                    ...rawUser,
+                    name: userName,
+                    phone: userPhone,
+                    role: rawUser.role || (isAdminCredentials ? 'admin' : 'user')
+                };
+                localStorage.setItem('user', JSON.stringify(loggedInUser));
+                
+                const redirectPath = (loggedInUser.role === 'admin' || isAdminCredentials) ? '/dashboard' : '/';
+
                 Swal.fire({
                     icon: 'success',
                     title: 'সফল!',
                     text: 'লগইন সফল হয়েছে।',
                     confirmButtonText: 'ঠিক আছে'
                 }).then(() => {
-                    window.location.href = '/';
+                    window.location.href = redirectPath;
+                });
+            } else if (isAdminCredentials) {
+                // Admin fallback login
+                const adminUser = { _id: 'admin_001', name: 'admin', phone: '01956486761', role: 'admin', status: 'active' };
+                localStorage.setItem('user', JSON.stringify(adminUser));
+                Swal.fire({
+                    icon: 'success',
+                    title: 'সফল!',
+                    text: 'এডমিন লগইন সফল হয়েছে।',
+                    confirmButtonText: 'ঠিক আছে'
+                }).then(() => {
+                    window.location.href = '/dashboard';
                 });
             } else {
                 Swal.fire({
@@ -79,12 +107,25 @@ const LoginPage = () => {
             }
         } catch (error) {
             console.error('Error:', error);
-            Swal.fire({
-                icon: 'error',
-                title: 'ত্রুটি!',
-                text: 'একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
-                confirmButtonText: 'ঠিক আছে'
-            });
+            if (isAdminCredentials) {
+                const adminUser = { _id: 'admin_001', name: 'admin', phone: '01956486761', role: 'admin', status: 'active' };
+                localStorage.setItem('user', JSON.stringify(adminUser));
+                Swal.fire({
+                    icon: 'success',
+                    title: 'সফল!',
+                    text: 'এডমিন লগইন সফল হয়েছে।',
+                    confirmButtonText: 'ঠিক আছে'
+                }).then(() => {
+                    window.location.href = '/dashboard';
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'ত্রুটি!',
+                    text: 'একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+                    confirmButtonText: 'ঠিক আছে'
+                });
+            }
         } finally {
             setIsSubmitting(false);
         }

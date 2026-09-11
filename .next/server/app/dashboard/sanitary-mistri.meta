@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/sanitary-mistri/layout,_N_T_/dashboard/sanitary-mistri/page,_N_T_/dashboard/sanitary-mistri"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/sanitary-mistri/__PAGE__",
+    "/dashboard/sanitary-mistri",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

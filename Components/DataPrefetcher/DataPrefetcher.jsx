@@ -4,31 +4,29 @@ import { prefetchAppData, registerServiceWorker, preloadResources } from '@/lib/
 
 export default function DataPrefetcher() {
     useEffect(() => {
-        // Prefetch critical data on mount
+        // Prefetch critical data on mount immediately
         const initPrefetch = async () => {
             try {
-                console.log('🎯 Initializing app data prefetch and cache...');
+                console.log('🎯 Initializing comprehensive app data prefetch and cache...');
                 
-                // Preload critical resources (images, fonts)
+                // Preload critical resources (images, fonts) - synchronous
                 preloadResources();
                 
-                // Prefetch and cache app data (categories, banners, featured)
+                // Prefetch and cache ALL app data (categories, banners, featured, all entries, etc.)
                 const results = await prefetchAppData();
                 
                 // Register service worker for offline support
                 registerServiceWorker();
                 
-                console.log('✅ Data prefetch, caching, and service worker registration completed');
+                console.log('✅ Comprehensive data prefetch, caching, and service worker registration completed');
                 console.log('📊 Prefetch results:', results);
             } catch (error) {
                 console.warn('⚠️ Prefetch initialization failed:', error);
             }
         };
 
-        // Run prefetch after a short delay to not block initial render
-        const timeoutId = setTimeout(initPrefetch, 100);
-
-        return () => clearTimeout(timeoutId);
+        // Run prefetch immediately without delay
+        initPrefetch();
     }, []);
 
     return null; // This component doesn't render anything

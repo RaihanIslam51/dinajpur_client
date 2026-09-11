@@ -4,13 +4,16 @@ import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import Swal from 'sweetalert2';
+import { fetchWithCache } from '@/lib/cache';
+import RajMistriPage from '@/app/mistri-seba/raj-mistri/page';
+import CarpenterMistriPage from '@/app/mistri-seba/carpenter-mistri/page';
 
 const CategoryDetailPage = () => {
     const params = useParams();
     const searchParams = useSearchParams();
     const [category, setCategory] = useState(null);
     const [entries, setEntries] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(true); // Start with true for proper loading
     const [selectedSubcategory, setSelectedSubcategory] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [showSubcategoryList, setShowSubcategoryList] = useState(false);
@@ -91,7 +94,7 @@ const CategoryDetailPage = () => {
 
     useEffect(() => {
         // Get subcategory from URL query parameter
-        const subcategoryParam = searchParams.get('subcategory');
+        const subcategoryParam = searchParams?.get?.('subcategory');
         if (subcategoryParam) {
             const decodedSubcategory = decodeURIComponent(subcategoryParam);
             setSelectedSubcategory(decodedSubcategory);
@@ -99,6 +102,8 @@ const CategoryDetailPage = () => {
         } else {
             setSelectedSubcategory('all');
         }
+        
+        // Always fetch category data
         fetchCategoryAndEntries();
     }, [params, searchParams]);
 
@@ -114,68 +119,193 @@ const CategoryDetailPage = () => {
         }
     }, [category, selectedSubcategory]);
 
-    const fetchCategoryAndEntries = async () => {
+    const fetchCategoryAndEntries = async (forceRefresh = false) => {
         try {
-            setLoading(true);
-            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
-            console.log('Fetching categories from:', apiBaseUrl);
+            setLoading(true); // Set loading to true when fetching
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
             
-            // Fetch all categories to find the matching one
-            const categoriesResponse = await fetch(apiBaseUrl + '/api/categories', {
-                cache: 'no-store',
-                headers: {
-                    'Cache-Control': 'no-cache'
-                }
-            });
-            if (categoriesResponse.ok) {
-                const categoriesData = await categoriesResponse.json();
-                if (categoriesData.success) {
-                    // Decode the URL parameter to handle Bengali characters
-                    const decodedSlug = decodeURIComponent(params.slug);
+            // Fetch all categories from cache (already prefetched, no loading)
+            const categoriesData = await fetchWithCache(apiBaseUrl + '/api/categories', { forceRefresh });
+            if (categoriesData && categoriesData.success) {
+                // Decode the URL parameter to handle Bengali characters
+                const decodedSlug = decodeURIComponent(params.slug);
+                
+                // Find category by slug - normalize both the slug and category name
+                const foundCategory = categoriesData.data.find(cat => {
+                    // Try matching with slug format
+                    const catSlug = cat.name
+                        .toLowerCase()
+                        .replace(/\s+/g, '-')
+                        .replace(/[^\w\u0980-\u09FF\-]+/g, '')
+                        .replace(/\-\-+/g, '-');
                     
-                    // Find category by slug - normalize both the slug and category name
-                    const foundCategory = categoriesData.data.find(cat => {
-                        // Try matching with slug format
-                        const catSlug = cat.name
-                            .toLowerCase()
-                            .replace(/\s+/g, '-')
-                            .replace(/[^\w\u0980-\u09FF\-]+/g, '')
-                            .replace(/\-\-+/g, '-');
-                        
-                        // Also try direct name match (for Bengali URLs)
-                        const nameMatch = cat.name.toLowerCase() === decodedSlug.toLowerCase();
-                        const slugMatch = catSlug === decodedSlug.toLowerCase();
-                        
-                        return (nameMatch || slugMatch) && cat.status === 'active';
-                    });
+                    // Also try direct name match (for Bengali URLs)
+                    const nameMatch = cat.name.toLowerCase() === decodedSlug.toLowerCase();
+                    const slugMatch = catSlug === decodedSlug.toLowerCase();
                     
-                    if (foundCategory) {
-                        setCategory(foundCategory);
-                        
-                        // Check if category has subcategories and no subcategory is selected
-                        const subcategoryParam = searchParams.get('subcategory');
-                        if (foundCategory.subcategories && foundCategory.subcategories.length > 0 && !subcategoryParam) {
-                            // Show subcategory list instead of entries
-                            setShowSubcategoryList(true);
-                            setEntries([]);
-                        } else {
-                            setShowSubcategoryList(false);
-                            // Fetch entries for this category
-                            const entriesResponse = await fetch(
-                                apiBaseUrl + '/api/categories/entries/all?categoryId=' + foundCategory._id + '&status=active'
+                    return (nameMatch || slugMatch) && cat.status === 'active';
+                });
+                
+                if (foundCategory) {
+                    setCategory(foundCategory);
+                    
+                    // Check if category has subcategories and no subcategory is selected
+                    const subcategoryParam = searchParams.get('subcategory');
+                    if (foundCategory.subcategories && foundCategory.subcategories.length > 0 && !subcategoryParam) {
+                        // Show subcategory list instead of entries
+                        setShowSubcategoryList(true);
+                        setEntries([]);
+                    } else {
+                        setShowSubcategoryList(false);
+                        let categoryEntries = [];
+                        try {
+                            // Fetch entries from cache (already prefetched, instant load)
+                            const entriesData = await fetchWithCache(
+                                apiBaseUrl + '/api/categories/entries/all?status=active',
+                                { forceRefresh }
                             );
-                            if (entriesResponse.ok) {
-                                const entriesData = await entriesResponse.json();
-                                if (entriesData.success) {
-                                    // Filter entries that match the category
-                                    const categoryEntries = entriesData.data.filter(entry => 
-                                        entry.status === 'active' && 
-                                        entry.categoryId === foundCategory._id
-                                    );
-                                    setEntries(categoryEntries);
+                            if (entriesData && entriesData.success && Array.isArray(entriesData.data)) {
+                                categoryEntries = entriesData.data.filter(entry => 
+                                    entry.status === 'active' && 
+                                    (entry.categoryId === foundCategory._id || entry.categoryName === foundCategory.name)
+                                );
+                            }
+                        } catch (err) {
+                            console.error('Error fetching category entries:', err);
+                        }
+
+                        // Fetch dedicated Raj Mistri API entries if matching category/subcategory
+                        if (foundCategory.name === 'মিস্ত্রি সেবা' || subcategoryParam === 'রাজ মিস্ত্রি' || foundCategory.name === 'রাজ মিস্ত্রি') {
+                            try {
+                                const rajRes = await fetch(apiBaseUrl + '/api/raj-mistri?status=approved');
+                                if (rajRes.ok) {
+                                    const rajData = await rajRes.json();
+                                    if (rajData.success && Array.isArray(rajData.data) && rajData.data.length > 0) {
+                                        const mappedRaj = rajData.data.map(m => ({
+                                            _id: m._id || m.id,
+                                            categoryId: foundCategory._id,
+                                            categoryName: 'মিস্ত্রি সেবা',
+                                            subcategoryName: 'রাজ মিস্ত্রি',
+                                            name: m.name,
+                                            phone: m.phone,
+                                            address: m.address || `${m.upazila || 'দিনাজপুর সদর'}, দিনাজপুর`,
+                                            designation: `${m.experienceYears ? m.experienceYears + ' বছরের অভিজ্ঞতা' : 'রাজ মিস্ত্রি'} ${m.dailyWage ? `(দৈনিক ৳${m.dailyWage})` : ''}`,
+                                            qualification: m.specialties ? `বিশেষত্ব: ${m.specialties.join(', ')}` : 'গাঁথুনি ও পলেস্তারা',
+                                            description: m.description || 'অভিজ্ঞ রাজ মিস্ত্রি।',
+                                            image: m.photo || 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=600&q=80',
+                                            status: 'active'
+                                        }));
+                                        categoryEntries = [...categoryEntries, ...mappedRaj];
+                                    }
                                 }
+                            } catch (e) {
+                                console.log('Raj mistri API call silent fallback:', e);
+                            }
+
+                            // If still no Raj Mistri entries, inject high quality dummy entries
+                            const hasRajMistriEntries = categoryEntries.some(e => e.subcategoryName === 'রাজ মিস্ত্রি' || e.categoryName === 'রাজ মিস্ত্রি');
+                            if (!hasRajMistriEntries && (foundCategory.name === 'মিস্ত্রি সেবা' || subcategoryParam === 'রাজ মিস্ত্রি')) {
+                                const DUMMY_RAJ_MISTRI = [
+                                    {
+                                        _id: 'raj_mistri_dummy_1',
+                                        categoryId: foundCategory._id,
+                                        categoryName: 'মিস্ত্রি সেবা',
+                                        subcategoryName: 'রাজ মিস্ত্রি',
+                                        name: 'মোঃ রফিকুল ইসলাম (হেড রাজ মিস্ত্রি)',
+                                        phone: '01712345678',
+                                        address: 'কালীতলা, পুলহাট রোড, দিনাজপুর সদর',
+                                        designation: 'হেড রাজ মিস্ত্রি (১০ জনের দক্ষ টিম)',
+                                        qualification: '১২ বছরের অভিজ্ঞতা | বিশেষত্ব: গাঁথুনি, ছাদ ঢালাই, পলেস্তারা ও টাইলস',
+                                        description: 'দীর্ঘ ১২ বছর ধরে দিনাজপুর শহরে আবাসিক ও বাণিজ্যিক ভবনের হেড রাজ মিস্ত্রি হিসেবে সুনাম ও দক্ষতার সাথে কাজ করছি।',
+                                        image: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=600&q=80',
+                                        status: 'active'
+                                    },
+                                    {
+                                        _id: 'raj_mistri_dummy_2',
+                                        categoryId: foundCategory._id,
+                                        categoryName: 'মিস্ত্রি সেবা',
+                                        subcategoryName: 'রাজ মিস্ত্রি',
+                                        name: 'আব্দুস সালাম (টাইলস ও মার্বেল কারিগর)',
+                                        phone: '01911223344',
+                                        address: 'বিরল বাজার রোড, বিরল, দিনাজপুর',
+                                        designation: 'টাইলস ও মার্বেল বিশেষজ্ঞ',
+                                        qualification: '৮ বছরের অভিজ্ঞতা | বিশেষত্ব: ফ্লোর টাইলস, বাথরুম ফিটিং, পলেস্তারা',
+                                        description: 'বাসাবাড়ি ও অফিসের ফ্লোর এবং বাথরুমের মার্বেল ও টাইলস অত্যন্ত নিখুঁতভাবে বসানোর কাজ সম্পন্ন করি।',
+                                        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+                                        status: 'active'
+                                    },
+                                    {
+                                        _id: 'raj_mistri_dummy_3',
+                                        categoryId: foundCategory._id,
+                                        categoryName: 'মিস্ত্রি সেবা',
+                                        subcategoryName: 'রাজ মিস্ত্রি',
+                                        name: 'জাহাঙ্গীর আলম (ছাদ ঢালাই ও পলেস্তারা মিস্ত্রি)',
+                                        phone: '01733445566',
+                                        address: 'চিরিরবন্দর বাস স্ট্যান্ড এলাকা, দিনাজপুর',
+                                        designation: 'ছাদ ও গাঁথুনি মিস্ত্রি',
+                                        qualification: '১০ বছরের অভিজ্ঞতা | বিশেষত্ব: ছাদ ঢালাই, ইটের গাঁথুনি, আধুনিক প্লাস্টার',
+                                        description: 'বিল্ডিং নির্মাণ, আধুনিক ছাদ ঢালাই এবং দেয়াল প্লাস্টারের কাজ যত্নসহকারে ও সময়মতো শেষ করা হয়।',
+                                        image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+                                        status: 'active'
+                                    },
+                                    {
+                                        _id: 'raj_mistri_dummy_4',
+                                        categoryId: foundCategory._id,
+                                        categoryName: 'মিস্ত্রি সেবা',
+                                        subcategoryName: 'রাজ মিস্ত্রি',
+                                        name: 'মোঃ জহিরুল হক (কনস্ট্রাকশন মিস্ত্রি)',
+                                        phone: '01815998877',
+                                        address: 'উপশহর, ব্লক-সি, দিনাজপুর সদর',
+                                        designation: 'বিল্ডিং কনস্ট্রাকশন হেড মিস্ত্রি',
+                                        qualification: '১৫ বছরের অভিজ্ঞতা | বিশেষত্ব: ফাউন্ডেশন, ইটের গাঁথুনি, ঢালাই',
+                                        description: 'নতুন বাসা-বাড়ি নির্মাণের কাজ চুক্তিভিত্তিক অথবা দৈনিক হাজিরায় সম্পূর্ণ বিশ্বস্ততার সাথে করে থাকি।',
+                                        image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+                                        status: 'active'
+                                    }
+                                ];
+                                categoryEntries = [...categoryEntries, ...DUMMY_RAJ_MISTRI];
                             }
                         }
+
+                        // Fallback for any other subcategory in Mistri Seba if empty
+                        if (foundCategory.name === 'মিস্ত্রি সেবা' && subcategoryParam && subcategoryParam !== 'all' && subcategoryParam !== 'রাজ মিস্ত্রি') {
+                            const hasCurrentSub = categoryEntries.some(e => e.subcategoryName === subcategoryParam);
+                            if (!hasCurrentSub) {
+                                const GENERIC_SUB_DUMMY = [
+                                    {
+                                        _id: `sub_dummy_1_${subcategoryParam}`,
+                                        categoryId: foundCategory._id,
+                                        categoryName: 'মিস্ত্রি সেবা',
+                                        subcategoryName: subcategoryParam,
+                                        name: `মোঃ আজহারুল ইসলাম (${subcategoryParam})`,
+                                        phone: '01711998877',
+                                        address: 'কালীতলা রোড, দিনাজপুর সদর',
+                                        designation: `${subcategoryParam} বিশেষজ্ঞ`,
+                                        qualification: '৮ বছরের অভিজ্ঞতা সম্পন্ন দক্ষ টেকনিশিয়ান',
+                                        description: `দিনাজপুর শহর ও আশেপাশের এলাকায় ${subcategoryParam} এর কাজ সুনিপুণভাবে করা হয়।`,
+                                        image: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=600&q=80',
+                                        status: 'active'
+                                    },
+                                    {
+                                        _id: `sub_dummy_2_${subcategoryParam}`,
+                                        categoryId: foundCategory._id,
+                                        categoryName: 'মিস্ত্রি সেবা',
+                                        subcategoryName: subcategoryParam,
+                                        name: `মোঃ শফিকুল ইসলাম (${subcategoryParam})`,
+                                        phone: '01812334455',
+                                        address: 'পুলহাট, দিনাজপুর সদর',
+                                        designation: `হেড ${subcategoryParam}`,
+                                        qualification: '১২ বছরের অভিজ্ঞ কারিগর',
+                                        description: `জরুরি ভিত্তিতে কল করলে বাসা-বাড়িতে গিয়ে সেবা প্রদান করা হয়।`,
+                                        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+                                        status: 'active'
+                                    }
+                                ];
+                                categoryEntries = [...categoryEntries, ...GENERIC_SUB_DUMMY];
+                            }
+                        }
+
+                        setEntries(categoryEntries);
                     }
                 }
             }
@@ -249,7 +379,7 @@ const CategoryDetailPage = () => {
         setUploading(true);
 
         try {
-            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
             
             const now = new Date();
             const submissionData = {
@@ -297,8 +427,8 @@ const CategoryDetailPage = () => {
                 setImagePreview(null);
                 setShowAddForm(false);
                 
-                // Refresh entries
-                fetchCategoryAndEntries();
+                // Refresh entries with fresh data (bypass cache)
+                await fetchCategoryAndEntries(true);
                 
                 Swal.fire({
                     icon: 'success',
@@ -389,6 +519,16 @@ const CategoryDetailPage = () => {
         );
     }
 
+    // Check if Raj Mistri subcategory is selected
+    const subParam = searchParams?.get?.('subcategory');
+    if (selectedSubcategory === 'রাজ মিস্ত্রি' || selectedSubcategory === 'raj-mistri' || subParam === 'রাজ মিস্ত্রি' || subParam === 'raj-mistri') {
+        return <RajMistriPage />;
+    }
+
+    if (selectedSubcategory === 'কার্পেন্টার মিস্ত্রি' || selectedSubcategory === 'carpenter-mistri' || subParam === 'কার্পেন্টার মিস্ত্রি' || subParam === 'carpenter-mistri') {
+        return <CarpenterMistriPage />;
+    }
+
     // Show subcategory list if category has subcategories and no subcategory is selected
     if (showSubcategoryList && category.subcategories && category.subcategories.length > 0 && selectedSubcategory === 'all') {
         return (
@@ -420,6 +560,7 @@ const CategoryDetailPage = () => {
                                                     width={80}
                                                     height={80}
                                                     className="w-full h-full object-contain"
+                                                    unoptimized={true}
                                                 />
                                             ) : (
                                                 <div className="w-full h-full flex items-center justify-center text-3xl sm:text-4xl md:text-5xl">
@@ -491,7 +632,7 @@ const CategoryDetailPage = () => {
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="নাম, পদবী, যোগ্যতা, ঠিকানা, ফোন নম্বর অনুসন্ধান করুন..."
+                                placeholder="নাম, পেশা, যোগ্যতা, ঠিকানা, ফোন নম্বর অনুসন্ধান করুন..."
                                 className="w-full text-gray-900 px-4 py-3.5 pl-12 pr-24 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all text-base shadow-sm hover:border-gray-300"
                             />
                             {searchQuery && (
@@ -851,187 +992,275 @@ const CategoryDetailPage = () => {
                     });
                     setShowAddForm(true);
                 }}
-                className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-br from-[#0F3A47] to-[#1a5a6b] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:scale-110 z-40"
-                aria-label="Add new entry"
+                className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-br from-[#0F3A47] to-[#1a5a6b] text-white rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center group hover:scale-110 z-40 border-4 border-white"
+                aria-label="নতুন তথ্য যোগ করুন"
+                title="নতুন তথ্য যোগ করুন"
             >
                 <svg className="w-8 h-8 transition-transform group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4"></path>
                 </svg>
+                {/* Pulse animation */}
+                <div className="absolute inset-0 rounded-full bg-[#0F3A47] animate-ping opacity-20"></div>
             </button>
 
             {/* Add Entry Form Modal */}
             {showAddForm && (
-                <div className="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowAddForm(false)}>
-                    <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn">
+                    <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-hidden shadow-2xl animate-slideUp" onClick={(e) => e.stopPropagation()}>
                         {/* Form Header */}
-                        <div className="sticky top-0 bg-gradient-to-r from-[#0F3A47] to-[#1a5a6b] text-white px-6 py-4 flex items-center justify-between rounded-t-2xl">
-                            <h2 className="text-xl font-bold">নতুন তথ্য যোগ করুন</h2>
-                            <button
-                                onClick={() => setShowAddForm(false)}
-                                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors"
-                            >
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
-                                </svg>
-                            </button>
+                        <div className="relative bg-gradient-to-r from-[#0F3A47] via-[#1a5a6b] to-[#2a7a8c] text-white px-8 py-6">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <h2 className="text-2xl font-bold mb-1">নতুন তথ্য যোগ করুন</h2>
+                                    <p className="text-white/80 text-sm">আপনার তথ্য সঠিকভাবে পূরণ করুন</p>
+                                </div>
+                                <button
+                                    onClick={() => setShowAddForm(false)}
+                                    className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/20 transition-all duration-200 group"
+                                >
+                                    <svg className="w-6 h-6 group-hover:rotate-90 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            {/* Decorative elements */}
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
+                            <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-12 -translate-x-12"></div>
                         </div>
 
                         {/* Form Content */}
-                        <form onSubmit={handleSubmitEntry} className="p-6 space-y-4">
-                            {/* Image Upload */}
-                            <div className="flex flex-col items-center mb-6">
-                                <div className="relative w-32 h-32 mb-4">
-                                    {imagePreview ? (
-                                        <img src={imagePreview} alt="Preview" className="w-full h-full rounded-full object-cover border-4 border-[#0F3A47]" />
-                                    ) : (
-                                        <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center border-4 border-dashed border-gray-300">
-                                            <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="overflow-y-auto max-h-[calc(95vh-200px)]">
+                            <form onSubmit={handleSubmitEntry} className="p-8 space-y-6">
+                                {/* Image Upload Section */}
+                                <div className="flex flex-col items-center mb-8">
+                                    <div className="relative group">
+                                        <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center border-4 border-white shadow-lg overflow-hidden">
+                                            {imagePreview ? (
+                                                <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                                            ) : (
+                                                <div className="text-center">
+                                                    <svg className="w-12 h-12 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                                    </svg>
+                                                    <p className="text-xs text-gray-500">ছবি যোগ করুন</p>
+                                                </div>
+                                            )}
+                                        </div>
+                                        <label className="absolute -bottom-2 -right-2 w-10 h-10 bg-[#0F3A47] rounded-full flex items-center justify-center cursor-pointer hover:bg-[#1a5a6b] transition-all duration-200 shadow-lg border-4 border-white group">
+                                            <svg className="w-5 h-5 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path>
+                                            </svg>
+                                            <input
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={handleImageChange}
+                                                className="hidden"
+                                            />
+                                        </label>
+                                    </div>
+                                    {uploading && (
+                                        <div className="mt-4 flex items-center space-x-2 text-blue-600">
+                                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600"></div>
+                                            <span className="text-sm font-medium">ছবি আপলোড হচ্ছে...</span>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Category Info Card */}
+                                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
+                                    <div className="flex items-center space-x-4">
+                                        <div className="w-12 h-12 bg-[#0F3A47] rounded-xl flex items-center justify-center">
+                                            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                            </svg>
+                                        </div>
+                                        <div className="flex-1">
+                                            <h3 className="font-semibold text-gray-900">{category?.name}</h3>
+                                            {selectedSubcategory !== 'all' && (
+                                                <p className="text-sm text-gray-600">সাবক্যাটাগরি: {selectedSubcategory}</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Form Fields Grid */}
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    {/* Name */}
+                                    <div className="md:col-span-2">
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            নাম
+                                        </label>
+                                        <div className="relative">
+                                            <input
+                                                type="text"
+                                                name="name"
+                                                value={formData.name}
+                                                onChange={handleInputChange}
+                                                className="w-full pl-4 pr-4 py-3 text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all duration-200 bg-white"
+                                                placeholder="পুরো নাম লিখুন"
+                                            />
+                                            <svg className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                                             </svg>
                                         </div>
-                                    )}
-                                    <label className="absolute bottom-0 right-0 w-10 h-10 bg-[#0F3A47] rounded-full flex items-center justify-center cursor-pointer hover:bg-[#1a5a6b] transition-colors">
-                                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                        </svg>
-                                        <input
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={handleImageChange}
-                                            className="hidden"
-                                        />
-                                    </label>
-                                </div>
-                                {uploading && <p className="text-sm text-blue-600">আপলোড হচ্ছে...</p>}
-                            </div>
-
-                            {/* Category & Subcategory Info */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-blue-50 rounded-lg">
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-1">ক্যাটাগরি</label>
-                                    <p className="text-gray-900 font-medium">{category?.name}</p>
-                                </div>
-                                {selectedSubcategory !== 'all' && (
-                                    <div>
-                                        <label className="block text-sm font-semibold text-gray-700 mb-1">সাবক্যাটাগরি</label>
-                                        <p className="text-gray-900 font-medium">{selectedSubcategory}</p>
                                     </div>
-                                )}
-                            </div>
 
-                            {/* Name */}
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">নাম *</label>
-                                <input
-                                    type="text"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleInputChange}
-                                    required
-                                    className="w-full px-4 text-black py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
-                                    placeholder="নাম লিখুন"
-                                />
-                            </div>
+                                    {/* Designation */}
+                                    <div>
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            পেশা/পদবী
+                                        </label>
+                                        <div className="relative">
+                                            <input
+                                                type="text"
+                                                name="designation"
+                                                value={formData.designation}
+                                                onChange={handleInputChange}
+                                                className="w-full pl-4 pr-4 py-3 text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all duration-200 bg-white"
+                                                placeholder="যেমন: ডাক্তার, শিক্ষক"
+                                            />
+                                            <svg className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m8 0V8a2 2 0 01-2 2H8a2 2 0 01-2-2V6m8 0H8m0 0V4"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
 
-                            {/* Designation */}
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">পদবী</label>
-                                <input
-                                    type="text"
-                                    name="designation"
-                                    value={formData.designation}
-                                    onChange={handleInputChange}
-                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
-                                    placeholder="পদবী লিখুন"
-                                />
-                            </div>
+                                    {/* Qualification */}
+                                    <div>
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            শিক্ষাগত যোগ্যতা
+                                        </label>
+                                        <div className="relative">
+                                            <input
+                                                type="text"
+                                                name="qualification"
+                                                value={formData.qualification}
+                                                onChange={handleInputChange}
+                                                className="w-full pl-4 pr-4 py-3 text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all duration-200 bg-white"
+                                                placeholder="যেমন: এমবিবিএস, মাস্টার্স"
+                                            />
+                                            <svg className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14l9-5-9-5-9 5 9 5z M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
 
-                            {/* Qualification */}
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">শিক্ষাগত যোগ্যতা</label>
-                                <input
-                                    type="text"
-                                    name="qualification"
-                                    value={formData.qualification}
-                                    onChange={handleInputChange}
-                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
-                                    placeholder="শিক্ষাগত যোগ্যতা লিখুন"
-                                />
-                            </div>
+                                    {/* Phone */}
+                                    <div>
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            ফোন নম্বর
+                                        </label>
+                                        <div className="relative">
+                                            <input
+                                                type="tel"
+                                                name="phone"
+                                                value={formData.phone}
+                                                onChange={handleInputChange}
+                                                className="w-full pl-4 pr-4 py-3 text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all duration-200 bg-white"
+                                                placeholder="০১৭XXXXXXXX"
+                                            />
+                                            <svg className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
 
-                            {/* Phone & Email */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">ফোন নম্বর *</label>
-                                    <input
-                                        type="tel"
-                                        name="phone"
-                                        value={formData.phone}
-                                        onChange={handleInputChange}
-                                        required
-                                        className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
-                                        placeholder="০১৭XXXXXXXX"
-                                    />
+                                    {/* Email */}
+                                    <div>
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            ইমেইল
+                                        </label>
+                                        <div className="relative">
+                                            <input
+                                                type="email"
+                                                name="email"
+                                                value={formData.email}
+                                                onChange={handleInputChange}
+                                                className="w-full pl-4 pr-4 py-3 text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all duration-200 bg-white"
+                                                placeholder="example@email.com"
+                                            />
+                                            <svg className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    {/* Address */}
+                                    <div className="md:col-span-2">
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            ঠিকানা
+                                        </label>
+                                        <div className="relative">
+                                            <input
+                                                type="text"
+                                                name="address"
+                                                value={formData.address}
+                                                onChange={handleInputChange}
+                                                className="w-full pl-4 pr-4 py-3 text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all duration-200 bg-white"
+                                                placeholder="পুরো ঠিকানা লিখুন"
+                                            />
+                                            <svg className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    {/* Description */}
+                                    <div className="md:col-span-2">
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            বিস্তারিত বিবরণ
+                                        </label>
+                                        <div className="relative">
+                                            <textarea
+                                                name="description"
+                                                value={formData.description}
+                                                onChange={handleInputChange}
+                                                rows="4"
+                                                className="w-full pl-4 pr-4 py-3 text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all duration-200 bg-white resize-none"
+                                                placeholder="অতিরিক্ত তথ্য, বিশেষত্ব, সময়সূচী ইত্যাদি লিখুন..."
+                                            />
+                                            <svg className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
                                 </div>
-                                {/* <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">ইমেইল</label>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleInputChange}
-                                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
-                                        placeholder="email@example.com"
-                                    />
-                                </div> */}
-                            </div>
 
-                            {/* Address */}
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">ঠিকানা *</label>
-                                <input
-                                    type="text"
-                                    name="address"
-                                    value={formData.address}
-                                    onChange={handleInputChange}
-                                    required
-                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent"
-                                    placeholder="ঠিকানা লিখুন"
-                                />
-                            </div>
-
-                            {/* Description */}
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">বিবরণ</label>
-                                <textarea
-                                    name="description"
-                                    value={formData.description}
-                                    onChange={handleInputChange}
-                                    rows="4"
-                                    className="w-full text-black px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0F3A47] focus:border-transparent resize-none"
-                                    placeholder="অতিরিক্ত তথ্য লিখুন..."
-                                ></textarea>
-                            </div>
-
-                            {/* Submit Buttons */}
-                            <div className="flex gap-3 pt-4">
-                                <button
-                                    type="button"
-                                    onClick={() => setShowAddForm(false)}
-                                    className="flex-1 px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200 transition-colors"
-                                >
-                                    বাতিল
-                                </button>
-                                <button
-                                    type="submit"
-                                    disabled={uploading}
-                                    className="flex-1 px-6 py-3 bg-gradient-to-r from-[#0F3A47] to-[#1a5a6b] text-white font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                                >
-                                    {uploading ? 'সাবমিট হচ্ছে...' : 'সাবমিট করুন'}
-                                </button>
-                            </div>
-                        </form>
+                                {/* Submit Buttons */}
+                                <div className="flex gap-4 pt-6 border-t border-gray-200">
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowAddForm(false)}
+                                        className="flex-1 px-8 py-3 bg-gray-100 text-gray-700 font-semibold rounded-xl hover:bg-gray-200 transition-all duration-200 flex items-center justify-center space-x-2"
+                                    >
+                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                        <span>বাতিল করুন</span>
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        disabled={uploading}
+                                        className="flex-1 px-8 py-3 bg-gradient-to-r from-[#0F3A47] to-[#1a5a6b] text-white font-semibold rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center space-x-2"
+                                    >
+                                        {uploading ? (
+                                            <>
+                                                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                                                <span>সাবমিট হচ্ছে...</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                                </svg>
+                                                <span>তথ্য যোগ করুন</span>
+                                            </>
+                                        )}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             )}

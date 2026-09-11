@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/categories/layout,_N_T_/categories/market-rates/layout,_N_T_/categories/market-rates/page,_N_T_/categories/market-rates"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/categories/market-rates/__PAGE__",
+    "/categories/market-rates",
+    "/categories",
+    "/_index",
+    "/_head"
+  ]
+}

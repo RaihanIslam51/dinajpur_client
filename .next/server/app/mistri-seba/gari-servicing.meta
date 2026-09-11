@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/mistri-seba/layout,_N_T_/mistri-seba/gari-servicing/layout,_N_T_/mistri-seba/gari-servicing/page,_N_T_/mistri-seba/gari-servicing"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/mistri-seba/gari-servicing/__PAGE__",
+    "/mistri-seba/gari-servicing",
+    "/mistri-seba",
+    "/_index",
+    "/_head"
+  ]
+}

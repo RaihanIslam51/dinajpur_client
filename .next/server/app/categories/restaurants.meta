@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/categories/layout,_N_T_/categories/restaurants/layout,_N_T_/categories/restaurants/page,_N_T_/categories/restaurants"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/categories/restaurants/__PAGE__",
+    "/categories/restaurants",
+    "/categories",
+    "/_index",
+    "/_head"
+  ]
+}

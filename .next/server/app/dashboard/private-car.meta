@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/private-car/layout,_N_T_/dashboard/private-car/page,_N_T_/dashboard/private-car"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/private-car/__PAGE__",
+    "/dashboard/private-car",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/catering-service/layout,_N_T_/dashboard/catering-service/page,_N_T_/dashboard/catering-service"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/catering-service/__PAGE__",
+    "/dashboard/catering-service",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

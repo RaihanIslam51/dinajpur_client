@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { fetchWithCache } from '@/lib/cache';
 
 const CategoryDisplay = () => {
     const [categories, setCategories] = useState([]);
@@ -14,14 +15,11 @@ const CategoryDisplay = () => {
     const fetchCategories = async () => {
         try {
             setLoading(true);
-            const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories');
-            if (response.ok) {
-                const data = await response.json();
-                if (data.success) {
-                    // Filter only active categories
-                    const activeCategories = data.data.filter(cat => cat.status === 'active');
-                    setCategories(activeCategories);
-                }
+            const data = await fetchWithCache(process.env.NEXT_PUBLIC_API_URL + '/api/categories');
+            if (data && data.success) {
+                // Filter only active categories
+                const activeCategories = data.data.filter(cat => cat.status === 'active');
+                setCategories(activeCategories);
             }
         } catch (error) {
             console.error('Error fetching categories:', error);

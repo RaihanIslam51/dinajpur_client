@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/hepatology/layout,_N_T_/dashboard/hepatology/page,_N_T_/dashboard/hepatology"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/hepatology/__PAGE__",
+    "/dashboard/hepatology",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

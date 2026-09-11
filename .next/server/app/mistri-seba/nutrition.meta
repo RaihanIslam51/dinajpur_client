@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/mistri-seba/layout,_N_T_/mistri-seba/nutrition/layout,_N_T_/mistri-seba/nutrition/page,_N_T_/mistri-seba/nutrition"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/mistri-seba/nutrition/__PAGE__",
+    "/mistri-seba/nutrition",
+    "/mistri-seba",
+    "/_index",
+    "/_head"
+  ]
+}

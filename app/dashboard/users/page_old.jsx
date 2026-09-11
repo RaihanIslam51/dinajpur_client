@@ -81,7 +81,7 @@ const UsersPage = () => {
         try {
             setLoading(true);
             setError(null);
-            const data = await fetchWithCache(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users`, {
+            const data = await fetchWithCache(`${process.env.VITE_API_URL}/api/users`, {
                 cacheTTL: 3 * 60 * 1000
             });
             if (data && data.success) {
@@ -134,7 +134,7 @@ const UsersPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/${userId}/role`, {
+                const response = await fetch(`${process.env.VITE_API_URL}/api/users/${userId}/role`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -184,7 +184,7 @@ const UsersPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/${userId}/status`, {
+                const response = await fetch(`${process.env.VITE_API_URL}/api/users/${userId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -230,7 +230,7 @@ const UsersPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/${userId}`, {
+                const response = await fetch(`${process.env.VITE_API_URL}/api/users/${userId}`, {
                     method: 'DELETE',
                 });
                 if (response.ok) {

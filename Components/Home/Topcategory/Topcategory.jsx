@@ -2,8 +2,16 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { fetchWithCache, getCachedDataSync } from '@/lib/cache';
 
 const Topcategory = () => {
+    let rawApiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    if (!rawApiUrl.endsWith('/api') && !rawApiUrl.includes('/api/')) {
+        rawApiUrl = rawApiUrl.replace(/\/+$/, '') + '/api';
+    }
+    const apiBaseUrl = rawApiUrl.replace(/\/+$/, '');
+    const categoriesUrl = `${apiBaseUrl}/categories`;
+
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -23,54 +31,40 @@ const Topcategory = () => {
     };
 
     useEffect(() => {
+        // Immediate sync cache hydration on client mount
+        try {
+            const cached = getCachedDataSync(categoriesUrl);
+            if (cached && cached.success && Array.isArray(cached.data)) {
+                const topCategories = cached.data
+                    .filter(cat => cat.status === 'active' && (cat.displayIn === 'topcategory' || cat.displayIn === 'both'))
+                    .slice(0, 8);
+                if (topCategories.length > 0) {
+                    setCategories(topCategories);
+                    setLoading(false);
+                }
+            }
+        } catch (e) {}
+
         const fetchCategories = async () => {
             try {
-                const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
-                const url = apiBaseUrl + '/api/categories';
-                console.log('Fetching from:', url);
-                console.log('API Base URL:', apiBaseUrl);
-                
-                const response = await fetch(url, {
-                    method: 'GET',
-                    cache: 'no-store',
-                    headers: {
-                        'Cache-Control': 'no-cache',
-                        'Content-Type': 'application/json'
-                    }
-                });
-                
-                console.log('Response status:', response.status);
-                
-                if (response.ok) {
-                    const data = await response.json();
-                    console.log('Categories data:', data);
-                    if (data.success) {
-                        // Filter active categories that should be displayed in Topcategory
-                        const topCategories = data.data
-                            .filter(cat => cat.status === 'active' && (cat.displayIn === 'topcategory' || cat.displayIn === 'both'))
-                            .slice(0, 8); // Limit to 8 categories for top section
-                        
-                        setCategories(topCategories);
-                    }
-                } else {
-                    console.error('Response not OK:', response.status, response.statusText);
-                    const errorText = await response.text();
-                    console.error('Error response:', errorText);
+                const data = await fetchWithCache(categoriesUrl);
+
+                if (data && data.success && Array.isArray(data.data)) {
+                    const topCategories = data.data
+                        .filter(cat => cat.status === 'active' && (cat.displayIn === 'topcategory' || cat.displayIn === 'both'))
+                        .slice(0, 8);
+
+                    setCategories(topCategories);
                 }
             } catch (error) {
-                console.error('Fetch error details:', {
-                    message: error.message,
-                    stack: error.stack,
-                    name: error.name
-                });
-                setCategories([]);
+                console.error('Fetch error:', error.message);
             } finally {
                 setLoading(false);
             }
         };
 
         fetchCategories();
-    }, []);
+    }, [categoriesUrl]);
 
     if (loading) {
         return (
@@ -92,7 +86,7 @@ const Topcategory = () => {
     return (
         <section className="py-4 sm:py-6 md:py-8 ">
             <div className=" mx-auto ">
-              
+
 
                 {/* Categories Grid - Mobile: 2 rows x 4 columns, Desktop: 1 row x 8 columns */}
                 <div className="grid grid-cols-4 lg:grid-cols-8 ">
@@ -113,6 +107,7 @@ const Topcategory = () => {
                                             width={80}
                                             height={80}
                                             className="w-full h-full object-contain"
+                                            unoptimized={true}
                                         />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center text-4xl">
@@ -120,27 +115,19 @@ const Topcategory = () => {
                                         </div>
                                     )}
                                 </div>
-                                
+
                                 {/* Category Name */}
-                                <h3 className="text-xs sm:text-sm md:text-base lg:text-sm font-bold text-gray-800 text-center transition-colors duration-300 leading-snug px-1">
+                                <h3 className="text-sm sm:text-base md:text-lg font-extrabold text-[#111111] group-hover:text-[#0E7C7B] text-center transition-colors duration-300 leading-snug px-1">
                                     {category.name}
                                 </h3>
-                                
-                                {/* Subcategory Count Badge */}
-                                {category.subcategories && category.subcategories.length > 0 && (
-                                    <span className="mt-1 text-[10px] text-blue-600 font-medium flex items-center gap-1">
-                                        {category.subcategories.length}
-                                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                                        </svg>
-                                    </span>
-                                )}
+
+
                             </div>
                         </Link>
                     ))}
                 </div>
 
-             
+
             </div>
 
             {/* Custom Animation Styles */}

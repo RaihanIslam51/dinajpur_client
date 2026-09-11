@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/mistri-seba/layout,_N_T_/mistri-seba/obstetrics/layout,_N_T_/mistri-seba/obstetrics/page,_N_T_/mistri-seba/obstetrics"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/mistri-seba/obstetrics/__PAGE__",
+    "/mistri-seba/obstetrics",
+    "/mistri-seba",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -151,7 +151,7 @@ const SigninPage = () => {
 
             console.log('Sending registration data:', requestData);
 
-            const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+            const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
             const apiUrl = `${apiBaseUrl}/api/users`;
             console.log('API URL:', apiUrl);
             
@@ -267,6 +267,7 @@ const SigninPage = () => {
                                         width={96}
                                         height={96}
                                         className="w-full h-full object-cover"
+                                        unoptimized={true}
                                     />
                                 ) : (
                                     <div className="w-full h-full flex items-center justify-center">

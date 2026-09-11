@@ -3,12 +3,19 @@ import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import { fetchWithCache } from '@/lib/cache';
 
+const formatDisplayVal = (val) => {
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'string' || typeof val === 'number') return String(val);
+    if (typeof val === 'object') return val.name || val.phone || val.id || '';
+    return String(val);
+};
+
 const UsersPage = () => {
     const [users, setUsers] = useState([]);
     const [roleFilter, setRoleFilter] = useState('all');
     const [loading, setLoading] = useState(true);
 
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
     const fetchUsers = async () => {
         try {
@@ -219,10 +226,10 @@ const UsersPage = () => {
                                     {filteredUsers.map((user) => (
                                         <tr key={user._id} className="hover:bg-gray-50">
                                             <td className="px-6 py-4 whitespace-nowrap">
-                                                <div className="text-sm font-medium text-gray-900">{user.name}</div>
+                                                <div className="text-sm font-medium text-gray-900">{formatDisplayVal(user.name)}</div>
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
-                                                <div className="text-sm text-gray-900">{user.phone}</div>
+                                                <div className="text-sm text-gray-900">{formatDisplayVal(user.phone)}</div>
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <div className="text-sm text-gray-900">{user.gender === 'male' ? 'পুরুষ' : user.gender === 'female' ? 'মহিলা' : 'অন্যান্য'}</div>
@@ -283,8 +290,8 @@ const UsersPage = () => {
                                     <div className="space-y-3">
                                         <div className="flex justify-between items-start">
                                             <div>
-                                                <p className="font-semibold text-gray-900">{user.name}</p>
-                                                <p className="text-sm text-gray-600">{user.phone}</p>
+                                                <p className="font-semibold text-gray-900">{formatDisplayVal(user.name)}</p>
+                                                <p className="text-sm text-gray-600">{formatDisplayVal(user.phone)}</p>
                                             </div>
                                             <div className="flex flex-col gap-1 items-end">
                                                 <span className={`px-2 py-1 text-xs font-semibold rounded-full ${

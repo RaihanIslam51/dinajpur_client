@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/electrician/layout,_N_T_/dashboard/electrician/page,_N_T_/dashboard/electrician"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/electrician/__PAGE__",
+    "/dashboard/electrician",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

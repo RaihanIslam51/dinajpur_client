@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/raj-mistri/layout,_N_T_/dashboard/raj-mistri/page,_N_T_/dashboard/raj-mistri"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/raj-mistri/__PAGE__",
+    "/dashboard/raj-mistri",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

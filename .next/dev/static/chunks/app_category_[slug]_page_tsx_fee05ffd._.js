@@ -1,0 +1,30 @@
+(globalThis.TURBOPACK_CHUNK_LISTS || (globalThis.TURBOPACK_CHUNK_LISTS = [])).push({
+    script: typeof document === "object" ? document.currentScript : undefined,
+    chunks: [
+  "static/chunks/src_features_touristPlace_b49de68d._.js",
+  "static/chunks/src_features_houseRental_0b7d5369._.js",
+  "static/chunks/src_features_fireService_a821e34b._.js",
+  "static/chunks/src_features_hospital_6c0fa61c._.js",
+  "static/chunks/src_features_job_779d30ff._.js",
+  "static/chunks/src_features_entrepreneur_components_5591426b._.js",
+  "static/chunks/src_features_marketRate_fa429af7._.js",
+  "static/chunks/src_features_property_components_abdfbe6a._.js",
+  "static/chunks/src_features_electricityOffice_components_3d32a83b._.js",
+  "static/chunks/src_features_trainService_components_5f8ffbdc._.js",
+  "static/chunks/src_features_courierService_components_3809c150._.js",
+  "static/chunks/src_features_diagnosticCenter_components_3c574a8d._.js",
+  "static/chunks/src_features_teacher_components_2a3b1a80._.js",
+  "static/chunks/src_features_municipalService_components_0c2c960c._.js",
+  "static/chunks/src_features_restaurant_components_68a41f9a._.js",
+  "static/chunks/src_features_hotel_components_572b797c._.js",
+  "static/chunks/src_features_policeStation_8aabd9ca._.js",
+  "static/chunks/src_features_bloodService_7910ef6f._.js",
+  "static/chunks/src_features_product_f505ecf6._.js",
+  "static/chunks/src_features_busService_50320bfb._.js",
+  "static/chunks/src_db11ebe0._.js",
+  "static/chunks/Components_2e41b678._.js",
+  "static/chunks/_bb92c138._.js",
+  "static/chunks/node_modules_7b7c4892._.js"
+],
+    source: "dynamic"
+});

@@ -1,6 +1,9 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
+import { fetchWithCache, getCacheStats } from '@/lib/cache';
+
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://dinajpur2.vercel.app';
 
 const CategoriesPage = () => {
     const [categories, setCategories] = useState([]);
@@ -33,7 +36,28 @@ const CategoriesPage = () => {
         phone: '',
         email: '',
         description: '',
-        status: 'active'
+        status: 'active',
+        // Entry type flags
+        isMarketRate: false,
+        isTouristPlace: false,
+        isHouseRental: false,
+        isFireService: false,
+        isHospital: false,
+        isBusService: false,
+        isJob: false,
+        isEntrepreneur: false,
+        isProperty: false,
+        isElectricityOffice: false,
+        isTrainService: false,
+        isCourierService: false,
+        isDiagnosticCenter: false,
+        isTeacher: false,
+        isMunicipalService: false,
+        isBloodService: false,
+        isPoliceStation: false,
+        isHotel: false,
+        isRestaurant: false,
+        isProduct: false
     });
 
     const [imagePreview, setImagePreview] = useState(null);
@@ -43,6 +67,109 @@ const CategoriesPage = () => {
     const [subcategoryIconFile, setSubcategoryIconFile] = useState(null);
     const [subcategoryIconPreview, setSubcategoryIconPreview] = useState(null);
     const [editingSubcategoryIndex, setEditingSubcategoryIndex] = useState(null);
+    const [cacheStats, setCacheStats] = useState(null);
+
+    useEffect(() => {
+        // Log API base URL on mount
+        console.log('🌐 API Base URL:', apiBaseUrl);
+        console.log('🔧 Environment:', process.env.NODE_ENV);
+        console.log('📝 NEXT_PUBLIC_API_URL:', process.env.NEXT_PUBLIC_API_URL);
+        
+        // Add debugging utilities to window object
+        if (typeof window !== 'undefined') {
+            // Store API URL for console debugging
+            window.DEBUG_API_URL = apiBaseUrl;
+            
+            // Simple fetch test
+            window.testFetch = async (url = apiBaseUrl + '/api/categories') => {
+                console.log('🧪 Testing fetch to:', url);
+                try {
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        mode: 'cors',
+                        cache: 'no-cache'
+                    });
+                    console.log('✅ Fetch successful:', response.status, response.ok);
+                    const data = await response.json();
+                    console.log('📦 Data:', data);
+                    return data;
+                } catch (error) {
+                    console.error('❌ Fetch failed:', error);
+                    return error;
+                }
+            };
+            
+            window.debugDeleteAPI = async (entryId, entryType = 'tourist-places') => {
+                const endpoints = {
+                    'tourist-places': '/api/tourist-places/',
+                    'market-rates': '/api/market-rates/',
+                    'house-rentals': '/api/house-rentals/',
+                    'fire-services': '/api/fire-services/',
+                    'hospitals': '/api/hospitals/',
+                    'bus-services': '/api/bus-services/',
+                    'jobs': '/api/jobs/',
+                    'entrepreneurs': '/api/entrepreneurs/',
+                    'properties': '/api/properties/',
+                    'electricity-offices': '/api/electricity-offices/',
+                    'train-services': '/api/train-services/',
+                    'courier-services': '/api/courier-services/',
+                    'diagnostic-centers': '/api/diagnostic-centers/',
+                    'teachers': '/api/teachers/',
+                    'municipal-services': '/api/municipal-services/',
+                    'blood-services': '/api/blood-services/',
+                    'police-stations': '/api/police-stations/',
+                    'hotels': '/api/hotels/',
+                    'restaurants': '/api/restaurants/',
+                    'products': '/api/products/',
+                    'entries': '/api/categories/entries/'
+                };
+                
+                const endpoint = endpoints[entryType] || endpoints['entries'];
+                const url = apiBaseUrl + endpoint + entryId;
+                
+                console.log('🧪 Testing DELETE to:', url);
+                try {
+                    const response = await fetch(url, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Cache-Control': 'no-cache',
+                            'Pragma': 'no-cache'
+                        },
+                        credentials: 'omit',
+                        mode: 'cors'
+                    });
+                    console.log('✅ Response:', {
+                        ok: response.ok,
+                        status: response.status,
+                        statusText: response.statusText
+                    });
+                    const data = await response.json();
+                    console.log('📦 Response data:', data);
+                    return { response, data };
+                } catch (error) {
+                    console.error('❌ Fetch failed:', error);
+                    return { error };
+                }
+            };
+            
+            console.log('🧪 Debug utility loaded! Use window.debugDeleteAPI(entryId, entryType) in console');
+            console.log('   Example: window.debugDeleteAPI("673f...", "tourist-places")');
+        }
+    }, []);
+
+    useEffect(() => {
+        // Update cache stats periodically
+        const updateCacheStats = () => {
+            const stats = getCacheStats();
+            setCacheStats(stats);
+        };
+        
+        updateCacheStats();
+        const interval = setInterval(updateCacheStats, 30000); // Update every 30 seconds
+        
+        return () => clearInterval(interval);
+    }, []);
 
     // Predefined categories with subcategories
     const predefinedCategories = [
@@ -92,25 +219,95 @@ const CategoriesPage = () => {
         { name: 'ফ্ল্যাট ও জমি', subcategories: [] }
     ];
 
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://saidpur1server.vercel.app';
+    // Test API connectivity
+    const testAPIConnection = async () => {
+        try {
+            const testUrl = apiBaseUrl + '/api/categories';
+            console.log('🔍 Testing API connection to:', testUrl);
+            console.log('🌐 Current API Base URL:', apiBaseUrl);
+            console.log('📦 Environment:', process.env.NODE_ENV);
+            
+            // Use native fetch to bypass any wrappers
+            const nativeFetch = window.fetch.toString().includes('originalFetch') 
+                ? window.originalFetch || fetch 
+                : fetch;
+            
+            // Create a timeout promise
+            const timeoutPromise = new Promise((_, reject) => 
+                setTimeout(() => reject(new Error('Connection timeout')), 10000)
+            );
+            
+            const fetchPromise = nativeFetch(testUrl, { 
+                method: 'GET',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                },
+                mode: 'cors',
+                credentials: 'omit'
+            });
+            
+            const response = await Promise.race([fetchPromise, timeoutPromise]);
+            console.log('✅ API is reachable:', response.ok, response.status);
+            return response.ok;
+        } catch (error) {
+            console.error('❌ API connection test failed:', error.message);
+            console.error('❌ Error details:', error);
+            
+            // If API test fails, inform user but don't block the operation
+            console.warn('⚠️ Continuing with delete operation despite connection test failure');
+            return true; // Return true to allow operation to proceed
+        }
+    };
+
+    const clearBrowserCache = () => {
+        // Clear localStorage cache
+        if (typeof window !== 'undefined') {
+            try {
+                // Clear all cache entries
+                for (let i = localStorage.length - 1; i >= 0; i--) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith('cache_')) {
+                        localStorage.removeItem(key);
+                    }
+                }
+                console.log('Browser cache cleared');
+            } catch (e) {
+                console.warn('Failed to clear localStorage cache:', e);
+            }
+        }
+    };
+
+    const forceRefreshData = async () => {
+        clearBrowserCache();
+        // Force refresh all data
+        await fetchCategories();
+        await fetchEntries();
+        Swal.fire('রিফ্রেশ!', 'ডেটা রিফ্রেশ হয়েছে!', 'success');
+    };
 
     useEffect(() => {
-        fetchCategories();
-        fetchEntries();
-    }, []);
+        if (categories.length > 0) {
+            fetchEntries();
+        }
+    }, [categories]);
 
     const fetchCategories = async () => {
         try {
             setLoading(true);
-            const response = await fetch(apiBaseUrl + '/api/categories');
-            if (response.ok) {
-                const data = await response.json();
-                if (data.success) {
-                    setCategories(data.data || []);
-                }
+            console.log('🔄 Fetching categories...');
+            const data = await fetchWithCache(apiBaseUrl + '/api/categories', {
+                cacheTTL: Infinity, // Unlimited cache time
+                forceRefresh: false
+            });
+            if (data && data.success) {
+                console.log('✅ Categories loaded:', data.data?.length || 0, 'items');
+                setCategories(data.data || []);
+            } else {
+                console.warn('⚠️ Categories fetch failed or returned no data');
             }
         } catch (error) {
-            console.error('Error fetching categories:', error);
+            console.error('❌ Error fetching categories:', error);
         } finally {
             setLoading(false);
         }
@@ -118,15 +315,843 @@ const CategoriesPage = () => {
 
     const fetchEntries = async () => {
         try {
-            const response = await fetch(apiBaseUrl + '/api/categories/entries/all');
-            if (response.ok) {
-                const data = await response.json();
-                if (data.success) {
-                    setEntries(data.data || []);
-                }
+            console.log('🔄 Fetching all entries...');
+            // Fetch regular category entries
+            const entriesData = await fetchWithCache(apiBaseUrl + '/api/categories/entries/all', {
+                cacheTTL: Infinity, // Unlimited cache time
+                forceRefresh: false
+            });
+            let allEntries = [];
+
+            if (entriesData && entriesData.success) {
+                allEntries = entriesData.data || [];
+                console.log('✅ Regular entries loaded:', allEntries.length, 'items');
             }
+
+            // Fetch raj mistri data
+            try {
+                const rajData = await fetchWithCache(apiBaseUrl + '/api/raj-mistri', {
+                    cacheTTL: Infinity,
+                    forceRefresh: false
+                });
+                if (rajData && rajData.success && rajData.data) {
+                    const mistriCategory = categories.find(cat => cat.name === 'মিস্ত্রি সেবা');
+                    if (mistriCategory) {
+                        const mappedRaj = rajData.data.map(m => ({
+                            _id: m._id || m.id,
+                            categoryId: mistriCategory._id,
+                            categoryName: 'মিস্ত্রি সেবা',
+                            subcategoryName: 'রাজ মিস্ত্রি',
+                            name: m.name,
+                            image: m.photo || null,
+                            description: m.description || '',
+                            phone: m.phone || '',
+                            address: m.address || m.upazila || '',
+                            designation: `${m.experienceYears ? m.experienceYears + ' বছরের অভিজ্ঞতা' : 'রাজ মিস্ত্রি'}`,
+                            qualification: m.specialties ? m.specialties.join(', ') : '',
+                            status: m.status === 'approved' ? 'active' : m.status || 'active'
+                        }));
+                        allEntries = [...allEntries, ...mappedRaj];
+                    }
+                }
+            } catch (rajErr) {
+                console.error('Error fetching raj mistri:', rajErr);
+            }
+
+            // Fetch market rates data
+            try {
+                const marketData = await fetchWithCache(apiBaseUrl + '/api/market-rates', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (marketData && marketData.success && marketData.data) {
+                    if (marketData.success && marketData.data) {
+                        // Find "আজকের বাজার দর" category
+                        const marketCategory = categories.find(cat => cat.name === 'আজকের বাজার দর');
+                        
+                        if (marketCategory) {
+                            // Convert market rates to entry format
+                            const marketEntries = marketData.data.map(rate => ({
+                                _id: rate._id,
+                                categoryId: marketCategory._id,
+                                categoryName: 'আজকের বাজার দর',
+                                subcategoryName: rate.category || '',
+                                name: rate.productName,
+                                image: rate.images && rate.images.length > 0 ? rate.images[0] : null,
+                                description: rate.description || '',
+                                phone: rate.marketName || '',
+                                address: rate.location || '',
+                                email: `৳ ${parseFloat(rate.price).toFixed(2)}/${rate.unit}`,
+                                designation: rate.previousPrice ? `পূর্বের দাম: ৳ ${parseFloat(rate.previousPrice).toFixed(2)}` : '',
+                                status: rate.status || 'active',
+                                isMarketRate: true,
+                                originalData: rate
+                            }));
+                            
+                            allEntries = [...allEntries, ...marketEntries];
+                        }
+                    }
+                }
+            } catch (marketError) {
+                console.error('Error fetching market rates:', marketError);
+            }
+
+            // Fetch tourist places data
+            try {
+                const touristData = await fetchWithCache(apiBaseUrl + '/api/tourist-places', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (touristData && touristData.success && touristData.data) {
+                    if (touristData.success && touristData.data) {
+                        // Find "দর্শনীয় স্থান" category
+                        const touristCategory = categories.find(cat => cat.name === 'দর্শনীয় স্থান');
+                        
+                        if (touristCategory) {
+                            // Convert tourist places to entry format
+                            const touristEntries = touristData.data.map(place => ({
+                                _id: place._id,
+                                categoryId: touristCategory._id,
+                                categoryName: 'দর্শনীয় স্থান',
+                                subcategoryName: '',
+                                name: place.name,
+                                image: place.images && place.images.length > 0 ? place.images[0] : null,
+                                description: place.description || '',
+                                phone: place.phone || '',
+                                address: place.address || place.location || '',
+                                email: place.email || '',
+                                designation: place.entryFee ? `প্রবেশ মূল্য: ${place.entryFee}` : '',
+                                qualification: place.openingHours ? `সময়: ${place.openingHours}` : '',
+                                status: place.status || 'active',
+                                isTouristPlace: true,
+                                originalData: place
+                            }));
+                            
+                            allEntries = [...allEntries, ...touristEntries];
+                        }
+                    }
+                }
+            } catch (touristError) {
+                console.error('Error fetching tourist places:', touristError);
+            }
+
+            // Fetch house rentals data
+            try {
+                const houseData = await fetchWithCache(apiBaseUrl + '/api/house-rentals', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (houseData && houseData.success && houseData.data) {
+                    if (houseData.success && houseData.data) {
+                        // Find "বাসা ভাড়া" category
+                        const houseCategory = categories.find(cat => cat.name === 'বাসা ভাড়া');
+                        
+                        if (houseCategory) {
+                            // Convert house rentals to entry format
+                            const houseEntries = houseData.data.map(rental => ({
+                                _id: rental._id,
+                                categoryId: houseCategory._id,
+                                categoryName: 'বাসা ভাড়া',
+                                subcategoryName: rental.houseType || '',
+                                name: `${rental.houseType} - ${rental.location}`,
+                                image: rental.images && rental.images.length > 0 ? rental.images[0] : null,
+                                description: rental.description || '',
+                                phone: rental.phone || '',
+                                address: rental.address || rental.location || '',
+                                email: `৳ ${rental.rentAmount ? rental.rentAmount.toLocaleString() : '0'}/মাস`,
+                                designation: rental.sizeArea ? `আয়তন: ${rental.sizeArea}` : '',
+                                qualification: rental.bedrooms ? `${rental.bedrooms} বেডরুম${rental.bathrooms ? `, ${rental.bathrooms} বাথরুম` : ''}` : '',
+                                status: rental.status || 'active',
+                                isHouseRental: true,
+                                originalData: rental
+                            }));
+                            
+                            allEntries = [...allEntries, ...houseEntries];
+                        }
+                    }
+                }
+            } catch (houseError) {
+                console.error('Error fetching house rentals:', houseError);
+            }
+
+            // Fetch fire services data
+            try {
+                const fireData = await fetchWithCache(apiBaseUrl + '/api/fire-services', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (fireData && fireData.success && fireData.data) {
+                    if (fireData.success && fireData.data) {
+                        // Find "ফায়ার সার্ভিস" category
+                        const fireCategory = categories.find(cat => cat.name === 'ফায়ার সার্ভিস');
+                        
+                        if (fireCategory) {
+                            // Convert fire services to entry format
+                            const fireEntries = fireData.data.map(service => ({
+                                _id: service._id,
+                                categoryId: fireCategory._id,
+                                categoryName: 'ফায়ার সার্ভিস',
+                                subcategoryName: service.stationType || '',
+                                name: service.stationName,
+                                image: service.images && service.images.length > 0 ? service.images[0] : null,
+                                description: service.description || '',
+                                phone: service.emergencyNumber || '',
+                                address: service.address || service.location || '',
+                                email: service.email || '',
+                                designation: service.chiefOfficer ? `প্রধান: ${service.chiefOfficer}` : '',
+                                qualification: service.operatingHours ? `সেবা সময়: ${service.operatingHours}` : '',
+                                status: service.status || 'active',
+                                isFireService: true,
+                                originalData: service
+                            }));
+                            
+                            allEntries = [...allEntries, ...fireEntries];
+                        }
+                    }
+                }
+            } catch (fireError) {
+                console.error('Error fetching fire services:', fireError);
+            }
+
+            // Fetch hospitals data
+            try {
+                const hospitalData = await fetchWithCache(apiBaseUrl + '/api/hospitals', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (hospitalData && hospitalData.success && hospitalData.data) {
+                    if (hospitalData.success && hospitalData.data) {
+                        // Find "হাসপাতাল" category
+                        const hospitalCategory = categories.find(cat => cat.name === 'হাসপাতাল');
+                        
+                        if (hospitalCategory) {
+                            // Convert hospitals to entry format
+                            const hospitalEntries = hospitalData.data.map(hospital => ({
+                                _id: hospital._id,
+                                categoryId: hospitalCategory._id,
+                                categoryName: 'হাসপাতাল',
+                                subcategoryName: hospital.hospitalType || '',
+                                name: hospital.hospitalName,
+                                image: hospital.images && hospital.images.length > 0 ? hospital.images[0] : null,
+                                description: hospital.description || '',
+                                phone: hospital.emergencyNumber || '',
+                                address: hospital.address || hospital.location || '',
+                                email: hospital.email || '',
+                                designation: hospital.chiefDoctor ? `প্রধান: ${hospital.chiefDoctor}` : '',
+                                qualification: hospital.operatingHours ? `সেবা সময়: ${hospital.operatingHours}` : '',
+                                status: hospital.status || 'active',
+                                isHospital: true,
+                                originalData: hospital
+                            }));
+                            
+                            allEntries = [...allEntries, ...hospitalEntries];
+                        }
+                    }
+                }
+            } catch (hospitalError) {
+                console.error('Error fetching hospitals:', hospitalError);
+            }
+
+            // Fetch bus services data
+            try {
+                const busData = await fetchWithCache(apiBaseUrl + '/api/bus-services', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (busData && busData.success && busData.data) {
+                    if (busData.success && busData.data) {
+                        // Find "বাস সেবা" category (with flexible name matching)
+                        const busCategory = categories.find(cat => 
+                            cat.name === 'বাস সেবা' || cat.name === 'বাস সার্ভিস'
+                        );
+                        
+                        if (busCategory) {
+                            // Convert bus services to entry format
+                            const busEntries = busData.data.map(bus => ({
+                                _id: bus._id,
+                                categoryId: busCategory._id,
+                                categoryName: busCategory.name,
+                                subcategoryName: bus.busType || '',
+                                name: bus.busServiceName,
+                                image: bus.images && bus.images.length > 0 ? bus.images[0] : null,
+                                description: bus.description || '',
+                                phone: bus.contactNumber || '',
+                                address: bus.route || '',
+                                email: bus.fare ? `৳ ${bus.fare}` : '',
+                                designation: bus.operatorName ? `পরিচালক: ${bus.operatorName}` : '',
+                                qualification: bus.duration ? `সময়: ${bus.duration}` : '',
+                                status: bus.status || 'active',
+                                isBusService: true,
+                                originalData: bus
+                            }));
+                            
+                            allEntries = [...allEntries, ...busEntries];
+                        }
+                    }
+                }
+            } catch (busError) {
+                console.error('Error fetching bus services:', busError);
+            }
+
+            // Fetch jobs data
+            try {
+                const jobsData = await fetchWithCache(apiBaseUrl + '/api/jobs', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (jobsData && jobsData.success && jobsData.data) {
+                    if (jobsData.success && jobsData.data) {
+                        // Find "চাকরি তথ্য" category
+                        const jobsCategory = categories.find(cat => cat.name === 'চাকরি তথ্য');
+                        
+                        if (jobsCategory) {
+                            // Convert jobs to entry format
+                            const jobEntries = jobsData.data.map(job => ({
+                                _id: job._id,
+                                categoryId: jobsCategory._id,
+                                categoryName: 'চাকরি তথ্য',
+                                subcategoryName: job.jobType || '',
+                                name: job.jobTitle,
+                                image: job.images && job.images.length > 0 ? job.images[0] : null,
+                                description: job.description || '',
+                                phone: job.contactPhone || '',
+                                address: job.location || '',
+                                email: job.contactEmail || '',
+                                designation: job.companyName ? `প্রতিষ্ঠান: ${job.companyName}` : '',
+                                qualification: job.education || '',
+                                status: job.status || 'active',
+                                isJob: true,
+                                originalData: job
+                            }));
+                            
+                            allEntries = [...allEntries, ...jobEntries];
+                        }
+                    }
+                }
+            } catch (jobsError) {
+                console.error('Error fetching jobs:', jobsError);
+            }
+
+            // Fetch entrepreneurs data
+            try {
+                const entrepreneursData = await fetchWithCache(apiBaseUrl + '/api/entrepreneurs', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (entrepreneursData && entrepreneursData.success && entrepreneursData.data) {
+                    if (entrepreneursData.success && entrepreneursData.data) {
+                        // Find "উদ্যোক্তা কর্নার" category
+                        const entrepreneursCategory = categories.find(cat => cat.name === 'উদ্যোক্তা কর্নার');
+                        
+                        if (entrepreneursCategory) {
+                            // Convert entrepreneurs to entry format
+                            const entrepreneurEntries = entrepreneursData.data.map(entrepreneur => ({
+                                _id: entrepreneur._id,
+                                categoryId: entrepreneursCategory._id,
+                                categoryName: 'উদ্যোক্তা কর্নার',
+                                subcategoryName: entrepreneur.businessType || '',
+                                name: entrepreneur.entrepreneurName,
+                                image: entrepreneur.images && entrepreneur.images.length > 0 ? entrepreneur.images[0] : null,
+                                description: entrepreneur.description || '',
+                                phone: entrepreneur.contactNumber || '',
+                                address: entrepreneur.location || '',
+                                email: entrepreneur.email || '',
+                                designation: entrepreneur.businessName ? `ব্যবসা: ${entrepreneur.businessName}` : '',
+                                qualification: entrepreneur.foundedYear ? `প্রতিষ্ঠা: ${entrepreneur.foundedYear}` : '',
+                                status: entrepreneur.status || 'active',
+                                isEntrepreneur: true,
+                                originalData: entrepreneur
+                            }));
+                            
+                            allEntries = [...allEntries, ...entrepreneurEntries];
+                        }
+                    }
+                }
+            } catch (entrepreneursError) {
+                console.error('Error fetching entrepreneurs:', entrepreneursError);
+            }
+
+            // Fetch properties data
+            try {
+                const propertiesData = await fetchWithCache(apiBaseUrl + '/api/properties', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (propertiesData && propertiesData.success && propertiesData.data) {
+                    if (propertiesData.success && propertiesData.data) {
+                        // Find "ফ্ল্যাট ও জমি" category
+                        const propertiesCategory = categories.find(cat => cat.name === 'ফ্ল্যাট ও জমি');
+                        
+                        if (propertiesCategory) {
+                            // Convert properties to entry format
+                            const propertyEntries = propertiesData.data.map(property => ({
+                                _id: property._id,
+                                categoryId: propertiesCategory._id,
+                                categoryName: 'ফ্ল্যাট ও জমি',
+                                subcategoryName: property.propertyType || '',
+                                name: property.title,
+                                image: property.images && property.images.length > 0 ? property.images[0] : null,
+                                description: property.description || '',
+                                phone: property.contactNumber || '',
+                                address: property.location || '',
+                                email: '',
+                                designation: property.price ? `মূল্য: ৳${property.price}` : '',
+                                qualification: property.area ? `আয়তন: ${property.area} ${property.unit}` : '',
+                                status: property.status || 'active',
+                                isProperty: true,
+                                originalData: property
+                            }));
+                            
+                            allEntries = [...allEntries, ...propertyEntries];
+                        }
+                    }
+                }
+            } catch (propertiesError) {
+                console.error('Error fetching properties:', propertiesError);
+            }
+
+            // Fetch electricity offices data
+            try {
+                const electricityData = await fetchWithCache(apiBaseUrl + '/api/electricity-offices', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (electricityData && electricityData.success && electricityData.data) {
+                    if (electricityData.success && electricityData.data) {
+                        // Find "বিদ্যুৎ অফিস" category
+                        const electricityCategory = categories.find(cat => cat.name === 'বিদ্যুৎ অফিস');
+                        
+                        if (electricityCategory) {
+                            // Convert electricity offices to entry format
+                            const electricityEntries = electricityData.data.map(office => ({
+                                _id: office._id,
+                                categoryId: electricityCategory._id,
+                                categoryName: 'বিদ্যুৎ অফিস',
+                                subcategoryName: '',
+                                name: office.officeName,
+                                image: office.images && office.images.length > 0 ? office.images[0] : null,
+                                description: office.description || '',
+                                phone: office.contactNumber || '',
+                                address: office.location || '',
+                                email: '',
+                                designation: office.emergencyContact ? `জরুরী: ${office.emergencyContact}` : '',
+                                qualification: office.workingHours || '',
+                                status: office.status || 'active',
+                                isElectricityOffice: true,
+                                originalData: office
+                            }));
+                            
+                            allEntries = [...allEntries, ...electricityEntries];
+                        }
+                    }
+                }
+            } catch (electricityError) {
+                console.error('Error fetching electricity offices:', electricityError);
+            }
+
+            // Fetch train services data
+            try {
+                const trainData = await fetchWithCache(apiBaseUrl + '/api/train-services', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (trainData && trainData.success && trainData.data) {
+                    if (trainData.success && trainData.data) {
+                        // Find "ট্রেন সেবা" category
+                        const trainCategory = categories.find(cat => cat.name === 'ট্রেন সেবা');
+                        
+                        if (trainCategory) {
+                            // Convert train services to entry format
+                            const trainEntries = trainData.data.map(train => ({
+                                _id: train._id,
+                                categoryId: trainCategory._id,
+                                categoryName: 'ট্রেন সেবা',
+                                subcategoryName: train.trainType || '',
+                                name: train.trainName,
+                                image: train.images && train.images.length > 0 ? train.images[0] : null,
+                                description: train.description || '',
+                                phone: train.contactNumber || train.bookingNumber || '',
+                                address: train.route || '',
+                                email: '',
+                                designation: train.trainNumber ? `ট্রেন নং: ${train.trainNumber}` : '',
+                                qualification: train.departureTime && train.arrivalTime ? `${train.departureTime} - ${train.arrivalTime}` : '',
+                                status: train.status || 'active',
+                                isTrainService: true,
+                                originalData: train
+                            }));
+                            
+                            allEntries = [...allEntries, ...trainEntries];
+                        }
+                    }
+                }
+            } catch (trainError) {
+                console.error('Error fetching train services:', trainError);
+            }
+
+            // Fetch courier services data
+            try {
+                const courierData = await fetchWithCache(apiBaseUrl + '/api/courier-services', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (courierData && courierData.success && courierData.data) {
+                    if (courierData.success && courierData.data) {
+                        // Find "কুরিয়ার সেবা" category
+                        const courierCategory = categories.find(cat => cat.name === 'কুরিয়ার সেবা');
+                        
+                        if (courierCategory) {
+                            // Convert courier services to entry format
+                            const courierEntries = courierData.data.map(courier => ({
+                                _id: courier._id,
+                                categoryId: courierCategory._id,
+                                categoryName: 'কুরিয়ার সেবা',
+                                subcategoryName: courier.serviceType || '',
+                                name: courier.companyName,
+                                image: courier.images && courier.images.length > 0 ? courier.images[0] : null,
+                                description: courier.description || '',
+                                phone: courier.contactNumber || courier.trackingNumber || '',
+                                address: courier.deliveryAreas && courier.deliveryAreas.length > 0 ? courier.deliveryAreas.join(', ') : '',
+                                email: '',
+                                designation: courier.deliveryTime ? `ডেলিভারি সময়: ${courier.deliveryTime}` : '',
+                                qualification: courier.pricing || '',
+                                status: courier.status || 'active',
+                                isCourierService: true,
+                                originalData: courier
+                            }));
+                            
+                            allEntries = [...allEntries, ...courierEntries];
+                        }
+                    }
+                }
+            } catch (courierError) {
+                console.error('Error fetching courier services:', courierError);
+            }
+
+            // Fetch diagnostic centers data
+            try {
+                const diagnosticData = await fetchWithCache(apiBaseUrl + '/api/diagnostic-centers', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (diagnosticData && diagnosticData.success && diagnosticData.data) {
+                    if (diagnosticData.success && diagnosticData.data) {
+                        // Find "ডায়াগনস্টিক সেন্টার" category
+                        const diagnosticCategory = categories.find(cat => cat.name === 'ডায়াগনস্টিক সেন্টার');
+                        
+                        if (diagnosticCategory) {
+                            // Convert diagnostic centers to entry format
+                            const diagnosticEntries = diagnosticData.data.map(center => ({
+                                _id: center._id,
+                                categoryId: diagnosticCategory._id,
+                                categoryName: 'ডায়াগনস্টিক সেন্টার',
+                                subcategoryName: center.centerType || '',
+                                name: center.centerName,
+                                image: center.images && center.images.length > 0 ? center.images[0] : null,
+                                description: center.description || '',
+                                phone: center.contactNumber || '',
+                                address: center.location || center.address || '',
+                                email: center.email || '',
+                                designation: center.emergencyContact ? `জরুরী: ${center.emergencyContact}` : '',
+                                qualification: center.reportDelivery ? `রিপোর্ট: ${center.reportDelivery}` : '',
+                                status: center.status || 'active',
+                                isDiagnosticCenter: true,
+                                originalData: center
+                            }));
+                            
+                            allEntries = [...allEntries, ...diagnosticEntries];
+                        }
+                    }
+                }
+            } catch (diagnosticError) {
+                console.error('Error fetching diagnostic centers:', diagnosticError);
+            }
+
+            // Fetch teachers data
+            try {
+                const teachersData = await fetchWithCache(apiBaseUrl + '/api/teachers', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (teachersData && teachersData.success && teachersData.data) {
+                    if (teachersData.success && teachersData.data) {
+                        // Find "শিক্ষক তালিকা" category
+                        const teachersCategory = categories.find(cat => cat.name === 'শিক্ষক তালিকা');
+                        
+                        if (teachersCategory) {
+                            // Convert teachers to entry format
+                            const teacherEntries = teachersData.data.map(teacher => ({
+                                _id: teacher._id,
+                                categoryId: teachersCategory._id,
+                                categoryName: 'শিক্ষক তালিকা',
+                                subcategoryName: teacher.subject || '',
+                                name: teacher.teacherName,
+                                image: teacher.images && teacher.images.length > 0 ? teacher.images[0] : null,
+                                description: teacher.specializations || '',
+                                phone: teacher.contactNumber || '',
+                                address: teacher.location || '',
+                                email: teacher.email || '',
+                                designation: teacher.institution ? `প্রতিষ্ঠান: ${teacher.institution}` : '',
+                                qualification: teacher.qualification || teacher.teachingLevel || '',
+                                status: teacher.status || 'active',
+                                isTeacher: true,
+                                originalData: teacher
+                            }));
+                            
+                            allEntries = [...allEntries, ...teacherEntries];
+                        }
+                    }
+                }
+            } catch (teachersError) {
+                console.error('Error fetching teachers:', teachersError);
+            }
+
+            // Fetch municipal services data
+            try {
+                const municipalData = await fetchWithCache(apiBaseUrl + '/api/municipal-services', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (municipalData && municipalData.success && municipalData.data) {
+                    if (municipalData.success && municipalData.data) {
+                        // Find "পৌরসেবা" or "পৌর-সেবা" or "পৌর সেবা" category
+                        const municipalCategory = categories.find(cat => 
+                            cat.name === 'পৌরসেবা' || cat.name === 'পৌর-সেবা' || cat.name === 'পৌর সেবা'
+                        );
+                        
+                        if (municipalCategory) {
+                            console.log('Found municipal category:', municipalCategory.name, 'with', municipalData.data.length, 'services');
+                            // Convert municipal services to entry format
+                            const municipalEntries = municipalData.data.map(service => ({
+                                _id: service._id,
+                                categoryId: municipalCategory._id,
+                                categoryName: municipalCategory.name,
+                                subcategoryName: service.serviceType || '',
+                                name: service.serviceName,
+                                image: service.images && service.images.length > 0 ? service.images[0] : null,
+                                description: service.description || '',
+                                phone: service.contactNumber || '',
+                                address: service.location || service.address || '',
+                                email: service.email || '',
+                                designation: service.department ? `বিভাগ: ${service.department}` : '',
+                                qualification: service.serviceHours ? `সেবার সময়: ${service.serviceHours}` : '',
+                                status: service.status || 'active',
+                                isMunicipalService: true,
+                                originalData: service
+                            }));
+                            
+                            allEntries = [...allEntries, ...municipalEntries];
+                        } else {
+                            console.log('Municipal category not found. Available categories:', categories.map(c => c.name));
+                        }
+                    }
+                }
+            } catch (municipalError) {
+                console.error('Error fetching municipal services:', municipalError);
+            }
+
+            // Fetch blood services data
+            try {
+                const bloodData = await fetchWithCache(apiBaseUrl + '/api/blood-services', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (bloodData && bloodData.success && bloodData.data) {
+                    if (bloodData.success && bloodData.data) {
+                        // Find "রক্ত সেবা" or "রক্ত-সেবা" category
+                        const bloodCategory = categories.find(cat => 
+                            cat.name === 'রক্ত সেবা' || cat.name === 'রক্ত-সেবা'
+                        );
+                        
+                        if (bloodCategory) {
+                            // Convert blood services to entry format
+                            const bloodEntries = bloodData.data.map(service => ({
+                                _id: service._id,
+                                categoryId: bloodCategory._id,
+                                categoryName: bloodCategory.name,
+                                subcategoryName: service.bloodGroup || '',
+                                name: service.donorName,
+                                image: service.images && service.images.length > 0 ? service.images[0] : null,
+                                description: service.additionalInfo || '',
+                                phone: service.contactNumber || '',
+                                address: service.location || service.address || '',
+                                email: service.email || '',
+                                designation: service.availability ? `প্রাপ্যতা: ${service.availability}` : '',
+                                qualification: service.lastDonation ? `শেষ দান: ${service.lastDonation}` : '',
+                                status: service.status || 'active',
+                                isBloodService: true,
+                                originalData: service
+                            }));
+                            
+                            allEntries = [...allEntries, ...bloodEntries];
+                        }
+                    }
+                }
+            } catch (bloodError) {
+                console.error('Error fetching blood services:', bloodError);
+            }
+
+            // Fetch police stations data
+            try {
+                const policeData = await fetchWithCache(apiBaseUrl + '/api/police-stations', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (policeData && policeData.success && policeData.data) {
+                    if (policeData.success && policeData.data) {
+                        // Find "থানা পুলিশ" or "থানা-পুলিশ" category
+                        const policeCategory = categories.find(cat => 
+                            cat.name === 'থানা পুলিশ' || cat.name === 'থানা-পুলিশ'
+                        );
+                        
+                        if (policeCategory) {
+                            // Convert police stations to entry format
+                            const policeEntries = policeData.data.map(station => ({
+                                _id: station._id,
+                                categoryId: policeCategory._id,
+                                categoryName: policeCategory.name,
+                                subcategoryName: station.stationType || '',
+                                name: station.stationName,
+                                image: station.images && station.images.length > 0 ? station.images[0] : null,
+                                description: station.description || '',
+                                phone: station.contactNumber || '',
+                                address: station.location || station.address || '',
+                                email: station.email || '',
+                                designation: station.officerInCharge ? `ওসি: ${station.officerInCharge}` : '',
+                                qualification: station.emergencyContact ? `জরুরী: ${station.emergencyContact}` : '',
+                                status: station.status || 'active',
+                                isPoliceStation: true,
+                                originalData: station
+                            }));
+                            
+                            allEntries = [...allEntries, ...policeEntries];
+                        }
+                    }
+                }
+            } catch (policeError) {
+                console.error('Error fetching police stations:', policeError);
+            }
+
+            // Fetch hotels data
+            try {
+                const hotelsData = await fetchWithCache(apiBaseUrl + '/api/hotels', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (hotelsData && hotelsData.success && hotelsData.data) {
+                    if (hotelsData.success && hotelsData.data) {
+                        // Find "হোটেল" category
+                        const hotelsCategory = categories.find(cat => cat.name === 'হোটেল');
+                        
+                        if (hotelsCategory) {
+                            // Convert hotels to entry format
+                            const hotelEntries = hotelsData.data.map(hotel => ({
+                                _id: hotel._id,
+                                categoryId: hotelsCategory._id,
+                                categoryName: 'হোটেল',
+                                subcategoryName: hotel.hotelType || '',
+                                name: hotel.hotelName,
+                                image: hotel.images && hotel.images.length > 0 ? hotel.images[0] : null,
+                                description: hotel.description || '',
+                                phone: hotel.contactNumber || '',
+                                address: hotel.location || hotel.address || '',
+                                email: hotel.email || '',
+                                designation: hotel.facilities ? `সুবিধা: ${hotel.facilities}` : '',
+                                qualification: hotel.priceRange ? `মূল্য: ${hotel.priceRange}` : '',
+                                status: hotel.status || 'active',
+                                isHotel: true,
+                                originalData: hotel
+                            }));
+                            
+                            allEntries = [...allEntries, ...hotelEntries];
+                        }
+                    }
+                }
+            } catch (hotelsError) {
+                console.error('Error fetching hotels:', hotelsError);
+            }
+
+            // Fetch restaurants data
+            try {
+                const restaurantsData = await fetchWithCache(apiBaseUrl + '/api/restaurants', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (restaurantsData && restaurantsData.success && restaurantsData.data) {
+                    if (restaurantsData.success && restaurantsData.data) {
+                        // Find "রেস্টুরেন্ট" category
+                        const restaurantsCategory = categories.find(cat => cat.name === 'রেস্টুরেন্ট');
+                        
+                        if (restaurantsCategory) {
+                            // Convert restaurants to entry format
+                            const restaurantEntries = restaurantsData.data.map(restaurant => ({
+                                _id: restaurant._id,
+                                categoryId: restaurantsCategory._id,
+                                categoryName: 'রেস্টুরেন্ট',
+                                subcategoryName: restaurant.cuisineType || '',
+                                name: restaurant.restaurantName,
+                                image: restaurant.images && restaurant.images.length > 0 ? restaurant.images[0] : null,
+                                description: restaurant.description || '',
+                                phone: restaurant.contactNumber || '',
+                                address: restaurant.location || restaurant.address || '',
+                                email: restaurant.email || '',
+                                designation: restaurant.specialties ? `বিশেষত্ব: ${restaurant.specialties}` : '',
+                                qualification: restaurant.priceRange ? `মূল্য: ${restaurant.priceRange}` : '',
+                                status: restaurant.status || 'active',
+                                isRestaurant: true,
+                                originalData: restaurant
+                            }));
+                            
+                            allEntries = [...allEntries, ...restaurantEntries];
+                        }
+                    }
+                }
+            } catch (restaurantsError) {
+                console.error('Error fetching restaurants:', restaurantsError);
+            }
+
+            // Fetch products data
+            try {
+                const productsData = await fetchWithCache(apiBaseUrl + '/api/products', {
+                    cacheTTL: Infinity, // Unlimited cache time
+                    forceRefresh: false
+                });
+                if (productsData && productsData.success && productsData.data) {
+                    if (productsData.success && productsData.data) {
+                        // Find "কেনাকাটা" category
+                        const productsCategory = categories.find(cat => cat.name === 'কেনাকাটা');
+                        
+                        if (productsCategory) {
+                            // Convert products to entry format
+                            const productEntries = productsData.data.map(product => ({
+                                _id: product._id,
+                                categoryId: productsCategory._id,
+                                categoryName: 'কেনাকাটা',
+                                subcategoryName: product.productType || '',
+                                name: product.productName,
+                                image: product.images && product.images.length > 0 ? product.images[0] : null,
+                                description: product.description || '',
+                                phone: product.contactNumber || '',
+                                address: product.location || '',
+                                email: product.sellerName ? `বিক্রেতা: ${product.sellerName}` : '',
+                                designation: product.category ? `ক্যাটাগরি: ${product.category}` : '',
+                                qualification: product.price ? `মূল্য: ৳ ${product.price}` : '',
+                                status: product.status || 'active',
+                                isProduct: true,
+                                originalData: product
+                            }));
+                            
+                            allEntries = [...allEntries, ...productEntries];
+                        }
+                    }
+                }
+            } catch (productsError) {
+                console.error('Error fetching products:', productsError);
+            }
+
+            console.log('✅ All entries loaded. Total:', allEntries.length, 'items');
+            setEntries(allEntries);
         } catch (error) {
-            console.error('Error fetching entries:', error);
+            console.error('❌ Error fetching entries:', error);
         }
     };
 
@@ -340,13 +1365,407 @@ const CategoriesPage = () => {
             };
 
             let response;
+            let apiEndpoint = '';
+            
             if (editingEntry) {
-                response = await fetch(apiBaseUrl + '/api/categories/entries/' + editingEntry._id, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(entryData),
-                });
+                // Determine the correct API endpoint for updating based on entry type
+                if (entryForm.isMarketRate) {
+                    // Map to market rate API structure
+                    const marketRateData = {
+                        productName: entryData.name,
+                        category: entryData.subcategoryName,
+                        images: [imageUrl],
+                        price: parseFloat(entryData.email?.replace(/[^0-9.]/g, '') || '0'),
+                        unit: entryData.email?.split('/')[1] || 'কেজি',
+                        previousPrice: entryData.designation ? parseFloat(entryData.designation.replace(/[^0-9.]/g, '') || '0') : undefined,
+                        marketName: entryData.phone,
+                        location: entryData.address,
+                        description: entryData.description,
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/market-rates/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(marketRateData),
+                    });
+                } else if (entryForm.isTouristPlace) {
+                    const touristData = {
+                        name: entryData.name,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        phone: entryData.phone,
+                        address: entryData.address,
+                        location: entryData.address,
+                        email: entryData.email,
+                        entryFee: entryData.designation?.replace('প্রবেশ মূল্য: ', ''),
+                        openingHours: entryData.qualification?.replace('সময়: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/tourist-places/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(touristData),
+                    });
+                } else if (entryForm.isHouseRental) {
+                    const houseData = {
+                        houseType: entryData.subcategoryName,
+                        location: entryData.address,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        phone: entryData.phone,
+                        address: entryData.address,
+                        rentAmount: parseFloat(entryData.email?.replace(/[^0-9]/g, '') || '0'),
+                        sizeArea: entryData.designation?.replace('আয়তন: ', ''),
+                        bedrooms: entryData.qualification?.split(' ')[0] || '',
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/house-rentals/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(houseData),
+                    });
+                } else if (entryForm.isFireService) {
+                    const fireData = {
+                        stationName: entryData.name,
+                        stationType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        emergencyNumber: entryData.phone,
+                        address: entryData.address,
+                        location: entryData.address,
+                        email: entryData.email,
+                        chiefOfficer: entryData.designation?.replace('প্রধান: ', ''),
+                        operatingHours: entryData.qualification?.replace('সেবা সময়: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/fire-services/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(fireData),
+                    });
+                } else if (entryForm.isHospital) {
+                    const hospitalData = {
+                        hospitalName: entryData.name,
+                        hospitalType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        emergencyNumber: entryData.phone,
+                        address: entryData.address,
+                        location: entryData.address,
+                        email: entryData.email,
+                        chiefDoctor: entryData.designation?.replace('প্রধান: ', ''),
+                        operatingHours: entryData.qualification?.replace('সেবা সময়: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/hospitals/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(hospitalData),
+                    });
+                } else if (entryForm.isBusService) {
+                    const busData = {
+                        busServiceName: entryData.name,
+                        busType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        route: entryData.address,
+                        fare: entryData.email?.replace(/[^0-9]/g, ''),
+                        operatorName: entryData.designation?.replace('পরিচালক: ', ''),
+                        duration: entryData.qualification?.replace('সময়: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/bus-services/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(busData),
+                    });
+                } else if (entryForm.isJob) {
+                    const jobData = {
+                        jobTitle: entryData.name,
+                        jobType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactPhone: entryData.phone,
+                        location: entryData.address,
+                        contactEmail: entryData.email,
+                        companyName: entryData.designation?.replace('প্রতিষ্ঠান: ', ''),
+                        education: entryData.qualification,
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/jobs/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(jobData),
+                    });
+                } else if (entryForm.isEntrepreneur) {
+                    const entrepreneurData = {
+                        entrepreneurName: entryData.name,
+                        businessType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        email: entryData.email,
+                        businessName: entryData.designation?.replace('ব্যবসা: ', ''),
+                        foundedYear: entryData.qualification?.replace('প্রতিষ্ঠা: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/entrepreneurs/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(entrepreneurData),
+                    });
+                } else if (entryForm.isProperty) {
+                    const propertyData = {
+                        title: entryData.name,
+                        propertyType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        price: entryData.designation?.replace(/[^0-9]/g, ''),
+                        area: entryData.qualification?.split(' ')[1] || '',
+                        unit: entryData.qualification?.split(' ')[2] || '',
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/properties/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(propertyData),
+                    });
+                } else if (entryForm.isElectricityOffice) {
+                    const electricityData = {
+                        officeName: entryData.name,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        emergencyContact: entryData.designation?.replace('জরুরী: ', ''),
+                        workingHours: entryData.qualification,
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/electricity-offices/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(electricityData),
+                    });
+                } else if (entryForm.isTrainService) {
+                    const trainData = {
+                        trainName: entryData.name,
+                        trainType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        route: entryData.address,
+                        trainNumber: entryData.designation?.replace('ট্রেন নং: ', ''),
+                        departureTime: entryData.qualification?.split(' - ')[0] || '',
+                        arrivalTime: entryData.qualification?.split(' - ')[1] || '',
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/train-services/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(trainData),
+                    });
+                } else if (entryForm.isCourierService) {
+                    const courierData = {
+                        companyName: entryData.name,
+                        serviceType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        deliveryAreas: entryData.address ? entryData.address.split(', ') : [],
+                        deliveryTime: entryData.designation?.replace('ডেলিভারি সময়: ', ''),
+                        pricing: entryData.qualification,
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/courier-services/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(courierData),
+                    });
+                } else if (entryForm.isDiagnosticCenter) {
+                    const diagnosticData = {
+                        centerName: entryData.name,
+                        centerType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        address: entryData.address,
+                        email: entryData.email,
+                        emergencyContact: entryData.designation?.replace('জরুরী: ', ''),
+                        reportDelivery: entryData.qualification?.replace('রিপোর্ট: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/diagnostic-centers/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(diagnosticData),
+                    });
+                } else if (entryForm.isTeacher) {
+                    const teacherData = {
+                        teacherName: entryData.name,
+                        subject: entryData.subcategoryName,
+                        images: [imageUrl],
+                        specializations: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        email: entryData.email,
+                        institution: entryData.designation?.replace('প্রতিষ্ঠান: ', ''),
+                        qualification: entryData.qualification,
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/teachers/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(teacherData),
+                    });
+                } else if (entryForm.isMunicipalService) {
+                    const municipalData = {
+                        serviceName: entryData.name,
+                        serviceType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        address: entryData.address,
+                        email: entryData.email,
+                        department: entryData.designation?.replace('বিভাগ: ', ''),
+                        serviceHours: entryData.qualification?.replace('সেবার সময়: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/municipal-services/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(municipalData),
+                    });
+                } else if (entryForm.isBloodService) {
+                    const bloodData = {
+                        donorName: entryData.name,
+                        bloodGroup: entryData.subcategoryName,
+                        images: [imageUrl],
+                        additionalInfo: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        address: entryData.address,
+                        email: entryData.email,
+                        availability: entryData.designation?.replace('প্রাপ্যতা: ', ''),
+                        lastDonation: entryData.qualification?.replace('শেষ দান: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/blood-services/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(bloodData),
+                    });
+                } else if (entryForm.isPoliceStation) {
+                    const policeData = {
+                        stationName: entryData.name,
+                        stationType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        address: entryData.address,
+                        email: entryData.email,
+                        officerInCharge: entryData.designation?.replace('ওসি: ', ''),
+                        emergencyContact: entryData.qualification?.replace('জরুরী: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/police-stations/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(policeData),
+                    });
+                } else if (entryForm.isHotel) {
+                    const hotelData = {
+                        hotelName: entryData.name,
+                        hotelType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        address: entryData.address,
+                        email: entryData.email,
+                        facilities: entryData.designation?.replace('সুবিধা: ', ''),
+                        priceRange: entryData.qualification?.replace('মূল্য: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/hotels/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(hotelData),
+                    });
+                } else if (entryForm.isRestaurant) {
+                    const restaurantData = {
+                        restaurantName: entryData.name,
+                        cuisineType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        address: entryData.address,
+                        email: entryData.email,
+                        specialties: entryData.designation?.replace('বিশেষত্ব: ', ''),
+                        priceRange: entryData.qualification?.replace('মূল্য: ', ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/restaurants/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(restaurantData),
+                    });
+                } else if (entryForm.isProduct) {
+                    const productData = {
+                        productName: entryData.name,
+                        productType: entryData.subcategoryName,
+                        images: [imageUrl],
+                        description: entryData.description,
+                        contactNumber: entryData.phone,
+                        location: entryData.address,
+                        sellerName: entryData.email?.replace('বিক্রেতা: ', ''),
+                        category: entryData.designation?.replace('ক্যাটাগরি: ', ''),
+                        price: entryData.qualification?.replace(/[^0-9.]/g, ''),
+                        status: entryData.status
+                    };
+                    apiEndpoint = apiBaseUrl + '/api/products/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(productData),
+                    });
+                } else {
+                    // Regular category entry
+                    apiEndpoint = apiBaseUrl + '/api/categories/entries/' + editingEntry._id;
+                    response = await fetch(apiEndpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(entryData),
+                    });
+                }
             } else {
+                // Creating new entry - use regular category entry endpoint
                 response = await fetch(apiBaseUrl + '/api/categories/entries', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -368,7 +1787,28 @@ const CategoriesPage = () => {
                     phone: '',
                     email: '',
                     description: '',
-                    status: 'active'
+                    status: 'active',
+                    // Reset all entry type flags
+                    isMarketRate: false,
+                    isTouristPlace: false,
+                    isHouseRental: false,
+                    isFireService: false,
+                    isHospital: false,
+                    isBusService: false,
+                    isJob: false,
+                    isEntrepreneur: false,
+                    isProperty: false,
+                    isElectricityOffice: false,
+                    isTrainService: false,
+                    isCourierService: false,
+                    isDiagnosticCenter: false,
+                    isTeacher: false,
+                    isMunicipalService: false,
+                    isBloodService: false,
+                    isPoliceStation: false,
+                    isHotel: false,
+                    isRestaurant: false,
+                    isProduct: false
                 });
                 setImagePreview(null);
                 setEditingEntry(null);
@@ -399,8 +1839,12 @@ const CategoriesPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(apiBaseUrl + '/api/categories/' + id, {
+                const response = await fetch(apiBaseUrl + '/api/categories/' + id + '?' + new Date().getTime(), {
                     method: 'DELETE',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
                 });
                 if (response.ok) {
                     Swal.fire('ডিলিট!', 'ক্যাটাগরি ডিলিট হয়েছে!', 'success');
@@ -426,15 +1870,266 @@ const CategoriesPage = () => {
 
         if (result.isConfirmed) {
             try {
-                const response = await fetch(apiBaseUrl + '/api/categories/entries/' + id, {
-                    method: 'DELETE',
+                // Find the entry to determine its type
+                const entry = entries.find(e => e._id === id);
+                if (!entry) {
+                    Swal.fire('ত্রুটি!', 'এন্ট্রি খুঁজে পাওয়া যায়নি!', 'error');
+                    return;
+                }
+
+                let apiEndpoint = '';
+                let entryType = 'সাধারণ এন্ট্রি';
+                
+                // Determine the correct API endpoint based on entry type
+                if (entry.isMarketRate) {
+                    apiEndpoint = apiBaseUrl + '/api/market-rates/' + id;
+                    entryType = 'বাজার দর';
+                } else if (entry.isTouristPlace) {
+                    apiEndpoint = apiBaseUrl + '/api/tourist-places/' + id;
+                    entryType = 'দর্শনীয় স্থান';
+                } else if (entry.isHouseRental) {
+                    apiEndpoint = apiBaseUrl + '/api/house-rentals/' + id;
+                    entryType = 'বাসা ভাড়া';
+                } else if (entry.isFireService) {
+                    apiEndpoint = apiBaseUrl + '/api/fire-services/' + id;
+                    entryType = 'ফায়ার সার্ভিস';
+                } else if (entry.isHospital) {
+                    apiEndpoint = apiBaseUrl + '/api/hospitals/' + id;
+                    entryType = 'হাসপাতাল';
+                } else if (entry.isBusService) {
+                    apiEndpoint = apiBaseUrl + '/api/bus-services/' + id;
+                    entryType = 'বাস সেবা';
+                } else if (entry.isJob) {
+                    apiEndpoint = apiBaseUrl + '/api/jobs/' + id;
+                    entryType = 'চাকরি';
+                } else if (entry.isEntrepreneur) {
+                    apiEndpoint = apiBaseUrl + '/api/entrepreneurs/' + id;
+                    entryType = 'উদ্যোক্তা';
+                } else if (entry.isProperty) {
+                    apiEndpoint = apiBaseUrl + '/api/properties/' + id;
+                    entryType = 'সম্পত্তি';
+                } else if (entry.isElectricityOffice) {
+                    apiEndpoint = apiBaseUrl + '/api/electricity-offices/' + id;
+                    entryType = 'বিদ্যুৎ অফিস';
+                } else if (entry.isTrainService) {
+                    apiEndpoint = apiBaseUrl + '/api/train-services/' + id;
+                    entryType = 'ট্রেন সেবা';
+                } else if (entry.isCourierService) {
+                    apiEndpoint = apiBaseUrl + '/api/courier-services/' + id;
+                    entryType = 'কুরিয়ার সেবা';
+                } else if (entry.isDiagnosticCenter) {
+                    apiEndpoint = apiBaseUrl + '/api/diagnostic-centers/' + id;
+                    entryType = 'ডায়াগনস্টিক সেন্টার';
+                } else if (entry.isTeacher) {
+                    apiEndpoint = apiBaseUrl + '/api/teachers/' + id;
+                    entryType = 'শিক্ষক';
+                } else if (entry.isMunicipalService) {
+                    apiEndpoint = apiBaseUrl + '/api/municipal-services/' + id;
+                    entryType = 'পৌরসেবা';
+                } else if (entry.isBloodService) {
+                    apiEndpoint = apiBaseUrl + '/api/blood-services/' + id;
+                    entryType = 'রক্ত সেবা';
+                } else if (entry.isPoliceStation) {
+                    apiEndpoint = apiBaseUrl + '/api/police-stations/' + id;
+                    entryType = 'থানা';
+                } else if (entry.isHotel) {
+                    apiEndpoint = apiBaseUrl + '/api/hotels/' + id;
+                    entryType = 'হোটেল';
+                } else if (entry.isRestaurant) {
+                    apiEndpoint = apiBaseUrl + '/api/restaurants/' + id;
+                    entryType = 'রেস্টুরেন্ট';
+                } else if (entry.isProduct) {
+                    apiEndpoint = apiBaseUrl + '/api/products/' + id;
+                    entryType = 'পণ্য';
+                } else {
+                    // Default to regular category entry
+                    apiEndpoint = apiBaseUrl + '/api/categories/entries/' + id;
+                }
+
+                // Validate endpoint before making request
+                if (!apiEndpoint || apiEndpoint === apiBaseUrl) {
+                    throw new Error('Invalid API endpoint constructed');
+                }
+
+                console.log('🗑️ Deleting entry:', { 
+                    id, 
+                    name: entry.name,
+                    type: entryType,
+                    category: entry.categoryName,
+                    endpoint: apiEndpoint,
+                    baseUrl: apiBaseUrl
                 });
-                if (response.ok) {
-                    Swal.fire('ডিলিট!', 'এন্ট্রি ডিলিট হয়েছে!', 'success');
-                    fetchEntries();
+
+                // Log the exact URL being called
+                console.log('🌐 Making DELETE request to:', apiEndpoint);
+                console.log('📋 Request details:', {
+                    method: 'DELETE',
+                    url: apiEndpoint,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                });
+
+                let response;
+                console.log('🔄 Starting DELETE request to:', apiEndpoint);
+                console.log('📦 Using API Base URL:', apiBaseUrl);
+                console.log('🎯 Entry Type:', entryType);
+                console.log('🆔 Entry ID:', id);
+                
+                // Use original fetch to bypass FetchPatcher
+                try {
+                    const fetchFn = window.originalFetch || fetch;
+                    console.log('📤 Making DELETE request with', window.originalFetch ? 'originalFetch' : 'fetch');
+                    
+                    response = await fetchFn(apiEndpoint, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Cache-Control': 'no-cache',
+                            'Pragma': 'no-cache'
+                        }
+                    });
+                    
+                    console.log('✅ Fetch completed, response:', response);
+                    console.log('✅ Response ok:', response.ok, 'Status:', response.status);
+                } catch (fetchError) {
+                    console.error('❌ XHR request failed:', fetchError);
+                    console.error('❌ Error message:', fetchError?.message);
+                    console.error('⚠️ This catch block will now show error and RETURN');
+                    
+                    const errorMsg = fetchError?.message || 'Network connection failed';
+                    
+                    await Swal.fire({
+                        icon: 'error',
+                        title: 'সার্ভার সংযোগ ব্যর্থ',
+                        html: `
+                            <p>${errorMsg}</p>
+                            <div class="text-xs text-left mt-3 p-2 bg-gray-100 rounded">
+                                <p><strong>Endpoint:</strong> ${apiEndpoint}</p>
+                                <p><strong>পরামর্শ:</strong> ইন্টারনেট সংযোগ চেক করুন</p>
+                            </div>
+                        `,
+                        confirmButtonText: 'ঠিক আছে'
+                    });
+                    console.error('⚠️ About to RETURN from catch block');
+                    return;
+                }
+                
+                console.log('✅ Past the try-catch block');
+                console.log('✅ Request completed, checking response...');
+                console.log('📡 Response type:', typeof response);
+                console.log('📡 Response object:', response);
+                console.log('📡 Response.ok:', response?.ok);
+                console.log('📡 Response.status:', response?.status);
+
+                if (!response) {
+                    console.error('❌ No response received! Response is:', response);
+                    await Swal.fire({
+                        icon: 'error',
+                        title: 'ত্রুটি',
+                        text: 'সার্ভার থেকে কোনো সাড়া পাওয়া যায়নি',
+                        confirmButtonText: 'ঠিক আছে'
+                    });
+                    return;
+                }
+
+                // Check success using multiple methods
+                const isSuccess = response.ok === true || response.status === 200 || response.status === 204;
+                console.log('🔍 Is Success:', isSuccess);
+
+                if (isSuccess) {
+                    console.log('✅ Delete successful! Status:', response.status);
+                    
+                    await Swal.fire({
+                        icon: 'success',
+                        title: 'ডিলিট!',
+                        text: `${entryType} সফলভাবে ডিলিট হয়েছে!`,
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    
+                    // Clear cache and refresh
+                    try {
+                        clearBrowserCache();
+                        await fetchEntries();
+                        console.log('✅ Successfully refreshed entries');
+                    } catch (refreshError) {
+                        console.error('⚠️ Error refreshing entries:', refreshError);
+                        // Don't fail the delete operation if refresh fails
+                    }
+                } else {
+                    console.log('⚠️ Delete failed - Status:', response.status);
+                    let errorMessage = 'ডিলিট করতে ব্যর্থ হয়েছে!';
+                    let errorDetails = '';
+                    
+                    try {
+                        const errorData = await response.json();
+                        console.log('📄 Error data:', errorData);
+                        errorMessage = errorData?.message || errorMessage;
+                        errorDetails = JSON.stringify(errorData);
+                    } catch (jsonError) {
+                        console.log('⚠️ Could not parse error response:', jsonError);
+                        try {
+                            errorMessage = `Server Error: ${response.status || 'Unknown'} ${response.statusText || ''}`;
+                        } catch (e) {
+                            errorMessage = 'সার্ভার ত্রুটি';
+                        }
+                    }
+                    
+                    try {
+                        await Swal.fire({
+                            icon: 'error',
+                            title: 'ডিলিট ব্যর্থ',
+                            html: `
+                                <p>${errorMessage}</p>
+                                <div class="text-xs text-left mt-3 p-2 bg-gray-100 rounded">
+                                    <p><strong>Status:</strong> ${response?.status || 'N/A'} ${response?.statusText || ''}</p>
+                                    <p><strong>Endpoint:</strong> ${apiEndpoint || 'N/A'}</p>
+                                    ${errorDetails ? `<p><strong>Details:</strong> ${errorDetails}</p>` : ''}
+                                </div>
+                            `,
+                            confirmButtonText: 'ঠিক আছে'
+                        });
+                    } catch (swalError) {
+                        console.error('⚠️ Error showing Swal:', swalError);
+                        alert('ডিলিট ব্যর্থ: ' + errorMessage);
+                    }
                 }
             } catch (error) {
-                Swal.fire('ব্যর্থ!', 'ডিলিট করতে ব্যর্থ হয়েছে!', 'error');
+                // Safe error logging with console.log instead of console.error
+                try {
+                    console.log('⚠️ Outer catch - Delete error:', error);
+                    console.log('⚠️ Error type:', typeof error);
+                    console.log('⚠️ Error constructor:', error?.constructor?.name);
+                    console.log('⚠️ Error name:', error?.name);
+                    console.log('⚠️ Error message:', error?.message);
+                    console.log('⚠️ Error toString:', String(error));
+                } catch (logError) {
+                    console.log('⚠️ Could not log error:', logError);
+                }
+                
+                // Extract error message safely
+                let errorMsg = 'ডিলিট করতে ব্যর্থ হয়েছে!';
+                try {
+                    if (error) {
+                        errorMsg = error?.message || error?.toString?.() || String(error) || errorMsg;
+                    }
+                } catch (e) {
+                    console.log('⚠️ Could not extract error message');
+                }
+                
+                const detailedMsg = errorMsg.includes?.('fetch') 
+                    ? 'নেটওয়ার্ক সংযোগ চেক করুন অথবা সার্ভার চালু আছে কিনা দেখুন।' 
+                    : errorMsg;
+                    
+                await Swal.fire({
+                    icon: 'error',
+                    title: 'ডিলিট ব্যর্থ!',
+                    html: `<p>${detailedMsg}</p><p class="text-xs text-gray-500 mt-2">Error: ${errorMsg}</p>`,
+                    confirmButtonText: 'ঠিক আছে'
+                });
             }
         }
     };
@@ -548,8 +2243,45 @@ const CategoriesPage = () => {
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 sm:p-6 lg:p-8">
             {/* Header */}
             <div className="mb-8">
-                <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">ক্যাটাগরি ম্যানেজমেন্ট</h1>
-                <p className="text-gray-600">ক্যাটাগরি এবং সাবক্যাটাগরি ম্যানেজ করুন</p>
+                <div className="flex justify-between items-start mb-2">
+                    <div>
+                        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900">ক্যাটাগরি ম্যানেজমেন্ট</h1>
+                        <p className="text-gray-600 mt-1">ক্যাটাগরি এবং সাবক্যাটাগরি ম্যানেজ করুন</p>
+                        {cacheStats && (
+                            <div className="text-xs text-gray-500 mt-1">
+                                💾 ক্যাশ: {cacheStats.totalItems} আইটেম ({Math.round(cacheStats.totalSize / 1024)}KB)
+                            </div>
+                        )}
+                    </div>
+                    <button
+                        onClick={forceRefreshData}
+                        className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-all text-sm font-semibold shadow-md"
+                        title="ক্যাশ ক্লিয়ার করে ডেটা রিফ্রেশ করুন"
+                    >
+                        🔄 রিফ্রেশ
+                    </button>
+                    <button
+                        onClick={() => {
+                            const stats = getCacheStats();
+                            console.log('Cache Stats:', stats);
+                            Swal.fire({
+                                title: 'ক্যাশ স্ট্যাটাস',
+                                html: `
+                                    <div class="text-left">
+                                        <p><strong>মোট আইটেম:</strong> ${stats?.totalItems || 0}</p>
+                                        <p><strong>মোট সাইজ:</strong> ${Math.round((stats?.totalSize || 0) / 1024)}KB</p>
+                                        <p><strong>এক্সপায়ার্ড আইটেম:</strong> ${stats?.items?.filter(i => i.expired).length || 0}</p>
+                                    </div>
+                                `,
+                                confirmButtonText: 'ঠিক আছে'
+                            });
+                        }}
+                        className="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-all text-sm font-semibold shadow-md ml-2"
+                        title="ক্যাশের বিস্তারিত তথ্য দেখুন"
+                    >
+                        📊 ক্যাশ
+                    </button>
+                </div>
             </div>
 
             {/* Tabs */}
@@ -963,9 +2695,28 @@ const CategoriesPage = () => {
                 <>
                     {/* Entry Form */}
                     <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8 mb-8">
-                        <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                            {editingEntry ? '✏️ এন্ট্রি আপডেট করুন' : '➕ নতুন এন্ট্রি যুক্ত করুন'}
-                        </h2>
+                        <div className="mb-6">
+                            <h2 className="text-2xl font-bold text-gray-900">
+                                {editingEntry ? '✏️ এন্ট্রি আপডেট করুন' : '➕ নতুন এন্ট্রি যুক্ত করুন'}
+                            </h2>
+                            {editingEntry && (
+                                <div className="mt-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                                    <p className="text-sm text-blue-800">
+                                        <span className="font-semibold">📝 আপডেট মোড:</span> {entryForm.categoryName} 
+                                        {entryForm.subcategoryName && ` → ${entryForm.subcategoryName}`}
+                                        <span className="ml-2 text-xs bg-blue-200 px-2 py-1 rounded-full">
+                                            {entryForm.isMarketRate || entryForm.isTouristPlace || entryForm.isHouseRental || 
+                                             entryForm.isFireService || entryForm.isHospital || entryForm.isBusService || 
+                                             entryForm.isJob || entryForm.isEntrepreneur || entryForm.isProperty || 
+                                             entryForm.isElectricityOffice || entryForm.isTrainService || entryForm.isCourierService || 
+                                             entryForm.isDiagnosticCenter || entryForm.isTeacher || entryForm.isMunicipalService || 
+                                             entryForm.isBloodService || entryForm.isPoliceStation || entryForm.isHotel || 
+                                             entryForm.isRestaurant || entryForm.isProduct ? 'বিশেষ এন্ট্রি' : 'সাধারণ এন্ট্রি'}
+                                        </span>
+                                    </p>
+                                </div>
+                            )}
+                        </div>
                         <form onSubmit={handleEntrySubmit} className="space-y-6">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 <div>
@@ -1035,13 +2786,13 @@ const CategoriesPage = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">পদবী/উপাধি</label>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">পেশা/উপাধি</label>
                                     <input
                                         type="text"
                                         value={entryForm.designation}
                                         onChange={(e) => setEntryForm({ ...entryForm, designation: e.target.value })}
                                         className="w-full text-gray-900 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F3A47] focus:border-[#0F3A47] transition-all"
-                                        placeholder="পদবী লিখুন"
+                                        placeholder="পেশা লিখুন"
                                     />
                                 </div>
                             </div>
@@ -1159,7 +2910,28 @@ const CategoriesPage = () => {
                                                 phone: '',
                                                 email: '',
                                                 description: '',
-                                                status: 'active'
+                                                status: 'active',
+                                                // Reset all entry type flags
+                                                isMarketRate: false,
+                                                isTouristPlace: false,
+                                                isHouseRental: false,
+                                                isFireService: false,
+                                                isHospital: false,
+                                                isBusService: false,
+                                                isJob: false,
+                                                isEntrepreneur: false,
+                                                isProperty: false,
+                                                isElectricityOffice: false,
+                                                isTrainService: false,
+                                                isCourierService: false,
+                                                isDiagnosticCenter: false,
+                                                isTeacher: false,
+                                                isMunicipalService: false,
+                                                isBloodService: false,
+                                                isPoliceStation: false,
+                                                isHotel: false,
+                                                isRestaurant: false,
+                                                isProduct: false
                                             });
                                             setImagePreview(null);
                                         }}
@@ -1264,7 +3036,8 @@ const CategoriesPage = () => {
                                             </div>
                                             <div className="flex gap-2">
                                                 <button
-                                                    onClick={() => {
+                                                    onClick={async () => {
+                                                        // All entries can now be edited from the dashboard
                                                         setEditingEntry(entry);
                                                         setEntryForm({
                                                             categoryId: entry.categoryId,
@@ -1278,7 +3051,28 @@ const CategoriesPage = () => {
                                                             phone: entry.phone || '',
                                                             email: entry.email || '',
                                                             description: entry.description || '',
-                                                            status: entry.status
+                                                            status: entry.status,
+                                                            // Store entry type flags for update operation
+                                                            isMarketRate: entry.isMarketRate,
+                                                            isTouristPlace: entry.isTouristPlace,
+                                                            isHouseRental: entry.isHouseRental,
+                                                            isFireService: entry.isFireService,
+                                                            isHospital: entry.isHospital,
+                                                            isBusService: entry.isBusService,
+                                                            isJob: entry.isJob,
+                                                            isEntrepreneur: entry.isEntrepreneur,
+                                                            isProperty: entry.isProperty,
+                                                            isElectricityOffice: entry.isElectricityOffice,
+                                                            isTrainService: entry.isTrainService,
+                                                            isCourierService: entry.isCourierService,
+                                                            isDiagnosticCenter: entry.isDiagnosticCenter,
+                                                            isTeacher: entry.isTeacher,
+                                                            isMunicipalService: entry.isMunicipalService,
+                                                            isBloodService: entry.isBloodService,
+                                                            isPoliceStation: entry.isPoliceStation,
+                                                            isHotel: entry.isHotel,
+                                                            isRestaurant: entry.isRestaurant,
+                                                            isProduct: entry.isProduct
                                                         });
                                                         setImagePreview(entry.image);
                                                         window.scrollTo({ top: 0, behavior: 'smooth' });

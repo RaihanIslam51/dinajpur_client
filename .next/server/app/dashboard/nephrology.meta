@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/nephrology/layout,_N_T_/dashboard/nephrology/page,_N_T_/dashboard/nephrology"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/nephrology/__PAGE__",
+    "/dashboard/nephrology",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

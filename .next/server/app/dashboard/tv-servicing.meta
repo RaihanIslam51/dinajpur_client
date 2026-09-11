@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/tv-servicing/layout,_N_T_/dashboard/tv-servicing/page,_N_T_/dashboard/tv-servicing"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/tv-servicing/__PAGE__",
+    "/dashboard/tv-servicing",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

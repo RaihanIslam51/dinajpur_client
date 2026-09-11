@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/mistri-seba/layout,_N_T_/mistri-seba/ac-servicing/layout,_N_T_/mistri-seba/ac-servicing/page,_N_T_/mistri-seba/ac-servicing"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/mistri-seba/ac-servicing/__PAGE__",
+    "/mistri-seba/ac-servicing",
+    "/mistri-seba",
+    "/_index",
+    "/_head"
+  ]
+}

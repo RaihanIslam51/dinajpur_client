@@ -56,7 +56,7 @@ const SubcategoriesPage = () => {
         const fetchCategory = async () => {
             try {
                 setLoading(true);
-                const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/api/categories');
+                const response = await fetch(process.env.NEXT_PUBLIC_API_URL + '/api/categories');
                 if (response.ok) {
                     const data = await response.json();
                     if (data.success) {
@@ -155,12 +155,43 @@ const SubcategoriesPage = () => {
 
                         {/* Subcategories Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                            {category.subcategories.map((subcategory, index) => (
-                                <Link
-                                    key={index}
-                                    href={`/category/${getCategorySlug(category.name)}?subcategory=${encodeURIComponent(subcategory)}`}
-                                    className="group bg-white rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
-                                >
+                            {category.subcategories.map((subcategory, index) => {
+                                const subName = typeof subcategory === 'string' ? subcategory : subcategory.name;
+                                const isRajMistri = subName === 'রাজ মিস্ত্রি' || subName === 'raj-mistri';
+                                const isCarpenter = subName === 'কার্পেন্টার মিস্ত্রি' || subName === 'carpenter-mistri';
+                                const isRang = subName === 'রং মিস্ত্রি' || subName === 'rang-mistri';
+                                const isNolkup = subName === 'নলকূপ মিস্ত্রি' || subName === 'প্লাম্বিং/নলকূপ মিস্ত্রি' || subName === 'nolkup-mistri';
+                                const isSanitary = subName === 'স্যানিটারি মিস্ত্রি' || subName === 'sanitary-mistri';
+                                const isTiles = subName === 'টাইলস মিস্ত্রি' || subName === 'tiles-mistri';
+                                const isGariServicing = subName === 'গাড়ী সার্ভিসিং' || subName === 'গাড়ি সার্ভিসিং' || subName === 'gari-servicing';
+                                const isBike = subName === 'বাইকের মিস্ত্রি' || subName === 'বাইক মিস্ত্রি' || subName === 'bike-mistri';
+                                const isWifi = subName === 'WiFi টেকনিশিয়ান' || subName === 'ওয়াইফাই টেকনিশিয়ান' || subName === 'wifi-technician';
+                                const linkHref = isRajMistri 
+                                    ? '/mistri-seba/raj-mistri' 
+                                    : isCarpenter
+                                    ? '/mistri-seba/carpenter-mistri'
+                                    : isRang
+                                    ? '/mistri-seba/rang-mistri'
+                                    : isNolkup
+                                    ? '/mistri-seba/nolkup-mistri'
+                                    : isSanitary
+                                    ? '/mistri-seba/sanitary-mistri'
+                                    : isTiles
+                                    ? '/mistri-seba/tiles-mistri'
+                                    : isGariServicing
+                                    ? '/mistri-seba/gari-servicing'
+                                    : isBike
+                                    ? '/mistri-seba/bike-mistri'
+                                    : isWifi
+                                    ? '/mistri-seba/wifi-technician'
+                                    : `/category/${getCategorySlug(category.name)}?subcategory=${encodeURIComponent(subName)}`;
+
+                                return (
+                                    <Link
+                                        key={index}
+                                        href={linkHref}
+                                        className="group bg-white rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+                                    >
                                     <div className="p-6">
                                         {/* Icon */}
                                         <div className="w-16 h-16 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -171,7 +202,7 @@ const SubcategoriesPage = () => {
 
                                         {/* Subcategory Name */}
                                         <h3 className="text-base font-bold text-gray-900 mb-2 group-hover:text-[#0F3A47] transition-colors line-clamp-2">
-                                            {subcategory}
+                                            {subName}
                                         </h3>
 
                                         {/* Arrow */}
@@ -186,7 +217,8 @@ const SubcategoriesPage = () => {
                                     {/* Hover Effect Bar */}
                                     <div className="h-1 bg-gradient-to-r from-[#0F3A47] to-[#1a5a6b] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                                 </Link>
-                            ))}
+                            );
+                        })}
                         </div>
                     </>
                 ) : (

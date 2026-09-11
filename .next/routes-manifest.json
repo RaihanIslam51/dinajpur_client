@@ -1,0 +1,1153 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/category/[slug]",
+      "regex": "^/category/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/category/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/category/[slug]/subcategories",
+      "regex": "^/category/([^/]+?)/subcategories(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/category/(?<nxtPslug>[^/]+?)/subcategories(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about",
+      "regex": "^/about(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about(?:/)?$"
+    },
+    {
+      "page": "/ambulance",
+      "regex": "^/ambulance(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ambulance(?:/)?$"
+    },
+    {
+      "page": "/anesthesiology",
+      "regex": "^/anesthesiology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/anesthesiology(?:/)?$"
+    },
+    {
+      "page": "/auth/login",
+      "regex": "^/auth/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/auth/login(?:/)?$"
+    },
+    {
+      "page": "/auth/signin",
+      "regex": "^/auth/signin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/auth/signin(?:/)?$"
+    },
+    {
+      "page": "/behavior-hypertension",
+      "regex": "^/behavior\\-hypertension(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/behavior\\-hypertension(?:/)?$"
+    },
+    {
+      "page": "/blood-services",
+      "regex": "^/blood\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blood\\-services(?:/)?$"
+    },
+    {
+      "page": "/bus-services",
+      "regex": "^/bus\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/bus\\-services(?:/)?$"
+    },
+    {
+      "page": "/cardiology",
+      "regex": "^/cardiology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/cardiology(?:/)?$"
+    },
+    {
+      "page": "/categories",
+      "regex": "^/categories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories(?:/)?$"
+    },
+    {
+      "page": "/categories/blood-services",
+      "regex": "^/categories/blood\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/blood\\-services(?:/)?$"
+    },
+    {
+      "page": "/categories/bus-services",
+      "regex": "^/categories/bus\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/bus\\-services(?:/)?$"
+    },
+    {
+      "page": "/categories/courier-services",
+      "regex": "^/categories/courier\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/courier\\-services(?:/)?$"
+    },
+    {
+      "page": "/categories/diagnostic-centers",
+      "regex": "^/categories/diagnostic\\-centers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/diagnostic\\-centers(?:/)?$"
+    },
+    {
+      "page": "/categories/electricity-offices",
+      "regex": "^/categories/electricity\\-offices(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/electricity\\-offices(?:/)?$"
+    },
+    {
+      "page": "/categories/entrepreneurs",
+      "regex": "^/categories/entrepreneurs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/entrepreneurs(?:/)?$"
+    },
+    {
+      "page": "/categories/fire-services",
+      "regex": "^/categories/fire\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/fire\\-services(?:/)?$"
+    },
+    {
+      "page": "/categories/hospitals",
+      "regex": "^/categories/hospitals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/hospitals(?:/)?$"
+    },
+    {
+      "page": "/categories/hotels",
+      "regex": "^/categories/hotels(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/hotels(?:/)?$"
+    },
+    {
+      "page": "/categories/house-rentals",
+      "regex": "^/categories/house\\-rentals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/house\\-rentals(?:/)?$"
+    },
+    {
+      "page": "/categories/jobs",
+      "regex": "^/categories/jobs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/jobs(?:/)?$"
+    },
+    {
+      "page": "/categories/market-rates",
+      "regex": "^/categories/market\\-rates(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/market\\-rates(?:/)?$"
+    },
+    {
+      "page": "/categories/municipal-services",
+      "regex": "^/categories/municipal\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/municipal\\-services(?:/)?$"
+    },
+    {
+      "page": "/categories/police-stations",
+      "regex": "^/categories/police\\-stations(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/police\\-stations(?:/)?$"
+    },
+    {
+      "page": "/categories/properties",
+      "regex": "^/categories/properties(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/properties(?:/)?$"
+    },
+    {
+      "page": "/categories/restaurants",
+      "regex": "^/categories/restaurants(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/restaurants(?:/)?$"
+    },
+    {
+      "page": "/categories/teachers",
+      "regex": "^/categories/teachers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/teachers(?:/)?$"
+    },
+    {
+      "page": "/categories/tourist-places",
+      "regex": "^/categories/tourist\\-places(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/tourist\\-places(?:/)?$"
+    },
+    {
+      "page": "/categories/train-services",
+      "regex": "^/categories/train\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/categories/train\\-services(?:/)?$"
+    },
+    {
+      "page": "/complaint",
+      "regex": "^/complaint(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/complaint(?:/)?$"
+    },
+    {
+      "page": "/courier-services",
+      "regex": "^/courier\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/courier\\-services(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/dashboard/ac-servicing",
+      "regex": "^/dashboard/ac\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/ac\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/dashboard/alpona-artist",
+      "regex": "^/dashboard/alpona\\-artist(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/alpona\\-artist(?:/)?$"
+    },
+    {
+      "page": "/dashboard/ambulance",
+      "regex": "^/dashboard/ambulance(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/ambulance(?:/)?$"
+    },
+    {
+      "page": "/dashboard/anesthesiology",
+      "regex": "^/dashboard/anesthesiology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/anesthesiology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/banner",
+      "regex": "^/dashboard/banner(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/banner(?:/)?$"
+    },
+    {
+      "page": "/dashboard/behavior-hypertension",
+      "regex": "^/dashboard/behavior\\-hypertension(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/behavior\\-hypertension(?:/)?$"
+    },
+    {
+      "page": "/dashboard/bike-mistri",
+      "regex": "^/dashboard/bike\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/bike\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/dashboard/cardiology",
+      "regex": "^/dashboard/cardiology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/cardiology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/carpenter-mistri",
+      "regex": "^/dashboard/carpenter\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/carpenter\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/dashboard/categories",
+      "regex": "^/dashboard/categories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/categories(?:/)?$"
+    },
+    {
+      "page": "/dashboard/catering-service",
+      "regex": "^/dashboard/catering\\-service(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/catering\\-service(?:/)?$"
+    },
+    {
+      "page": "/dashboard/cctv-servicing",
+      "regex": "^/dashboard/cctv\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/cctv\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/dashboard/community-center",
+      "regex": "^/dashboard/community\\-center(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/community\\-center(?:/)?$"
+    },
+    {
+      "page": "/dashboard/computer-servicing",
+      "regex": "^/dashboard/computer\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/computer\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/dashboard/decorator",
+      "regex": "^/dashboard/decorator(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/decorator(?:/)?$"
+    },
+    {
+      "page": "/dashboard/dentistry",
+      "regex": "^/dashboard/dentistry(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/dentistry(?:/)?$"
+    },
+    {
+      "page": "/dashboard/dermatology",
+      "regex": "^/dashboard/dermatology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/dermatology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/electrician",
+      "regex": "^/dashboard/electrician(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/electrician(?:/)?$"
+    },
+    {
+      "page": "/dashboard/endocrinology",
+      "regex": "^/dashboard/endocrinology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/endocrinology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/ent",
+      "regex": "^/dashboard/ent(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/ent(?:/)?$"
+    },
+    {
+      "page": "/dashboard/entries",
+      "regex": "^/dashboard/entries(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/entries(?:/)?$"
+    },
+    {
+      "page": "/dashboard/event-management",
+      "regex": "^/dashboard/event\\-management(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/event\\-management(?:/)?$"
+    },
+    {
+      "page": "/dashboard/feature",
+      "regex": "^/dashboard/feature(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/feature(?:/)?$"
+    },
+    {
+      "page": "/dashboard/fridge-servicing",
+      "regex": "^/dashboard/fridge\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/fridge\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/dashboard/gari-servicing",
+      "regex": "^/dashboard/gari\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/gari\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/dashboard/hepatology",
+      "regex": "^/dashboard/hepatology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/hepatology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/light-sound",
+      "regex": "^/dashboard/light\\-sound(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/light\\-sound(?:/)?$"
+    },
+    {
+      "page": "/dashboard/mobile-servicing",
+      "regex": "^/dashboard/mobile\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/mobile\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/dashboard/nephrology",
+      "regex": "^/dashboard/nephrology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/nephrology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/neurology",
+      "regex": "^/dashboard/neurology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/neurology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/news",
+      "regex": "^/dashboard/news(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/news(?:/)?$"
+    },
+    {
+      "page": "/dashboard/nolkup-mistri",
+      "regex": "^/dashboard/nolkup\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/nolkup\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/dashboard/notifications",
+      "regex": "^/dashboard/notifications(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/notifications(?:/)?$"
+    },
+    {
+      "page": "/dashboard/nutrition",
+      "regex": "^/dashboard/nutrition(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/nutrition(?:/)?$"
+    },
+    {
+      "page": "/dashboard/obstetrics",
+      "regex": "^/dashboard/obstetrics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/obstetrics(?:/)?$"
+    },
+    {
+      "page": "/dashboard/oncology",
+      "regex": "^/dashboard/oncology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/oncology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/ophthalmology",
+      "regex": "^/dashboard/ophthalmology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/ophthalmology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/orthopedics",
+      "regex": "^/dashboard/orthopedics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/orthopedics(?:/)?$"
+    },
+    {
+      "page": "/dashboard/other-services",
+      "regex": "^/dashboard/other\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/other\\-services(?:/)?$"
+    },
+    {
+      "page": "/dashboard/pain-medicine",
+      "regex": "^/dashboard/pain\\-medicine(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/pain\\-medicine(?:/)?$"
+    },
+    {
+      "page": "/dashboard/pediatrics",
+      "regex": "^/dashboard/pediatrics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/pediatrics(?:/)?$"
+    },
+    {
+      "page": "/dashboard/pharmacy",
+      "regex": "^/dashboard/pharmacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/pharmacy(?:/)?$"
+    },
+    {
+      "page": "/dashboard/photographer",
+      "regex": "^/dashboard/photographer(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/photographer(?:/)?$"
+    },
+    {
+      "page": "/dashboard/physiotherapy",
+      "regex": "^/dashboard/physiotherapy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/physiotherapy(?:/)?$"
+    },
+    {
+      "page": "/dashboard/private-car",
+      "regex": "^/dashboard/private\\-car(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/private\\-car(?:/)?$"
+    },
+    {
+      "page": "/dashboard/raj-mistri",
+      "regex": "^/dashboard/raj\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/raj\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/dashboard/rang-mistri",
+      "regex": "^/dashboard/rang\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/rang\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/dashboard/sanitary-mistri",
+      "regex": "^/dashboard/sanitary\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/sanitary\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/dashboard/school",
+      "regex": "^/dashboard/school(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/school(?:/)?$"
+    },
+    {
+      "page": "/dashboard/surgery",
+      "regex": "^/dashboard/surgery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/surgery(?:/)?$"
+    },
+    {
+      "page": "/dashboard/tiles-mistri",
+      "regex": "^/dashboard/tiles\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/tiles\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/dashboard/tourist-places",
+      "regex": "^/dashboard/tourist\\-places(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/tourist\\-places(?:/)?$"
+    },
+    {
+      "page": "/dashboard/tv-servicing",
+      "regex": "^/dashboard/tv\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/tv\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/dashboard/urology",
+      "regex": "^/dashboard/urology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/urology(?:/)?$"
+    },
+    {
+      "page": "/dashboard/users",
+      "regex": "^/dashboard/users(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/users(?:/)?$"
+    },
+    {
+      "page": "/dashboard/veterinary",
+      "regex": "^/dashboard/veterinary(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/veterinary(?:/)?$"
+    },
+    {
+      "page": "/dashboard/wifi-technician",
+      "regex": "^/dashboard/wifi\\-technician(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/wifi\\-technician(?:/)?$"
+    },
+    {
+      "page": "/dentistry",
+      "regex": "^/dentistry(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dentistry(?:/)?$"
+    },
+    {
+      "page": "/dermatology",
+      "regex": "^/dermatology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dermatology(?:/)?$"
+    },
+    {
+      "page": "/diagnostic-centers",
+      "regex": "^/diagnostic\\-centers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/diagnostic\\-centers(?:/)?$"
+    },
+    {
+      "page": "/electricity-offices",
+      "regex": "^/electricity\\-offices(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/electricity\\-offices(?:/)?$"
+    },
+    {
+      "page": "/endocrinology",
+      "regex": "^/endocrinology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/endocrinology(?:/)?$"
+    },
+    {
+      "page": "/ent",
+      "regex": "^/ent(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ent(?:/)?$"
+    },
+    {
+      "page": "/entrepreneurs",
+      "regex": "^/entrepreneurs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/entrepreneurs(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/fire-services",
+      "regex": "^/fire\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/fire\\-services(?:/)?$"
+    },
+    {
+      "page": "/hepatology",
+      "regex": "^/hepatology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hepatology(?:/)?$"
+    },
+    {
+      "page": "/hospitals",
+      "regex": "^/hospitals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hospitals(?:/)?$"
+    },
+    {
+      "page": "/hotels",
+      "regex": "^/hotels(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hotels(?:/)?$"
+    },
+    {
+      "page": "/house-rentals",
+      "regex": "^/house\\-rentals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/house\\-rentals(?:/)?$"
+    },
+    {
+      "page": "/jobs",
+      "regex": "^/jobs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/jobs(?:/)?$"
+    },
+    {
+      "page": "/local-news",
+      "regex": "^/local\\-news(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/local\\-news(?:/)?$"
+    },
+    {
+      "page": "/market-rates",
+      "regex": "^/market\\-rates(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/market\\-rates(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/ac-servicing",
+      "regex": "^/mistri\\-seba/ac\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/ac\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/alpona-artist",
+      "regex": "^/mistri\\-seba/alpona\\-artist(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/alpona\\-artist(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/ambulance",
+      "regex": "^/mistri\\-seba/ambulance(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/ambulance(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/anesthesiology",
+      "regex": "^/mistri\\-seba/anesthesiology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/anesthesiology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/behavior-hypertension",
+      "regex": "^/mistri\\-seba/behavior\\-hypertension(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/behavior\\-hypertension(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/bike-mistri",
+      "regex": "^/mistri\\-seba/bike\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/bike\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/cardiology",
+      "regex": "^/mistri\\-seba/cardiology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/cardiology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/carpenter-mistri",
+      "regex": "^/mistri\\-seba/carpenter\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/carpenter\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/catering-service",
+      "regex": "^/mistri\\-seba/catering\\-service(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/catering\\-service(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/cctv-servicing",
+      "regex": "^/mistri\\-seba/cctv\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/cctv\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/community-center",
+      "regex": "^/mistri\\-seba/community\\-center(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/community\\-center(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/computer-servicing",
+      "regex": "^/mistri\\-seba/computer\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/computer\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/decorator",
+      "regex": "^/mistri\\-seba/decorator(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/decorator(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/dentistry",
+      "regex": "^/mistri\\-seba/dentistry(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/dentistry(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/dermatology",
+      "regex": "^/mistri\\-seba/dermatology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/dermatology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/electrician",
+      "regex": "^/mistri\\-seba/electrician(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/electrician(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/endocrinology",
+      "regex": "^/mistri\\-seba/endocrinology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/endocrinology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/ent",
+      "regex": "^/mistri\\-seba/ent(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/ent(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/event-management",
+      "regex": "^/mistri\\-seba/event\\-management(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/event\\-management(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/fridge-servicing",
+      "regex": "^/mistri\\-seba/fridge\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/fridge\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/gari-servicing",
+      "regex": "^/mistri\\-seba/gari\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/gari\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/hepatology",
+      "regex": "^/mistri\\-seba/hepatology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/hepatology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/light-sound",
+      "regex": "^/mistri\\-seba/light\\-sound(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/light\\-sound(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/mobile-servicing",
+      "regex": "^/mistri\\-seba/mobile\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/mobile\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/nephrology",
+      "regex": "^/mistri\\-seba/nephrology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/nephrology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/neurology",
+      "regex": "^/mistri\\-seba/neurology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/neurology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/nolkup-mistri",
+      "regex": "^/mistri\\-seba/nolkup\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/nolkup\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/nutrition",
+      "regex": "^/mistri\\-seba/nutrition(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/nutrition(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/obstetrics",
+      "regex": "^/mistri\\-seba/obstetrics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/obstetrics(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/oncology",
+      "regex": "^/mistri\\-seba/oncology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/oncology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/ophthalmology",
+      "regex": "^/mistri\\-seba/ophthalmology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/ophthalmology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/orthopedics",
+      "regex": "^/mistri\\-seba/orthopedics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/orthopedics(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/other-services",
+      "regex": "^/mistri\\-seba/other\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/other\\-services(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/pain-medicine",
+      "regex": "^/mistri\\-seba/pain\\-medicine(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/pain\\-medicine(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/pediatrics",
+      "regex": "^/mistri\\-seba/pediatrics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/pediatrics(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/pharmacy",
+      "regex": "^/mistri\\-seba/pharmacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/pharmacy(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/photographer",
+      "regex": "^/mistri\\-seba/photographer(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/photographer(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/physiotherapy",
+      "regex": "^/mistri\\-seba/physiotherapy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/physiotherapy(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/private-car",
+      "regex": "^/mistri\\-seba/private\\-car(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/private\\-car(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/raj-mistri",
+      "regex": "^/mistri\\-seba/raj\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/raj\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/rang-mistri",
+      "regex": "^/mistri\\-seba/rang\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/rang\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/sanitary-mistri",
+      "regex": "^/mistri\\-seba/sanitary\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/sanitary\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/school",
+      "regex": "^/mistri\\-seba/school(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/school(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/surgery",
+      "regex": "^/mistri\\-seba/surgery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/surgery(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/tiles-mistri",
+      "regex": "^/mistri\\-seba/tiles\\-mistri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/tiles\\-mistri(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/tv-servicing",
+      "regex": "^/mistri\\-seba/tv\\-servicing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/tv\\-servicing(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/urology",
+      "regex": "^/mistri\\-seba/urology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/urology(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/veterinary",
+      "regex": "^/mistri\\-seba/veterinary(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/veterinary(?:/)?$"
+    },
+    {
+      "page": "/mistri-seba/wifi-technician",
+      "regex": "^/mistri\\-seba/wifi\\-technician(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mistri\\-seba/wifi\\-technician(?:/)?$"
+    },
+    {
+      "page": "/municipal-services",
+      "regex": "^/municipal\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/municipal\\-services(?:/)?$"
+    },
+    {
+      "page": "/nephrology",
+      "regex": "^/nephrology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nephrology(?:/)?$"
+    },
+    {
+      "page": "/neurology",
+      "regex": "^/neurology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/neurology(?:/)?$"
+    },
+    {
+      "page": "/nutrition",
+      "regex": "^/nutrition(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nutrition(?:/)?$"
+    },
+    {
+      "page": "/obstetrics",
+      "regex": "^/obstetrics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/obstetrics(?:/)?$"
+    },
+    {
+      "page": "/oncology",
+      "regex": "^/oncology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/oncology(?:/)?$"
+    },
+    {
+      "page": "/ophthalmology",
+      "regex": "^/ophthalmology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ophthalmology(?:/)?$"
+    },
+    {
+      "page": "/orthopedics",
+      "regex": "^/orthopedics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/orthopedics(?:/)?$"
+    },
+    {
+      "page": "/pain-medicine",
+      "regex": "^/pain\\-medicine(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pain\\-medicine(?:/)?$"
+    },
+    {
+      "page": "/pediatrics",
+      "regex": "^/pediatrics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pediatrics(?:/)?$"
+    },
+    {
+      "page": "/pharmacy",
+      "regex": "^/pharmacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pharmacy(?:/)?$"
+    },
+    {
+      "page": "/physiotherapy",
+      "regex": "^/physiotherapy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/physiotherapy(?:/)?$"
+    },
+    {
+      "page": "/police-stations",
+      "regex": "^/police\\-stations(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/police\\-stations(?:/)?$"
+    },
+    {
+      "page": "/private-car",
+      "regex": "^/private\\-car(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/private\\-car(?:/)?$"
+    },
+    {
+      "page": "/products",
+      "regex": "^/products(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/products(?:/)?$"
+    },
+    {
+      "page": "/profile",
+      "regex": "^/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/profile(?:/)?$"
+    },
+    {
+      "page": "/properties",
+      "regex": "^/properties(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/properties(?:/)?$"
+    },
+    {
+      "page": "/restaurants",
+      "regex": "^/restaurants(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/restaurants(?:/)?$"
+    },
+    {
+      "page": "/school",
+      "regex": "^/school(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/school(?:/)?$"
+    },
+    {
+      "page": "/surgery",
+      "regex": "^/surgery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/surgery(?:/)?$"
+    },
+    {
+      "page": "/teachers",
+      "regex": "^/teachers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/teachers(?:/)?$"
+    },
+    {
+      "page": "/tourist-places",
+      "regex": "^/tourist\\-places(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tourist\\-places(?:/)?$"
+    },
+    {
+      "page": "/train-services",
+      "regex": "^/train\\-services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/train\\-services(?:/)?$"
+    },
+    {
+      "page": "/urology",
+      "regex": "^/urology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/urology(?:/)?$"
+    },
+    {
+      "page": "/veterinary",
+      "regex": "^/veterinary(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/veterinary(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

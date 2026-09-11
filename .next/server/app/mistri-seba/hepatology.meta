@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/mistri-seba/layout,_N_T_/mistri-seba/hepatology/layout,_N_T_/mistri-seba/hepatology/page,_N_T_/mistri-seba/hepatology"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/mistri-seba/hepatology/__PAGE__",
+    "/mistri-seba/hepatology",
+    "/mistri-seba",
+    "/_index",
+    "/_head"
+  ]
+}
